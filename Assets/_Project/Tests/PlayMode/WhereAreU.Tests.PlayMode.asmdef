@@ -1,0 +1,19 @@
+{
+  "name": "WhereAreU.Tests.PlayMode",
+  "rootNamespace": "WhereAreU.Tests.PlayMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "WhereAreU.Core",
+    "WhereAreU.Gameplay",
+    "WhereAreU.UI"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

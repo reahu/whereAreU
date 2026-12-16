@@ -1,0 +1,8 @@
+{
+  "name": "WhereAreU.Core",
+  "rootNamespace": "WhereAreU.Core",
+  "references": [
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": true
+}

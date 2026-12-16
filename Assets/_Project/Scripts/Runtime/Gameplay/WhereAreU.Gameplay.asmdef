@@ -1,0 +1,9 @@
+{
+  "name": "WhereAreU.Gameplay",
+  "rootNamespace": "WhereAreU.Gameplay",
+  "references": [
+    "WhereAreU.Core",
+    "Unity.Cinemachine"
+  ],
+  "autoReferenced": true
+}

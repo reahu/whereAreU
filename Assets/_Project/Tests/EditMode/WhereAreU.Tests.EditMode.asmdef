@@ -1,0 +1,23 @@
+{
+  "name": "WhereAreU.Tests.EditMode",
+  "rootNamespace": "WhereAreU.Tests.EditMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "WhereAreU.Core",
+    "WhereAreU.Gameplay",
+    "WhereAreU.UI",
+    "WhereAreU.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

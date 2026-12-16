@@ -1,0 +1,8 @@
+{
+  "name": "WhereAreU.UI",
+  "rootNamespace": "WhereAreU.UI",
+  "references": [
+    "WhereAreU.Core"
+  ],
+  "autoReferenced": true
+}

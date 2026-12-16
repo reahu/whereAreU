@@ -2,11 +2,14 @@
 .SYNOPSIS
     Verifies the "Where are u" Unity 6000.7.0f1 project in batch mode.
 .DESCRIPTION
-    Phase 0 version: runs batch-mode import and script compilation checks.
+    Runs ProjectSetup + compile verification, EditMode tests, and PlayMode tests.
     Exits with 0 on success and 1 on failure.
 #>
 [CmdletBinding()]
-param()
+param(
+    [switch]$SkipTests,
+    [switch]$SkipPlayMode
+)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -22,6 +25,77 @@ function Write-StepResult {
         [Parameter(Mandatory)] [string]$Detail
     )
     Write-Host "[$Status] $Step - $Detail"
+}
+
+function Test-LicenseFailure {
+    param([Parameter(Mandatory)] [string]$LogPath)
+    if (-not (Test-Path -LiteralPath $LogPath)) {
+        return $false
+    }
+
+    $matches = @(Select-String -LiteralPath $LogPath -Pattern 'No valid Unity Editor license|Entitlement.*failed|License activation failed')
+    return $matches.Count -gt 0
+}
+
+function Invoke-UnityTestSuite {
+    param(
+        [Parameter(Mandatory)] [ValidateSet('EditMode', 'PlayMode')] [string]$Platform
+    )
+
+    $lower = $Platform.ToLowerInvariant()
+    $resultsXml = Join-Path $LogsDir "results-$lower.xml"
+    $logFile = Join-Path $LogsDir "verify-$lower.log"
+
+    if (Test-Path -LiteralPath $resultsXml) {
+        Remove-Item -LiteralPath $resultsXml -Force
+    }
+    if (Test-Path -LiteralPath $logFile) {
+        Remove-Item -LiteralPath $logFile -Force
+    }
+
+    # Do not pass -quit with -runTests; Unity exits automatically when the test run finishes.
+    $argsList = @(
+        '-batchmode',
+        '-nographics',
+        '-projectPath', "`"$Proj`"",
+        '-runTests',
+        '-testPlatform', $Platform,
+        '-testResults', "`"$resultsXml`"",
+        '-logFile', "`"$logFile`""
+    )
+
+    $proc = Start-Process -FilePath $Unity -ArgumentList $argsList -Wait -PassThru -NoNewWindow
+    $exitCode = $proc.ExitCode
+
+    if (Test-LicenseFailure -LogPath $logFile) {
+        Write-StepResult -Status 'FAIL' -Step $Platform -Detail 'Unity batch mode failed on licensing. Open the project once in the Unity Editor and retry.'
+        return $false
+    }
+
+    if (-not (Test-Path -LiteralPath $resultsXml)) {
+        Write-StepResult -Status 'FAIL' -Step $Platform -Detail "exit=$exitCode, missing results XML ($resultsXml), log=$logFile"
+        return $false
+    }
+
+    [xml]$doc = Get-Content -LiteralPath $resultsXml -Raw
+    $run = $doc.'test-run'
+    $total = [int]$run.total
+    $passed = [int]$run.passed
+    $failed = [int]$run.failed
+    $skipped = [int]$run.skipped
+
+    if ($exitCode -ne 0 -or $failed -gt 0 -or $total -eq 0) {
+        Write-StepResult -Status 'FAIL' -Step $Platform -Detail "passed=$passed/$total, failed=$failed, skipped=$skipped, exit=$exitCode, log=$logFile"
+        $failedCases = $doc.SelectNodes('//test-case[@result="Failed"]')
+        foreach ($tc in $failedCases) {
+            $msg = $tc.failure.message
+            Write-Host "  FAILED: $($tc.fullname) -> $msg"
+        }
+        return $false
+    }
+
+    Write-StepResult -Status 'PASS' -Step $Platform -Detail "passed=$passed/$total, skipped=$skipped"
+    return $true
 }
 
 # Rule 2: refuse to run while the Unity Editor is open.
@@ -40,7 +114,7 @@ if (-not (Test-Path -LiteralPath $LogsDir)) {
     New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null
 }
 
-# Step 1: Import and compile
+# Step 1: Import, compile, and run ProjectSetup.RunBatch
 $compileLog = Join-Path $LogsDir 'verify-compile.log'
 if (Test-Path -LiteralPath $compileLog) {
     Remove-Item -LiteralPath $compileLog -Force
@@ -51,6 +125,7 @@ $compileArgs = @(
     '-nographics',
     '-quit',
     '-projectPath', "`"$Proj`"",
+    '-executeMethod', 'WhereAreU.Editor.ProjectSetup.RunBatch',
     '-logFile', "`"$compileLog`""
 )
 
@@ -58,17 +133,17 @@ $proc = Start-Process -FilePath $Unity -ArgumentList $compileArgs -Wait -PassThr
 $exitCode = $proc.ExitCode
 
 $logExists = Test-Path -LiteralPath $compileLog
-$licenseMatches = @()
 $errorMatches = @()
+$projectWarnings = @()
 
 if ($logExists) {
-    $licenseMatches = @(Select-String -LiteralPath $compileLog -Pattern 'No valid Unity Editor license|Entitlement.*failed|License activation failed')
-    $errorMatches = @(Select-String -LiteralPath $compileLog -Pattern 'error CS\d+|Scripts have compiler errors')
-}
+    if (Test-LicenseFailure -LogPath $compileLog) {
+        Write-StepResult -Status 'FAIL' -Step 'Compile' -Detail 'Unity batch mode failed on licensing. Open the project once in the Unity Editor and retry.'
+        exit 1
+    }
 
-if ($licenseMatches.Count -gt 0) {
-    Write-StepResult -Status 'FAIL' -Step 'Compile' -Detail 'Unity batch mode failed on licensing. Open the project once in the Unity Editor and retry.'
-    exit 1
+    $errorMatches = @(Select-String -LiteralPath $compileLog -Pattern 'error CS\d+|Scripts have compiler errors')
+    $projectWarnings = @(Select-String -LiteralPath $compileLog -Pattern 'Assets[\\/]_Project.*warning CS\d+')
 }
 
 if ($exitCode -ne 0 -or -not $logExists -or $errorMatches.Count -gt 0) {
@@ -80,5 +155,26 @@ if ($exitCode -ne 0 -or -not $logExists -or $errorMatches.Count -gt 0) {
     exit 1
 }
 
-Write-StepResult -Status 'PASS' -Step 'Compile' -Detail "exit=0, log=$compileLog"
+$warnSummary = if ($projectWarnings.Count -gt 0) { ", projectWarnings=$($projectWarnings.Count)" } else { '' }
+Write-StepResult -Status 'PASS' -Step 'Compile' -Detail "exit=0$warnSummary, log=$compileLog"
+foreach ($w in ($projectWarnings | Select-Object -First 20)) {
+    Write-Host "  WARN L$($w.LineNumber): $($w.Line.Trim())"
+}
+
+if ($SkipTests) {
+    exit 0
+}
+
+# Step 2: EditMode tests
+if (-not (Invoke-UnityTestSuite -Platform 'EditMode')) {
+    exit 1
+}
+
+# Step 3: PlayMode tests
+if (-not $SkipPlayMode) {
+    if (-not (Invoke-UnityTestSuite -Platform 'PlayMode')) {
+        exit 1
+    }
+}
+
 exit 0
