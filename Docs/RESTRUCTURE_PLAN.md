@@ -505,7 +505,7 @@ Commit:         <hash> <message>
 - [x] Phase 1: Remove template clutter, trim packages
 - [x] Phase 2: Folder structure and asset moves
 - [x] Phase 3: Assemblies, Core framework, ProjectSetup
-- [ ] Phase 4: Input
+- [x] Phase 4: Input
 - [ ] Phase 5: Core systems
 - [ ] Phase 6: Gameplay foundation (needs D1, D2)
 - [ ] Phase 7: UI

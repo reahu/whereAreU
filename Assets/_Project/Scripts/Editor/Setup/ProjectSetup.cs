@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using WhereAreU.Core.Common;
+using WhereAreU.Core.Input;
 
 namespace WhereAreU.Editor
 {
@@ -357,8 +358,20 @@ namespace WhereAreU.Editor
 
         private static bool EnsureSystemsComponents(GameObject root)
         {
-            // Later phases add system components here idempotently.
-            return root == null ? false : false;
+            var modified = false;
+            modified |= EnsureComponent<InputHost>(root);
+            return modified;
+        }
+
+        private static bool EnsureComponent<T>(GameObject target) where T : Component
+        {
+            if (target.TryGetComponent<T>(out _))
+            {
+                return false;
+            }
+
+            target.AddComponent<T>();
+            return true;
         }
 
         private static void EnsureMainMenuSceneAndBuildSettings(ref SetupCounters counters)

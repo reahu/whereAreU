@@ -88,7 +88,8 @@ function Invoke-UnityTestSuite {
         Write-StepResult -Status 'FAIL' -Step $Platform -Detail "passed=$passed/$total, failed=$failed, skipped=$skipped, exit=$exitCode, log=$logFile"
         $failedCases = $doc.SelectNodes('//test-case[@result="Failed"]')
         foreach ($tc in $failedCases) {
-            $msg = $tc.failure.message
+            $msgNode = $tc.SelectSingleNode('failure/message')
+            $msg = if ($null -ne $msgNode) { $msgNode.InnerText.Trim() } else { '(no failure message)' }
             Write-Host "  FAILED: $($tc.fullname) -> $msg"
         }
         return $false
