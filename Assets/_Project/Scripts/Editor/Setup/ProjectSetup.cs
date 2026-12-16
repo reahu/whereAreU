@@ -17,6 +17,7 @@ using WhereAreU.Core.Input;
 using WhereAreU.Core.Save;
 using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
+using WhereAreU.Editor.Backdrop;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Interaction;
 using WhereAreU.Gameplay.Player;
@@ -125,6 +126,7 @@ namespace WhereAreU.Editor
             EnsureSystemsPrefab(ref counters);
             EnsureMainMenuSceneAndBuildSettings(ref counters);
             EnsurePlaceholderSprite(ref counters);
+            EnsureAngkorWarBackdropArt(ref counters);
             EnsurePlayerConfig(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
@@ -658,6 +660,43 @@ namespace WhereAreU.Editor
 
             AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
             counters.Created++;
+        }
+
+        private static void EnsureAngkorWarBackdropArt(ref SetupCounters counters)
+        {
+            var projectRoot = AngkorWarLayout.GetProjectRoot();
+            var createdAny = false;
+
+            var folders = AngkorWarLayout.RequiredArtFolders;
+            for (var i = 0; i < folders.Count; i++)
+            {
+                var fullFolder = Path.Combine(projectRoot, folders[i]);
+                if (!Directory.Exists(fullFolder))
+                {
+                    Directory.CreateDirectory(fullFolder);
+                    counters.Created++;
+                    createdAny = true;
+                }
+                else
+                {
+                    counters.Unchanged++;
+                }
+            }
+
+            var expectedCount = AngkorWarLayout.GetAllExpectedPngs().Count;
+            var createdPngs = BackdropPlaceholderGenerator.GenerateMissing(projectRoot);
+            if (createdPngs > 0)
+            {
+                counters.Created += createdPngs;
+                createdAny = true;
+            }
+
+            counters.Unchanged += expectedCount - createdPngs;
+
+            if (createdAny)
+            {
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
         }
 
         private static void EnsurePlayerConfig(ref SetupCounters counters)
