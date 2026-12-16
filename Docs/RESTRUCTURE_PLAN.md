@@ -506,7 +506,7 @@ Commit:         <hash> <message>
 - [x] Phase 2: Folder structure and asset moves
 - [x] Phase 3: Assemblies, Core framework, ProjectSetup
 - [x] Phase 4: Input
-- [ ] Phase 5: Core systems
+- [x] Phase 5: Core systems
 - [ ] Phase 6: Gameplay foundation (needs D1, D2)
 - [ ] Phase 7: UI
 - [ ] Phase 8: Quality pass

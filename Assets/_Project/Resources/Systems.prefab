@@ -10,6 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 8927992435890741920}
   - component: {fileID: 783228804816655434}
+  - component: {fileID: 6233837899887469619}
+  - component: {fileID: 3716530046201780519}
+  - component: {fileID: 2194887899769579627}
+  - component: {fileID: 6813034394993532216}
+  - component: {fileID: 6640853211450516945}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -44,3 +49,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e737f14808cd9c149893849e9315891a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Input.InputHost
+--- !u!114 &6233837899887469619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6110d7b8a33aec246806ae334c38eddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Save.SaveHost
+--- !u!114 &3716530046201780519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13cb385a3fe80fa4592e676326e970a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Audio.AudioService
+  _mixer: {fileID: 0}
+  _musicMixerGroup: {fileID: 0}
+  _sfxMixerGroup: {fileID: 0}
+  _sfxPoolSize: 16
+--- !u!114 &2194887899769579627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b36a00c34ba281d4aa8df7ce2fc116df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Settings.SettingsHost
+--- !u!114 &6813034394993532216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e5c2f4d50807b5498b49c7182083ea9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Scenes.SceneLoader
+--- !u!114 &6640853211450516945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd01fd3dadae9b14e9fb424344cd0277, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Game.GameFlow

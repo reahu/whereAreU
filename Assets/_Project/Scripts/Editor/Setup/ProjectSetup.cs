@@ -4,9 +4,15 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Rendering.Universal;
+using WhereAreU.Core.Audio;
 using WhereAreU.Core.Common;
+using WhereAreU.Core.Game;
 using WhereAreU.Core.Input;
+using WhereAreU.Core.Save;
+using WhereAreU.Core.Scenes;
+using WhereAreU.Core.Settings;
 
 namespace WhereAreU.Editor
 {
@@ -19,6 +25,7 @@ namespace WhereAreU.Editor
         private const string SystemsPrefabPath = "Assets/_Project/Resources/Systems.prefab";
         private const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
         private const string Level01ScenePath = "Assets/_Project/Scenes/Levels/Level_01.unity";
+        private const string MainMixerPath = "Assets/_Project/Audio/Mixers/MainMixer.mixer";
         private const string TagManagerPath = "ProjectSettings/TagManager.asset";
 
         private static readonly string[] s_requiredFolders =
@@ -360,7 +367,63 @@ namespace WhereAreU.Editor
         {
             var modified = false;
             modified |= EnsureComponent<InputHost>(root);
+            modified |= EnsureComponent<SaveHost>(root);
+            modified |= EnsureComponent<AudioService>(root);
+            modified |= EnsureComponent<SettingsHost>(root);
+            modified |= EnsureComponent<SceneLoader>(root);
+            modified |= EnsureComponent<GameFlow>(root);
+
+            if (root.TryGetComponent<AudioService>(out var audioService))
+            {
+                modified |= TryAssignAudioMixer(audioService);
+            }
+
             return modified;
+        }
+
+        private static bool TryAssignAudioMixer(AudioService audioService)
+        {
+            var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(MainMixerPath);
+            if (mixer == null)
+            {
+                return false;
+            }
+
+            var musicGroups = mixer.FindMatchingGroups("Music");
+            var sfxGroups = mixer.FindMatchingGroups("SFX");
+            var musicGroup = musicGroups != null && musicGroups.Length > 0 ? musicGroups[0] : null;
+            var sfxGroup = sfxGroups != null && sfxGroups.Length > 0 ? sfxGroups[0] : null;
+
+            var serialized = new SerializedObject(audioService);
+            var changed = false;
+
+            var mixerProp = serialized.FindProperty("_mixer");
+            if (mixerProp.objectReferenceValue != mixer)
+            {
+                mixerProp.objectReferenceValue = mixer;
+                changed = true;
+            }
+
+            var musicProp = serialized.FindProperty("_musicMixerGroup");
+            if (musicGroup != null && musicProp.objectReferenceValue != musicGroup)
+            {
+                musicProp.objectReferenceValue = musicGroup;
+                changed = true;
+            }
+
+            var sfxProp = serialized.FindProperty("_sfxMixerGroup");
+            if (sfxGroup != null && sfxProp.objectReferenceValue != sfxGroup)
+            {
+                sfxProp.objectReferenceValue = sfxGroup;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            return changed;
         }
 
         private static bool EnsureComponent<T>(GameObject target) where T : Component
