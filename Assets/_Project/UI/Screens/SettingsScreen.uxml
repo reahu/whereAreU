@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="settings-root" class="screen screen--centered">
+        <ui:VisualElement class="menu-panel">
+            <ui:Label name="settings-title" text="Settings" class="menu-subtitle" />
+            <ui:Slider name="master-slider" label="Master Volume" low-value="0" high-value="1" value="1" class="settings-row" />
+            <ui:Slider name="music-slider" label="Music Volume" low-value="0" high-value="1" value="0.8" class="settings-row" />
+            <ui:Slider name="sfx-slider" label="SFX Volume" low-value="0" high-value="1" value="1" class="settings-row" />
+            <ui:Toggle name="fullscreen-toggle" label="Fullscreen" value="true" class="settings-row" />
+            <ui:Button name="back-button" text="Back" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

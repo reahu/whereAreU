@@ -6,7 +6,10 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 using WhereAreU.Core.Audio;
 using WhereAreU.Core.Common;
 using WhereAreU.Core.Game;
@@ -17,6 +20,7 @@ using WhereAreU.Core.Settings;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Interaction;
 using WhereAreU.Gameplay.Player;
+using WhereAreU.UI;
 
 namespace WhereAreU.Editor
 {
@@ -35,7 +39,15 @@ namespace WhereAreU.Editor
         private const string CameraRigPrefabPath = "Assets/_Project/Prefabs/Systems/PF_CameraRig.prefab";
         private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Characters/PF_Player.prefab";
         private const string MainMixerPath = "Assets/_Project/Audio/Mixers/MainMixer.mixer";
+        private const string GameThemePath = "Assets/_Project/UI/Theme/GameTheme.tss";
+        private const string PanelSettingsPath = "Assets/_Project/UI/PanelSettings.asset";
+        private const string UIRootUxmlPath = "Assets/_Project/UI/Screens/UIRoot.uxml";
         private const string TagManagerPath = "ProjectSettings/TagManager.asset";
+
+        private const string UIChildName = "[UI]";
+        private const int UIReferenceWidth = 1920;
+        private const int UIReferenceHeight = 1080;
+        private const float UIMatchWidthOrHeight = 0.5f;
 
         private const int PixelArtPpu = 32;
         private const int ReferenceResolutionX = 640;
@@ -109,6 +121,7 @@ namespace WhereAreU.Editor
             }
 
             EnsureLayersAndSortingLayers(ref counters);
+            EnsurePanelSettings(ref counters);
             EnsureSystemsPrefab(ref counters);
             EnsureMainMenuSceneAndBuildSettings(ref counters);
             EnsurePlaceholderSprite(ref counters);
@@ -395,6 +408,113 @@ namespace WhereAreU.Editor
             if (root.TryGetComponent<AudioService>(out var audioService))
             {
                 modified |= TryAssignAudioMixer(audioService);
+            }
+
+            modified |= EnsureUIChild(root);
+
+            return modified;
+        }
+
+        private static void EnsurePanelSettings(ref SetupCounters counters)
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(GameThemePath);
+            var existing = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            var expectedResolution = new Vector2Int(UIReferenceWidth, UIReferenceHeight);
+
+            if (existing == null)
+            {
+                var created = ScriptableObject.CreateInstance<PanelSettings>();
+                created.themeStyleSheet = theme;
+                created.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+                created.referenceResolution = expectedResolution;
+                created.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+                created.match = UIMatchWidthOrHeight;
+
+                AssetDatabase.CreateAsset(created, PanelSettingsPath);
+                counters.Created++;
+                return;
+            }
+
+            var changed = false;
+            if (theme != null && existing.themeStyleSheet != theme)
+            {
+                existing.themeStyleSheet = theme;
+                changed = true;
+            }
+
+            if (existing.scaleMode != PanelScaleMode.ScaleWithScreenSize)
+            {
+                existing.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+                changed = true;
+            }
+
+            if (existing.referenceResolution != expectedResolution)
+            {
+                existing.referenceResolution = expectedResolution;
+                changed = true;
+            }
+
+            if (existing.screenMatchMode != PanelScreenMatchMode.MatchWidthOrHeight)
+            {
+                existing.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+                changed = true;
+            }
+
+            if (!Mathf.Approximately(existing.match, UIMatchWidthOrHeight))
+            {
+                existing.match = UIMatchWidthOrHeight;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                EditorUtility.SetDirty(existing);
+                counters.Updated++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static bool EnsureUIChild(GameObject root)
+        {
+            var modified = false;
+            var uiTransform = root.transform.Find(UIChildName);
+            GameObject uiObject;
+
+            if (uiTransform == null)
+            {
+                uiObject = new GameObject(UIChildName);
+                uiObject.transform.SetParent(root.transform, false);
+                modified = true;
+            }
+            else
+            {
+                uiObject = uiTransform.gameObject;
+            }
+
+            modified |= EnsureComponent<UIDocument>(uiObject);
+            modified |= EnsureComponent<UIRouter>(uiObject);
+            modified |= EnsureComponent<EventSystem>(uiObject);
+            modified |= EnsureComponent<InputSystemUIInputModule>(uiObject);
+
+            if (uiObject.TryGetComponent<UIDocument>(out var uiDocument))
+            {
+                var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+                var uiRootAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UIRootUxmlPath);
+
+                if (panelSettings != null && uiDocument.panelSettings != panelSettings)
+                {
+                    uiDocument.panelSettings = panelSettings;
+                    modified = true;
+                }
+
+                if (uiRootAsset != null && uiDocument.visualTreeAsset != uiRootAsset)
+                {
+                    uiDocument.visualTreeAsset = uiRootAsset;
+                    modified = true;
+                }
             }
 
             return modified;

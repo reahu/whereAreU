@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="MainMenuScreen" src="MainMenuScreen.uxml" />
+    <ui:Template name="HudScreen" src="HudScreen.uxml" />
+    <ui:Template name="PauseScreen" src="PauseScreen.uxml" />
+    <ui:Template name="SettingsScreen" src="SettingsScreen.uxml" />
+    <ui:Template name="LoadingFade" src="LoadingFade.uxml" />
+
+    <ui:VisualElement name="ui-root" picking-mode="Ignore" class="ui-root">
+        <ui:Instance template="HudScreen" name="hud-screen" picking-mode="Ignore" class="screen-slot" />
+        <ui:Instance template="MainMenuScreen" name="main-menu-screen" picking-mode="Ignore" class="screen-slot" />
+        <ui:Instance template="PauseScreen" name="pause-screen" picking-mode="Ignore" class="screen-slot" />
+        <ui:Instance template="SettingsScreen" name="settings-screen" picking-mode="Ignore" class="screen-slot" />
+        <ui:Instance template="LoadingFade" name="loading-fade" picking-mode="Ignore" class="screen-slot" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,3 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="loading-fade-root" picking-mode="Ignore" class="loading-fade" />
+</ui:UXML>

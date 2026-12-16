@@ -1,3 +1,5 @@
+using System;
+
 namespace WhereAreU.Core.Game
 {
     /// <summary>
@@ -9,6 +11,11 @@ namespace WhereAreU.Core.Game
         /// Current high-level lifecycle state.
         /// </summary>
         GameState CurrentState { get; }
+
+        /// <summary>
+        /// Optional UI hook invoked on Cancel before GameFlow resumes from Pause; return true to consume Cancel.
+        /// </summary>
+        Func<bool> CancelInterceptor { get; set; }
 
         /// <summary>
         /// Starts a new game by loading the opening level and entering the Playing state.

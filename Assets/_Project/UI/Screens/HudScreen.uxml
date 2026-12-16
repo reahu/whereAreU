@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="hud-root" picking-mode="Ignore" class="screen hud-layer">
+        <ui:VisualElement name="interaction-prompt-container" picking-mode="Ignore" class="hud-prompt">
+            <ui:Label name="interaction-prompt-label" text="" picking-mode="Ignore" class="hud-prompt__label" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

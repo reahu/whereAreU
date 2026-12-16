@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="main-menu-root" class="screen screen--centered">
+        <ui:VisualElement class="menu-panel">
+            <ui:Label name="main-menu-title" text="Where are u" class="menu-title" />
+            <ui:Button name="start-button" text="Start" class="menu-button" />
+            <ui:Button name="settings-button" text="Settings" class="menu-button" />
+            <ui:Button name="quit-button" text="Quit" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

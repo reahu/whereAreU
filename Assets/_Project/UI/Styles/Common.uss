@@ -1,0 +1,138 @@
+:root {
+    --color-bg: rgba(16, 18, 26, 0.92);
+    --color-surface: rgba(28, 32, 46, 0.96);
+    --color-primary: #3b82f6;
+    --color-primary-hover: #60a5fa;
+    --color-text: #f3f4f6;
+    --color-text-muted: #9ca3af;
+    --color-border: rgba(255, 255, 255, 0.14);
+    --font-size-xl: 44px;
+    --font-size-l: 28px;
+    --font-size-m: 20px;
+    --font-size-s: 16px;
+    --space-xs: 6px;
+    --space-s: 12px;
+    --space-m: 20px;
+    --space-l: 32px;
+    --radius-m: 10px;
+}
+
+.ui-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.screen-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.screen--hidden {
+    opacity: 0;
+}
+
+.screen--centered {
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+}
+
+.menu-panel {
+    min-width: 380px;
+    padding: var(--space-l);
+    background-color: var(--color-surface);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+    align-items: stretch;
+}
+
+.menu-title {
+    font-size: var(--font-size-xl);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-bottom: var(--space-l);
+}
+
+.menu-subtitle {
+    font-size: var(--font-size-l);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-bottom: var(--space-m);
+}
+
+.menu-button {
+    height: 52px;
+    margin-top: var(--space-s);
+    font-size: var(--font-size-m);
+    color: var(--color-text);
+    background-color: var(--color-primary);
+    border-width: 2px;
+    border-color: transparent;
+    border-radius: var(--radius-m);
+}
+
+.menu-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.menu-button:focus {
+    border-color: var(--color-text);
+    background-color: var(--color-primary-hover);
+}
+
+.hud-layer {
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 48px;
+}
+
+.hud-prompt {
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--color-surface);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+}
+
+.hud-prompt__label {
+    font-size: var(--font-size-m);
+    color: var(--color-text);
+}
+
+.settings-row {
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-s);
+    color: var(--color-text);
+}
+
+.loading-fade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #000000;
+    opacity: 0;
+}
