@@ -503,7 +503,7 @@ Commit:         <hash> <message>
 
 - [x] Phase 0: Safety net and tooling
 - [x] Phase 1: Remove template clutter, trim packages
-- [ ] Phase 2: Folder structure and asset moves
+- [x] Phase 2: Folder structure and asset moves
 - [ ] Phase 3: Assemblies, Core framework, ProjectSetup
 - [ ] Phase 4: Input
 - [ ] Phase 5: Core systems
