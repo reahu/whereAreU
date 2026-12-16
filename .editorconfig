@@ -1,0 +1,78 @@
+# EditorConfig for "Where are u" (Unity 6 / C#)
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# Formatting and code style
+csharp_prefer_braces = true:warning
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+csharp_style_namespace_declarations = block_scoped:suggestion
+csharp_using_directive_placement = outside_namespace:suggestion
+dotnet_sort_system_directives_first = true
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# Naming styles
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.interface_pascal_case.required_prefix = I
+dotnet_naming_style.interface_pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.private_field_camel_case.required_prefix = _
+dotnet_naming_style.private_field_camel_case.capitalization = camel_case
+
+dotnet_naming_style.static_field_camel_case.required_prefix = s_
+dotnet_naming_style.static_field_camel_case.capitalization = camel_case
+
+# Symbol groups
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private, internal, protected_internal, private_protected
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+
+dotnet_naming_symbols.private_instance_fields.applicable_kinds = field
+dotnet_naming_symbols.private_instance_fields.applicable_accessibilities = private, internal, protected_internal, private_protected
+
+dotnet_naming_symbols.types_and_members.applicable_kinds = class, struct, enum, delegate, method, property, event
+
+# Naming rules (ordered most-specific first)
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.severity = warning
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.symbols = interfaces
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.style = interface_pascal_case
+
+dotnet_naming_rule.constants_must_be_pascal_case.severity = warning
+dotnet_naming_rule.constants_must_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_must_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.private_static_fields_must_be_s_camel_case.severity = warning
+dotnet_naming_rule.private_static_fields_must_be_s_camel_case.symbols = private_static_fields
+dotnet_naming_rule.private_static_fields_must_be_s_camel_case.style = static_field_camel_case
+
+dotnet_naming_rule.private_instance_fields_must_be_underscore_camel_case.severity = warning
+dotnet_naming_rule.private_instance_fields_must_be_underscore_camel_case.symbols = private_instance_fields
+dotnet_naming_rule.private_instance_fields_must_be_underscore_camel_case.style = private_field_camel_case
+
+dotnet_naming_rule.types_and_members_must_be_pascal_case.severity = suggestion
+dotnet_naming_rule.types_and_members_must_be_pascal_case.symbols = types_and_members
+dotnet_naming_rule.types_and_members_must_be_pascal_case.style = pascal_case
+
+# Generated Input System C# wrapper
+[Assets/_Project/Scripts/Runtime/Core/Input/GameInput.cs]
+generated_code = true

@@ -501,7 +501,7 @@ Commit:         <hash> <message>
 
 ## 7. Progress
 
-- [ ] Phase 0: Safety net and tooling
+- [x] Phase 0: Safety net and tooling
 - [ ] Phase 1: Remove template clutter, trim packages
 - [ ] Phase 2: Folder structure and asset moves
 - [ ] Phase 3: Assemblies, Core framework, ProjectSetup
