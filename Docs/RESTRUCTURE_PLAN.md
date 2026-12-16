@@ -509,5 +509,5 @@ Commit:         <hash> <message>
 - [x] Phase 5: Core systems
 - [x] Phase 6: Gameplay foundation (needs D1, D2)
 - [x] Phase 7: UI
-- [ ] Phase 8: Quality pass
+- [x] Phase 8: Quality pass
 - [ ] Phase 9: Documentation
