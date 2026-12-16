@@ -507,7 +507,7 @@ Commit:         <hash> <message>
 - [x] Phase 3: Assemblies, Core framework, ProjectSetup
 - [x] Phase 4: Input
 - [x] Phase 5: Core systems
-- [ ] Phase 6: Gameplay foundation (needs D1, D2)
+- [x] Phase 6: Gameplay foundation (needs D1, D2)
 - [ ] Phase 7: UI
 - [ ] Phase 8: Quality pass
 - [ ] Phase 9: Documentation

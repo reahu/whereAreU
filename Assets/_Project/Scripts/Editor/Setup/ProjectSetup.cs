@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -13,6 +14,9 @@ using WhereAreU.Core.Input;
 using WhereAreU.Core.Save;
 using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
+using WhereAreU.Gameplay.Camera;
+using WhereAreU.Gameplay.Interaction;
+using WhereAreU.Gameplay.Player;
 
 namespace WhereAreU.Editor
 {
@@ -25,8 +29,18 @@ namespace WhereAreU.Editor
         private const string SystemsPrefabPath = "Assets/_Project/Resources/Systems.prefab";
         private const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
         private const string Level01ScenePath = "Assets/_Project/Scenes/Levels/Level_01.unity";
+        private const string SandboxMovementScenePath = "Assets/_Project/Scenes/Sandbox/Sandbox_Movement.unity";
+        private const string PlaceholderSpritePath = "Assets/_Project/Art/Sprites/SPR_Placeholder_Square.png";
+        private const string PlayerConfigPath = "Assets/_Project/Data/Config/PlayerConfig_Default.asset";
+        private const string CameraRigPrefabPath = "Assets/_Project/Prefabs/Systems/PF_CameraRig.prefab";
+        private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Characters/PF_Player.prefab";
         private const string MainMixerPath = "Assets/_Project/Audio/Mixers/MainMixer.mixer";
         private const string TagManagerPath = "ProjectSettings/TagManager.asset";
+
+        private const int PixelArtPpu = 32;
+        private const int ReferenceResolutionX = 640;
+        private const int ReferenceResolutionY = 360;
+        private const float DefaultOrthoSize = ReferenceResolutionY / (2f * PixelArtPpu);
 
         private static readonly string[] s_requiredFolders =
         {
@@ -97,6 +111,11 @@ namespace WhereAreU.Editor
             EnsureLayersAndSortingLayers(ref counters);
             EnsureSystemsPrefab(ref counters);
             EnsureMainMenuSceneAndBuildSettings(ref counters);
+            EnsurePlaceholderSprite(ref counters);
+            EnsurePlayerConfig(ref counters);
+            EnsureCameraRigPrefab(ref counters);
+            EnsurePlayerPrefab(ref counters);
+            EnsureSandboxMovementScene(ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
@@ -487,6 +506,236 @@ namespace WhereAreU.Editor
             {
                 counters.Unchanged++;
             }
+        }
+
+        private static void EnsurePlaceholderSprite(ref SetupCounters counters)
+        {
+            if (File.Exists(PlaceholderSpritePath))
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var texture = new Texture2D(PixelArtPpu, PixelArtPpu, TextureFormat.RGBA32, mipChain: false);
+            try
+            {
+                var pixels = new Color[PixelArtPpu * PixelArtPpu];
+                for (var i = 0; i < pixels.Length; i++)
+                {
+                    pixels[i] = Color.white;
+                }
+
+                texture.SetPixels(pixels);
+                texture.Apply();
+
+                var pngBytes = texture.EncodeToPNG();
+                File.WriteAllBytes(PlaceholderSpritePath, pngBytes);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+
+            AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
+            counters.Created++;
+        }
+
+        private static void EnsurePlayerConfig(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<PlayerConfig>(PlayerConfigPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var config = ScriptableObject.CreateInstance<PlayerConfig>();
+            AssetDatabase.CreateAsset(config, PlayerConfigPath);
+            counters.Created++;
+        }
+
+        private static void EnsureCameraRigPrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPrefabPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var root = new GameObject("PF_CameraRig");
+            try
+            {
+                var mainCamGo = new GameObject("Main Camera");
+                mainCamGo.tag = "MainCamera";
+                mainCamGo.transform.SetParent(root.transform, false);
+                mainCamGo.transform.localPosition = new Vector3(0f, 0f, -10f);
+
+                var cam = mainCamGo.AddComponent<Camera>();
+                cam.orthographic = true;
+                cam.orthographicSize = DefaultOrthoSize;
+                cam.backgroundColor = new Color(0.11f, 0.12f, 0.16f, 1f);
+                mainCamGo.AddComponent<AudioListener>();
+                mainCamGo.AddComponent<UniversalAdditionalCameraData>();
+                mainCamGo.AddComponent<CinemachineBrain>();
+
+                var pixelPerfect = mainCamGo.AddComponent<PixelPerfectCamera>();
+                pixelPerfect.assetsPPU = PixelArtPpu;
+                pixelPerfect.refResolutionX = ReferenceResolutionX;
+                pixelPerfect.refResolutionY = ReferenceResolutionY;
+
+                var vcamGo = new GameObject("CinemachineCamera");
+                vcamGo.transform.SetParent(root.transform, false);
+                vcamGo.transform.localPosition = new Vector3(0f, 0f, -10f);
+
+                var vcam = vcamGo.AddComponent<CinemachineCamera>();
+                var lens = vcam.Lens;
+                lens.OrthographicSize = DefaultOrthoSize;
+                vcam.Lens = lens;
+
+                var composer = vcamGo.AddComponent<CinemachinePositionComposer>();
+                composer.Damping = new Vector3(0.35f, 0.35f, 0f);
+                vcamGo.AddComponent<CinemachineConfiner2D>();
+                vcamGo.AddComponent<CinemachinePixelPerfect>();
+                vcamGo.AddComponent<CameraFollowBinder>();
+
+                PrefabUtility.SaveAsPrefabAsset(root, CameraRigPrefabPath);
+                counters.Created++;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        private static void EnsurePlayerPrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
+            var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(PlayerConfigPath);
+
+            var root = new GameObject("PF_Player");
+            try
+            {
+                root.layer = Layers.Player;
+
+                var body = root.AddComponent<Rigidbody2D>();
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                body.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+                var collider = root.AddComponent<CapsuleCollider2D>();
+                collider.size = new Vector2(0.8f, 1.0f);
+
+                var spriteRenderer = root.AddComponent<SpriteRenderer>();
+                spriteRenderer.sprite = sprite;
+                spriteRenderer.sortingLayerName = SortingLayers.Characters;
+                spriteRenderer.color = new Color(0.25f, 0.8f, 0.95f, 1f);
+
+                var motor = root.AddComponent<PlayerMotor2D>();
+                if (config != null)
+                {
+                    var serializedMotor = new SerializedObject(motor);
+                    serializedMotor.FindProperty("_config").objectReferenceValue = config;
+                    serializedMotor.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                root.AddComponent<PlayerController>();
+                root.AddComponent<PlayerAnimator>();
+                root.AddComponent<Interactor2D>();
+
+                PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
+                counters.Created++;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        private static void EnsureSandboxMovementScene(ref SetupCounters counters)
+        {
+            if (File.Exists(SandboxMovementScenePath))
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
+            var playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);
+            var cameraRigPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPrefabPath);
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var lightGo = new GameObject("Global Light 2D");
+            var light2D = lightGo.AddComponent<Light2D>();
+            light2D.lightType = Light2D.LightType.Global;
+            light2D.intensity = 1f;
+
+            CreateSandboxSolid("Floor", new Vector3(0f, -0.5f, 0f), new Vector3(30f, 1f, 1f), sprite);
+            CreateSandboxSolid("LeftWall", new Vector3(-15.5f, 4.5f, 0f), new Vector3(1f, 10f, 1f), sprite);
+            CreateSandboxSolid("RightWall", new Vector3(15.5f, 4.5f, 0f), new Vector3(1f, 10f, 1f), sprite);
+
+            var boundsGo = new GameObject("CameraBounds");
+            boundsGo.layer = Layers.Trigger;
+            var boundsCollider = boundsGo.AddComponent<PolygonCollider2D>();
+            boundsCollider.isTrigger = true;
+            boundsCollider.SetPath(0, new[]
+            {
+                new Vector2(-15f, -1f),
+                new Vector2(15f, -1f),
+                new Vector2(15f, 11f),
+                new Vector2(-15f, 11f),
+            });
+
+            if (cameraRigPrefab != null)
+            {
+                var rigInstance = (GameObject)PrefabUtility.InstantiatePrefab(cameraRigPrefab);
+                rigInstance.transform.position = Vector3.zero;
+                var confiner = rigInstance.GetComponentInChildren<CinemachineConfiner2D>();
+                if (confiner != null)
+                {
+                    confiner.BoundingShape2D = boundsCollider;
+                }
+            }
+
+            if (playerPrefab != null)
+            {
+                var playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
+                playerInstance.transform.position = new Vector3(0f, 1.5f, 0f);
+            }
+
+            var interactableGo = new GameObject("DebugInteractable");
+            interactableGo.layer = Layers.Interactable;
+            interactableGo.transform.position = new Vector3(3.5f, 0.5f, 0f);
+            var interactableSprite = interactableGo.AddComponent<SpriteRenderer>();
+            interactableSprite.sprite = sprite;
+            interactableSprite.sortingLayerName = SortingLayers.World;
+            interactableSprite.color = new Color(0.95f, 0.78f, 0.25f, 1f);
+            var interactableCollider = interactableGo.AddComponent<BoxCollider2D>();
+            interactableCollider.isTrigger = true;
+            interactableGo.AddComponent<DebugInteractable>();
+
+            EditorSceneManager.SaveScene(scene, SandboxMovementScenePath);
+            counters.Created++;
+        }
+
+        private static void CreateSandboxSolid(string objectName, Vector3 position, Vector3 scale, Sprite sprite)
+        {
+            var go = new GameObject(objectName);
+            go.layer = Layers.World;
+            go.transform.position = position;
+            go.transform.localScale = scale;
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingLayerName = SortingLayers.World;
+            sr.color = new Color(0.28f, 0.31f, 0.38f, 1f);
+
+            go.AddComponent<BoxCollider2D>();
         }
 
         private static bool BuildSettingsMatch(EditorBuildSettingsScene[] current, EditorBuildSettingsScene[] desired)
