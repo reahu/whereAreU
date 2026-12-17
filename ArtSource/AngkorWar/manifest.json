@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "source": "src_sky.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Sky.png",
+      "width": 1280,
+      "height": 720,
+      "keyColor": "",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": true
+    },
+    {
+      "source": "src_farsmoke.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_FarSmoke.png",
+      "width": 2560,
+      "height": 360,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": true,
+      "dither": false
+    },
+    {
+      "source": "src_temple.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Temple.png",
+      "width": 2048,
+      "height": 576,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    }
+  ]
+}
