@@ -47,6 +47,8 @@ namespace WhereAreU.Editor
         private const string PanelSettingsPath = "Assets/_Project/UI/PanelSettings.asset";
         private const string UIRootUxmlPath = "Assets/_Project/UI/Screens/UIRoot.uxml";
         private const string TagManagerPath = "ProjectSettings/TagManager.asset";
+        private const string UrpSpriteLitMaterialPath = "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat";
+        private const string UrpSpriteUnlitMaterialPath = "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat";
 
         private const string UIChildName = "[UI]";
         private const int UIReferenceWidth = 1920;
@@ -984,7 +986,452 @@ namespace WhereAreU.Editor
                 modified = true;
             }
 
+            modified |= EnsureAngkorWarBattleAmbience(root);
+            modified |= EnsureAngkorWarFiresAndSmoke(root);
+            modified |= EnsureAngkorWarArmiesAndArrows(root);
+            modified |= EnsureAngkorWarEmbers(root);
+
             return modified;
+        }
+
+        private static bool EnsureAngkorWarBattleAmbience(GameObject root)
+        {
+            if (root.TryGetComponent<BattleAmbience>(out _))
+            {
+                return false;
+            }
+
+            var ambience = root.AddComponent<BattleAmbience>();
+            var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(MainMixerPath);
+            if (mixer != null)
+            {
+                var sfxGroups = mixer.FindMatchingGroups("SFX");
+                if (sfxGroups != null && sfxGroups.Length > 0)
+                {
+                    var serialized = new SerializedObject(ambience);
+                    serialized.FindProperty("_sfxMixerGroup").objectReferenceValue = sfxGroups[0];
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+
+            return true;
+        }
+
+        private static bool EnsureAngkorWarFiresAndSmoke(GameObject root)
+        {
+            var temple = root.transform.Find("Temple");
+            if (temple == null)
+            {
+                return false;
+            }
+
+            var modified = false;
+            var fireFrames = LoadSequenceSprites("Fire_Wall", isUnit: false);
+            var bgSortingLayerId = SortingLayer.NameToID(SortingLayers.Background);
+            var firePositions = new[]
+            {
+                new Vector2(-9.5f, 1.55f),
+                new Vector2(-6.0f, 2.2f),
+                new Vector2(-1.8f, 1.85f),
+                new Vector2(3.2f, 2.35f),
+                new Vector2(8.4f, 1.65f),
+            };
+
+            for (var i = 0; i < firePositions.Length; i++)
+            {
+                var fireName = $"Fire_{i + 1:D2}";
+                if (temple.Find(fireName) != null)
+                {
+                    continue;
+                }
+
+                var fireGo = new GameObject(fireName);
+                fireGo.transform.SetParent(temple, false);
+                fireGo.transform.localPosition = new Vector3(firePositions[i].x, firePositions[i].y, 0f);
+
+                var sr = fireGo.AddComponent<SpriteRenderer>();
+                sr.sprite = fireFrames.Length > 0 ? fireFrames[0] : null;
+                sr.sortingLayerName = SortingLayers.Background;
+                sr.sortingOrder = -79;
+
+                var flipbook = fireGo.AddComponent<SpriteFlipbook>();
+                ConfigureFlipbook(flipbook, fireFrames, 8f, randomStart: true);
+
+                var pointLight = fireGo.AddComponent<Light2D>();
+                pointLight.lightType = Light2D.LightType.Point;
+                pointLight.color = new Color(1f, 0.7f, 0.28f, 1f);
+                pointLight.intensity = 1.15f;
+                pointLight.pointLightInnerRadius = 0.6f;
+                pointLight.pointLightOuterRadius = 3.5f;
+                pointLight.falloffIntensity = 0.6f;
+                pointLight.targetSortingLayers = new[] { bgSortingLayerId };
+
+                var flicker = fireGo.AddComponent<FireFlicker>();
+                var serializedFlicker = new SerializedObject(flicker);
+                serializedFlicker.FindProperty("_minIntensity").floatValue = 0.8f;
+                serializedFlicker.FindProperty("_maxIntensity").floatValue = 1.5f;
+                serializedFlicker.FindProperty("_frequency").floatValue = 6f;
+                serializedFlicker.ApplyModifiedPropertiesWithoutUndo();
+
+                modified = true;
+            }
+
+            var smokeSprite = LoadSingleFxSprite("SmokePuff");
+            var litMaterial = AssetDatabase.LoadAssetAtPath<Material>(UrpSpriteLitMaterialPath);
+            var smokePositions = new[]
+            {
+                new Vector2(-9.5f, 2.0f),
+                new Vector2(-1.8f, 2.3f),
+                new Vector2(8.4f, 2.1f),
+            };
+
+            for (var i = 0; i < smokePositions.Length; i++)
+            {
+                var smokeName = $"SmokeColumns_{i + 1:D2}";
+                if (temple.Find(smokeName) != null)
+                {
+                    continue;
+                }
+
+                var smokeGo = new GameObject(smokeName);
+                smokeGo.transform.SetParent(temple, false);
+                smokeGo.transform.localPosition = new Vector3(smokePositions[i].x, smokePositions[i].y, 0f);
+
+                var ps = smokeGo.AddComponent<ParticleSystem>();
+                var main = ps.main;
+                main.loop = true;
+                main.prewarm = true;
+                main.playOnAwake = true;
+                main.duration = 6f;
+                main.startLifetime = new ParticleSystem.MinMaxCurve(4f, 6.5f);
+                main.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.55f);
+                main.startSize = new ParticleSystem.MinMaxCurve(0.45f, 0.9f);
+                main.startColor = new ParticleSystem.MinMaxGradient(
+                    new Color(0.27f, 0.22f, 0.25f, 0.55f),
+                    new Color(0.42f, 0.36f, 0.36f, 0.35f));
+                main.maxParticles = 45;
+                main.simulationSpace = ParticleSystemSimulationSpace.Local;
+
+                var emission = ps.emission;
+                emission.rateOverTime = 7f;
+
+                var shape = ps.shape;
+                shape.shapeType = ParticleSystemShapeType.Cone;
+                shape.angle = 12f;
+                shape.radius = 0.25f;
+                shape.rotation = new Vector3(-90f, 0f, 0f);
+
+                var velocity = ps.velocityOverLifetime;
+                velocity.enabled = true;
+                velocity.space = ParticleSystemSimulationSpace.Local;
+                velocity.x = new ParticleSystem.MinMaxCurve(-0.55f, -0.25f);
+                velocity.y = new ParticleSystem.MinMaxCurve(0.45f, 0.85f);
+                velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+                var sizeOverLife = ps.sizeOverLifetime;
+                sizeOverLife.enabled = true;
+                sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.7f, 1f, 2.2f));
+
+                var colorOverLife = ps.colorOverLifetime;
+                colorOverLife.enabled = true;
+                var smokeGrad = new Gradient();
+                smokeGrad.SetKeys(
+                    new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                    new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.65f, 0.2f), new GradientAlphaKey(0f, 1f) });
+                colorOverLife.color = smokeGrad;
+
+                ConfigureParticleSpriteAndRenderer(ps, smokeSprite, litMaterial, SortingLayers.Background, -79);
+                modified = true;
+            }
+
+            return modified;
+        }
+
+        private static bool EnsureAngkorWarArmiesAndArrows(GameObject root)
+        {
+            var modified = false;
+
+            var farArmies = root.transform.Find("FarArmies");
+            if (farArmies != null)
+            {
+                const float FarY = 0.85f;
+                // B4: Siamese advance from the left (X < 0); Khmer hold the right (X > 0).
+                modified |= EnsureBackdropUnit(farArmies, "SiamRow_01", "SiamRow_March", new Vector2(-20f, FarY), -60, 6f, true, -21f, -19f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamRow_02", "SiamRow_March", new Vector2(-13f, FarY), -60, 6f, true, -14f, -12f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamRow_03", "SiamRow_March", new Vector2(-7f, FarY), -60, 6f, true, -8f, -6f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamRow_04", "SiamRow_March", new Vector2(-3f, FarY), -60, 6f, true, -4f, -1.8f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamElephantFar_01", "SiamElephantFar_Walk", new Vector2(-16f, FarY), -60, 6f, true, -17.5f, -14.5f, 0.35f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamElephantFar_02", "SiamElephantFar_Walk", new Vector2(-5f, FarY), -60, 6f, true, -6.5f, -3.5f, 0.35f);
+                modified |= EnsureBackdropUnit(farArmies, "SiamBannerFar_01", "SiamBanner_Wave", new Vector2(-11f, FarY), -60, 7f, true);
+                modified |= EnsureBackdropUnit(farArmies, "SiamBannerFar_02", "SiamBanner_Wave", new Vector2(-2.2f, FarY), -60, 7f, true);
+
+                modified |= EnsureBackdropUnit(farArmies, "KhmerRow_01", "KhmerRow_March", new Vector2(3f, FarY), -60, 6f, false, 1.8f, 4f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerRow_02", "KhmerRow_March", new Vector2(7f, FarY), -60, 6f, false, 6f, 8f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerRow_03", "KhmerRow_March", new Vector2(13f, FarY), -60, 6f, false, 12f, 14f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerRow_04", "KhmerRow_March", new Vector2(20f, FarY), -60, 6f, false, 19f, 21f, 0.25f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerElephantFar_01", "KhmerElephantFar_Walk", new Vector2(5f, FarY), -60, 6f, false, 3.5f, 6.5f, 0.35f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerElephantFar_02", "KhmerElephantFar_Walk", new Vector2(16f, FarY), -60, 6f, false, 14.5f, 17.5f, 0.35f);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerBannerFar_01", "KhmerBanner_Wave", new Vector2(2.2f, FarY), -60, 7f, false);
+                modified |= EnsureBackdropUnit(farArmies, "KhmerBannerFar_02", "KhmerBanner_Wave", new Vector2(11f, FarY), -60, 7f, false);
+            }
+
+            var battleLine = root.transform.Find("BattleLine");
+            if (battleLine != null)
+            {
+                const float NearY = 0.25f;
+                // Siamese attackers (left side, X < 0; walkers stay strictly < -0.7).
+                modified |= EnsureBackdropUnit(battleLine, "SiamSpear_01", "SiamSpear_Fight", new Vector2(-22f, NearY), -50, 7f, true, -23.2f, -20.8f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamSpear_02", "SiamSpear_Fight", new Vector2(-14f, NearY), -50, 7f, true, -15.2f, -12.8f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamSpear_03", "SiamSpear_Fight", new Vector2(-7.5f, NearY), -50, 7f, true, -8.7f, -6.3f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamSpear_04", "SiamSpear_Fight", new Vector2(-3.5f, NearY), -50, 7f, true, -4.5f, -2.4f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamSpear_05", "SiamSpear_Fight", new Vector2(-1.6f, NearY), -50, 7f, true, -2.4f, -0.8f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamArcher_01", "SiamArcher_Shoot", new Vector2(-18f, NearY), -50, 6f, true);
+                modified |= EnsureBackdropUnit(battleLine, "SiamArcher_02", "SiamArcher_Shoot", new Vector2(-10f, NearY), -50, 6f, true);
+                modified |= EnsureBackdropUnit(battleLine, "SiamArcher_03", "SiamArcher_Shoot", new Vector2(-5f, NearY), -50, 6f, true);
+                modified |= EnsureBackdropUnit(battleLine, "SiamElephant_01", "SiamElephant_Walk", new Vector2(-16f, NearY), -51, 6f, true, -18f, -14f, 0.4f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamElephant_02", "SiamElephant_Walk", new Vector2(-6f, NearY), -51, 6f, true, -8f, -3.5f, 0.4f);
+                modified |= EnsureBackdropUnit(battleLine, "SiamBanner_01", "SiamBanner_Wave", new Vector2(-8.5f, NearY), -50, 7f, true);
+
+                // Khmer defenders (right side, X > 0; walkers stay strictly > +0.7).
+                modified |= EnsureBackdropUnit(battleLine, "KhmerSpear_01", "KhmerSpear_Fight", new Vector2(1.6f, NearY), -50, 7f, false, 0.8f, 2.4f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerSpear_02", "KhmerSpear_Fight", new Vector2(3.5f, NearY), -50, 7f, false, 2.4f, 4.5f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerSpear_03", "KhmerSpear_Fight", new Vector2(7.5f, NearY), -50, 7f, false, 6.3f, 8.7f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerSpear_04", "KhmerSpear_Fight", new Vector2(14f, NearY), -50, 7f, false, 12.8f, 15.2f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerSpear_05", "KhmerSpear_Fight", new Vector2(22f, NearY), -50, 7f, false, 20.8f, 23.2f, 0.45f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerArcher_01", "KhmerArcher_Shoot", new Vector2(5f, NearY), -50, 6f, false);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerArcher_02", "KhmerArcher_Shoot", new Vector2(10f, NearY), -50, 6f, false);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerArcher_03", "KhmerArcher_Shoot", new Vector2(18f, NearY), -50, 6f, false);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerElephant_01", "KhmerElephant_Walk", new Vector2(15f, NearY), -51, 6f, false, 13f, 17f, 0.4f);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerBallista_01", "KhmerBallista_Idle", new Vector2(6.5f, NearY), -51, 6f, false);
+                modified |= EnsureBackdropUnit(battleLine, "KhmerBanner_01", "KhmerBanner_Wave", new Vector2(8.5f, NearY), -50, 7f, false);
+
+                // Arrow volleys from each side (Background -55, Sprite-Unlit-Default).
+                var arrowSprite = LoadSingleFxSprite("Arrow");
+                var unlitMaterial = AssetDatabase.LoadAssetAtPath<Material>(UrpSpriteUnlitMaterialPath);
+                modified |= EnsureArrowVolley(battleLine, "ArrowVolleys_Siam", new Vector2(-10f, NearY + 0.8f), shootsRight: true, arrowSprite, unlitMaterial);
+                modified |= EnsureArrowVolley(battleLine, "ArrowVolleys_Khmer", new Vector2(10f, NearY + 0.8f), shootsRight: false, arrowSprite, unlitMaterial);
+            }
+
+            return modified;
+        }
+
+        private static bool EnsureArrowVolley(
+            Transform parent,
+            string childName,
+            Vector2 localPosition,
+            bool shootsRight,
+            Sprite arrowSprite,
+            Material unlitMaterial)
+        {
+            if (parent.Find(childName) != null)
+            {
+                return false;
+            }
+
+            var go = new GameObject(childName);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = new Vector3(localPosition.x, localPosition.y, 0f);
+
+            var ps = go.AddComponent<ParticleSystem>();
+            var main = ps.main;
+            main.loop = true;
+            main.prewarm = true;
+            main.playOnAwake = true;
+            main.duration = 4.5f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1.6f, 2.2f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(7.5f, 9.5f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.06f);
+            main.startColor = Color.white;
+            main.gravityModifier = 0.55f;
+            main.maxParticles = 60;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+
+            var emission = ps.emission;
+            emission.rateOverTime = 0f;
+            var burst = new ParticleSystem.Burst(shootsRight ? 0.5f : 2.5f, 12, 20, 1, 4.5f);
+            emission.SetBursts(new[] { burst });
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 8f;
+            shape.radius = 1.5f;
+            // Aim along an upward parabolic arc toward the opposing army.
+            shape.rotation = shootsRight ? new Vector3(-38f, 90f, 0f) : new Vector3(-38f, -90f, 0f);
+
+            var renderer = ConfigureParticleSpriteAndRenderer(ps, arrowSprite, unlitMaterial, SortingLayers.Background, -55);
+            renderer.renderMode = ParticleSystemRenderMode.Stretch;
+            renderer.cameraVelocityScale = 0f;
+            renderer.velocityScale = 0.02f;
+            renderer.lengthScale = 3.2f;
+
+            return true;
+        }
+
+        private static bool EnsureAngkorWarEmbers(GameObject root)
+        {
+            var embersLayer = root.transform.Find("Embers");
+            if (embersLayer == null || embersLayer.Find("Embers_Particles") != null)
+            {
+                return false;
+            }
+
+            var go = new GameObject("Embers_Particles");
+            go.transform.SetParent(embersLayer, false);
+            go.transform.localPosition = new Vector3(0f, -5.5f, 0f);
+
+            var ps = go.AddComponent<ParticleSystem>();
+            var main = ps.main;
+            main.loop = true;
+            main.prewarm = true;
+            main.playOnAwake = true;
+            main.duration = 6f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(4f, 7f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1.1f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.08f);
+            // Keep foreground/effects alpha <= 0.35 (Rule 4) so gameplay contrast stays highest.
+            main.startColor = new ParticleSystem.MinMaxGradient(
+                new Color(1f, 0.96f, 0.72f, 0.34f),
+                new Color(0.94f, 0.4f, 0.16f, 0.28f));
+            main.maxParticles = 80;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+
+            var emission = ps.emission;
+            emission.rateOverTime = 12f;
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(22f, 0.5f, 0.1f);
+
+            var velocity = ps.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.space = ParticleSystemSimulationSpace.Local;
+            velocity.x = new ParticleSystem.MinMaxCurve(-1.2f, -0.4f);
+            velocity.y = new ParticleSystem.MinMaxCurve(1.1f, 2.0f);
+            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+            var emberSprite = LoadSingleFxSprite("Ember");
+            var unlitMaterial = AssetDatabase.LoadAssetAtPath<Material>(UrpSpriteUnlitMaterialPath);
+            ConfigureParticleSpriteAndRenderer(ps, emberSprite, unlitMaterial, SortingLayers.Effects, 0);
+
+            return true;
+        }
+
+        private static bool EnsureBackdropUnit(
+            Transform parent,
+            string childName,
+            string sequenceKey,
+            Vector2 localPosition,
+            int sortingOrder,
+            float fps,
+            bool spriteFacesRight,
+            float? minX = null,
+            float? maxX = null,
+            float walkSpeed = 0f)
+        {
+            if (parent.Find(childName) != null)
+            {
+                return false;
+            }
+
+            var frames = LoadSequenceSprites(sequenceKey, isUnit: true);
+            var go = new GameObject(childName);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = new Vector3(localPosition.x, localPosition.y, 0f);
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = frames.Length > 0 ? frames[0] : null;
+            sr.sortingLayerName = SortingLayers.Background;
+            sr.sortingOrder = sortingOrder;
+
+            var flipbook = go.AddComponent<SpriteFlipbook>();
+            ConfigureFlipbook(flipbook, frames, fps, randomStart: true);
+
+            if (minX.HasValue && maxX.HasValue && walkSpeed > 0f)
+            {
+                var walker = go.AddComponent<BackdropWalker>();
+                var serialized = new SerializedObject(walker);
+                serialized.FindProperty("_minX").floatValue = minX.Value;
+                serialized.FindProperty("_maxX").floatValue = maxX.Value;
+                serialized.FindProperty("_speed").floatValue = walkSpeed;
+                serialized.FindProperty("_pauseSeconds").floatValue = 0.8f;
+                serialized.FindProperty("_startMovingRight").boolValue = spriteFacesRight;
+                serialized.FindProperty("_spriteFacesRight").boolValue = spriteFacesRight;
+                serialized.FindProperty("_enableBob").boolValue = true;
+                serialized.FindProperty("_pixelsPerUnit").intValue = AngkorWarLayout.PixelsPerUnit;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            return true;
+        }
+
+        private static void ConfigureFlipbook(SpriteFlipbook flipbook, Sprite[] frames, float fps, bool randomStart)
+        {
+            var serialized = new SerializedObject(flipbook);
+            var framesProp = serialized.FindProperty("_frames");
+            framesProp.arraySize = frames.Length;
+            for (var i = 0; i < frames.Length; i++)
+            {
+                framesProp.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            }
+
+            serialized.FindProperty("_fps").floatValue = fps;
+            serialized.FindProperty("_randomStart").boolValue = randomStart;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static ParticleSystemRenderer ConfigureParticleSpriteAndRenderer(
+            ParticleSystem ps,
+            Sprite sprite,
+            Material material,
+            string sortingLayerName,
+            int sortingOrder)
+        {
+            if (sprite != null)
+            {
+                var sheet = ps.textureSheetAnimation;
+                sheet.enabled = true;
+                sheet.mode = ParticleSystemAnimationMode.Sprites;
+                sheet.AddSprite(sprite);
+            }
+
+            var renderer = ps.GetComponent<ParticleSystemRenderer>();
+            renderer.sortingLayerName = sortingLayerName;
+            renderer.sortingOrder = sortingOrder;
+            if (material != null)
+            {
+                renderer.sharedMaterial = material;
+            }
+
+            return renderer;
+        }
+
+        private static Sprite[] LoadSequenceSprites(string key, bool isUnit)
+        {
+            var sequences = isUnit ? AngkorWarLayout.Units : AngkorWarLayout.Fx;
+            for (var i = 0; i < sequences.Count; i++)
+            {
+                if (!string.Equals(sequences[i].Key, key, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                var seq = sequences[i];
+                var result = new Sprite[seq.FrameCount];
+                for (var f = 0; f < seq.FrameCount; f++)
+                {
+                    result[f] = AssetDatabase.LoadAssetAtPath<Sprite>(seq.GetFrameAssetPath(f));
+                }
+
+                return result;
+            }
+
+            return Array.Empty<Sprite>();
+        }
+
+        private static Sprite LoadSingleFxSprite(string key)
+        {
+            var sprites = LoadSequenceSprites(key, isUnit: false);
+            return sprites.Length > 0 ? sprites[0] : null;
         }
 
         private static Color ComputeFillTintForEmberSprite(string rrggbb)
