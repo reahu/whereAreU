@@ -155,3 +155,48 @@ For generic static classes like `EventBus<T>`, static constructors do not re-run
    - Map its path in `ProjectSetup.s_scenePathsByName`.
    - Run **Tools ▸ Where Are U ▸ Run Project Setup** (or `Tools/verify.ps1`) to update Build Settings and verify `ProjectConfigTests` + `BuildScenesSmokeTests`.
 3. Drop `PF_CameraRig`, `PF_Player`, and a `CameraBounds` trigger (`PolygonCollider2D` on layer `Trigger`) into playable level scenes.
+
+---
+
+## 7. Backdrops
+
+Side-scrolling parallax backdrops (such as `Assets/_Project/Prefabs/Environment/PF_Backdrop_AngkorWar.prefab`) live under `WhereAreU.Gameplay.Backdrop` and are strictly decorative (no `Collider2D`, no `Rigidbody2D`, and no gameplay layers).
+
+### How Follow Factors Work
+
+`ParallaxRig` on the prefab root collects child `ParallaxLayer` components once in `Awake()` and drives them in lockstep with the camera (`CinemachineCore.CameraUpdatedEvent` when a `CinemachineBrain` is present, or `LateUpdate()` as a fallback), wrapped in a `Backdrop.Parallax` `ProfilerMarker` with 0 B GC allocation per frame.
+
+Each layer computes its position from its authored anchor (`_anchorCameraPosition` on the rig) and the camera displacement:
+
+```text
+layerPosition = anchor + (cameraPosition - anchorCameraPosition) * follow
+```
+
+- **`follow = 0`:** fixed in world space, moving at the same speed as platforms and the player.
+- **`follow = 1`:** locked to the camera, as if infinitely far away (e.g. `Sky` and `Embers`).
+- **`0 < follow < 1`:** distant midground/background layers (`FarSmoke`, `Temple`, `Moat`, `FarArmies`, `BattleLine`, `GroundHaze`); values closer to 1 feel farther away.
+- **`follow < 0`:** foreground parallax in front of gameplay (e.g. `NearSmoke` at `-0.15 / 0`), kept at `alpha <= 0.35` so gameplay stays highest contrast.
+
+Looping layers (`_loopX = true`) use `SpriteDrawMode.Tiled` sized to `(ceil(20 / tileWidth) + 2) * tileWidth` and wrap around `cameraX` via `ParallaxMath.WrapX`. Solid horizon layers carry a `Fill` child stretched 20 units downward so vertical jumps never reveal a gap.
+
+### Lighting & Host Scenes
+
+- `PF_Backdrop_AngkorWar` owns its own `Global Light 2D` (`BackdropGlobalLight`) and fire point lights, all targeting **only** the `Background` sorting layer.
+- Any scene hosting a backdrop prefab must set its own `Global Light 2D` `targetSortingLayers` to every sorting layer **except** `Background` (two global lights on the same sorting layer emit a URP warning and fail smoke tests).
+
+### Replace Art in Place
+
+All backdrop PNGs under `Assets/_Project/Art/Backgrounds/AngkorWar/` are packed into `ATLAS_AngkorWar.spriteatlasv2`, use `64 PPU`, `Point` filtering, `Full Rect` mesh, bottom-centre pivot, binary alpha (`0` or `255`), and strictly the 32 colours in `ArtSource/AngkorWar/palette.hex` (enforced by `AngkorWarArtAuditTests`).
+
+To replace any sprite with hand-painted Aseprite art or a newly generated source:
+
+1. Close the Unity Editor.
+2. **Overwrite the target PNG's bytes under the exact same file name** — never delete, rename, or regenerate its `.meta` file, so every prefab and flipbook GUID reference survives intact.
+   - If converting from high-resolution art in `ArtSource/AngkorWar/`, update `ArtSource/AngkorWar/manifest.json` and run `WhereAreU.Editor.Art.PixelArtConverter.RunBatch` (or **Tools ▸ Where Are U ▸ Convert Angkor War Pixel Art**).
+3. Run `Tools/verify.ps1 -Preview` to confirm the art audit passes and inspect the updated captures in `Logs/preview/angkorwar_*.png`.
+
+### Add a Layer
+
+1. Add a new `LayerSpec` entry to `AngkorWarLayout.s_layers` in `Assets/_Project/Scripts/Editor/Backdrop/AngkorWarLayout.cs` (using `SortingLayers` constants, follow factors, pixel dimensions, looping, drift, and optional bottom fill hex).
+2. Add a placeholder drawing branch for the new layer name in `BackdropPlaceholderGenerator.cs` (or supply the finished palette-locked PNG at `Layers/SPR_AngkorWar_<ChildName>.png`).
+3. Run **Tools ▸ Where Are U ▸ Run Project Setup** (or `Tools/verify.ps1 -Preview`). `ProjectSetup` generates any missing placeholder PNG and appends only missing children to `PF_Backdrop_AngkorWar.prefab` without overwriting tuned inspector values.

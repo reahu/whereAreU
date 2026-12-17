@@ -436,4 +436,4 @@ Commit:         <hash> <message>
 - [x] Phase B: Parallax rig, prefab, sandbox
 - [x] Phase C: Bring the battle to life
 - [x] Phase D: Final art (D1 / D2 / D3)
-- [ ] Phase E: Placement, performance, docs
+- [x] Phase E: Placement, performance, docs
