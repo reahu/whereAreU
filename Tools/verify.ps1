@@ -8,7 +8,8 @@
 [CmdletBinding()]
 param(
     [switch]$SkipTests,
-    [switch]$SkipPlayMode
+    [switch]$SkipPlayMode,
+    [switch]$Preview
 )
 
 Set-StrictMode -Version Latest
@@ -162,20 +163,60 @@ foreach ($w in ($projectWarnings | Select-Object -First 20)) {
     Write-Host "  WARN L$($w.LineNumber): $($w.Line.Trim())"
 }
 
-if ($SkipTests) {
+if ($SkipTests -and -not $Preview) {
     exit 0
 }
 
-# Step 2: EditMode tests
-if (-not (Invoke-UnityTestSuite -Platform 'EditMode')) {
-    exit 1
-}
-
-# Step 3: PlayMode tests
-if (-not $SkipPlayMode) {
-    if (-not (Invoke-UnityTestSuite -Platform 'PlayMode')) {
+if (-not $SkipTests) {
+    # Step 2: EditMode tests
+    if (-not (Invoke-UnityTestSuite -Platform 'EditMode')) {
         exit 1
     }
+
+    # Step 3: PlayMode tests
+    if (-not $SkipPlayMode) {
+        if (-not (Invoke-UnityTestSuite -Platform 'PlayMode')) {
+            exit 1
+        }
+    }
+}
+
+# Step 4: Optional backdrop preview capture (runs without -nographics)
+if ($Preview) {
+    $previewLog = Join-Path $LogsDir 'verify-preview.log'
+    if (Test-Path -LiteralPath $previewLog) {
+        Remove-Item -LiteralPath $previewLog -Force
+    }
+
+    $previewArgs = @(
+        '-batchmode',
+        '-quit',
+        '-projectPath', "`"$Proj`"",
+        '-executeMethod', 'WhereAreU.Editor.Backdrop.BackdropPreviewCapture.RunBatch',
+        '-logFile', "`"$previewLog`""
+    )
+
+    $proc = Start-Process -FilePath $Unity -ArgumentList $previewArgs -Wait -PassThru -NoNewWindow
+    $exitCode = $proc.ExitCode
+
+    if (Test-LicenseFailure -LogPath $previewLog) {
+        Write-StepResult -Status 'FAIL' -Step 'Preview' -Detail 'Unity batch mode failed on licensing. Open the project once in the Unity Editor and retry.'
+        exit 1
+    }
+
+    $previewDir = Join-Path $LogsDir 'preview'
+    $captured = if (Test-Path -LiteralPath $previewDir) {
+        @(Get-ChildItem -LiteralPath $previewDir -Filter 'angkorwar_*.png')
+    } else {
+        @()
+    }
+
+    if ($exitCode -ne 0 -or $captured.Count -eq 0) {
+        Write-StepResult -Status 'FAIL' -Step 'Preview' -Detail "exit=$exitCode, files=$($captured.Count), log=$previewLog"
+        exit 1
+    }
+
+    Write-StepResult -Status 'PASS' -Step 'Preview' -Detail "files=$($captured.Count), dir=$previewDir"
 }
 
 exit 0

@@ -28,6 +28,7 @@ namespace WhereAreU.Editor.Backdrop
         public const string PrefabAssetPath = "Assets/_Project/Prefabs/Environment/PF_Backdrop_AngkorWar.prefab";
         public const string AtlasAssetPath = "Assets/_Project/Art/Backgrounds/AngkorWar/ATLAS_AngkorWar.spriteatlasv2";
         public const string SandboxSceneAssetPath = "Assets/_Project/Scenes/Sandbox/Sandbox_AngkorWar.unity";
+        public const string EmberSpriteAssetPath = "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Ember.png";
 
         /// <summary>
         /// Specification for a single parallax layer child in <c>PF_Backdrop_AngkorWar</c>.
@@ -44,8 +45,11 @@ namespace WhereAreU.Editor.Backdrop
             public bool LoopX { get; }
             public float AutoScrollX { get; }
             public float RendererAlpha { get; }
+            public Vector2 DefaultLocalPosition { get; }
+            public string FillHex { get; }
 
             public bool HasLayerSprite => Width > 0 && Height > 0;
+            public bool HasFill => !string.IsNullOrEmpty(FillHex);
 
             public string AssetPath => HasLayerSprite
                 ? $"{LayersFolderAssetPath}/SPR_AngkorWar_{ChildName}.png"
@@ -61,6 +65,8 @@ namespace WhereAreU.Editor.Backdrop
                 int height,
                 bool loopX,
                 float autoScrollX,
+                Vector2 defaultLocalPosition,
+                string fillHex = null,
                 float rendererAlpha = 1f)
             {
                 Id = id;
@@ -72,6 +78,8 @@ namespace WhereAreU.Editor.Backdrop
                 Height = height;
                 LoopX = loopX;
                 AutoScrollX = autoScrollX;
+                DefaultLocalPosition = defaultLocalPosition;
+                FillHex = fillHex;
                 RendererAlpha = rendererAlpha;
             }
         }
@@ -161,15 +169,15 @@ namespace WhereAreU.Editor.Backdrop
 
         private static readonly LayerSpec[] s_layers =
         {
-            new("L0", "Sky", SortingLayers.Background, -100, new Vector2(1f, 1f), 1280, 720, false, 0f),
-            new("L1", "FarSmoke", SortingLayers.Background, -90, new Vector2(0.97f, 1f), 2560, 360, true, -0.15f),
-            new("L2", "Temple", SortingLayers.Background, -80, new Vector2(0.92f, 0.97f), 2048, 576, false, 0f),
-            new("L3", "Moat", SortingLayers.Background, -70, new Vector2(0.85f, 0.95f), 1280, 256, true, 0f),
-            new("L4", "FarArmies", SortingLayers.Background, -60, new Vector2(0.75f, 0.9f), 0, 0, false, 0f),
-            new("L5", "BattleLine", SortingLayers.Background, -50, new Vector2(0.6f, 0.85f), 0, 0, false, 0f),
-            new("L6", "GroundHaze", SortingLayers.Background, -40, new Vector2(0.5f, 0.8f), 1280, 192, true, 0f),
-            new("F1", "NearSmoke", SortingLayers.Foreground, 0, new Vector2(-0.15f, 0f), 1280, 360, true, -0.4f, 0.3f),
-            new("F2", "Embers", SortingLayers.Effects, 0, new Vector2(1f, 1f), 0, 0, false, 0f),
+            new("L0", "Sky", SortingLayers.Background, -100, new Vector2(1f, 1f), 1280, 720, false, 0f, new Vector2(0f, -5.625f)),
+            new("L1", "FarSmoke", SortingLayers.Background, -90, new Vector2(0.97f, 1f), 2560, 360, true, -0.15f, new Vector2(0f, -1.5f)),
+            new("L2", "Temple", SortingLayers.Background, -80, new Vector2(0.92f, 0.97f), 2048, 576, false, 0f, new Vector2(3f, -4.9f), "7a3f2d"),
+            new("L3", "Moat", SortingLayers.Background, -70, new Vector2(0.85f, 0.95f), 1280, 256, true, 0f, new Vector2(0f, -4.5f), "1f2a3a"),
+            new("L4", "FarArmies", SortingLayers.Background, -60, new Vector2(0.75f, 0.9f), 0, 0, false, 0f, new Vector2(0f, -3.4f)),
+            new("L5", "BattleLine", SortingLayers.Background, -50, new Vector2(0.6f, 0.85f), 0, 0, false, 0f, new Vector2(0f, -3.8f)),
+            new("L6", "GroundHaze", SortingLayers.Background, -40, new Vector2(0.5f, 0.8f), 1280, 192, true, 0f, new Vector2(0f, -5.625f), "262029"),
+            new("F1", "NearSmoke", SortingLayers.Foreground, 0, new Vector2(-0.15f, 0f), 1280, 360, true, -0.4f, new Vector2(0f, -5f), null, 0.3f),
+            new("F2", "Embers", SortingLayers.Effects, 0, new Vector2(1f, 1f), 0, 0, false, 0f, Vector2.zero),
         };
 
         private static readonly SpriteSequenceSpec[] s_units =

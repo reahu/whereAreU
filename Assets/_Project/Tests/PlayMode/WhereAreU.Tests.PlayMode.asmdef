@@ -6,7 +6,9 @@
     "UnityEditor.TestRunner",
     "WhereAreU.Core",
     "WhereAreU.Gameplay",
-    "WhereAreU.UI"
+    "WhereAreU.UI",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
   ],
   "overrideReferences": true,
   "precompiledReferences": [

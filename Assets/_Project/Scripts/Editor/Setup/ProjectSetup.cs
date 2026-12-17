@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -18,6 +20,7 @@ using WhereAreU.Core.Save;
 using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
 using WhereAreU.Editor.Backdrop;
+using WhereAreU.Gameplay.Backdrop;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Interaction;
 using WhereAreU.Gameplay.Player;
@@ -127,10 +130,13 @@ namespace WhereAreU.Editor
             EnsureMainMenuSceneAndBuildSettings(ref counters);
             EnsurePlaceholderSprite(ref counters);
             EnsureAngkorWarBackdropArt(ref counters);
+            EnsureAngkorWarSpriteAtlas(ref counters);
             EnsurePlayerConfig(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
+            EnsureAngkorWarBackdropPrefab(ref counters);
             EnsureSandboxMovementScene(ref counters);
+            EnsureSandboxAngkorWarScene(ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
@@ -635,14 +641,18 @@ namespace WhereAreU.Editor
             if (File.Exists(PlaceholderSpritePath))
             {
                 var existingTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(PlaceholderSpritePath);
+                var existingSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
                 var importer = AssetImporter.GetAtPath(PlaceholderSpritePath) as TextureImporter;
                 var sizeMatches = existingTexture != null &&
                                   existingTexture.width == PixelArtPpu &&
                                   existingTexture.height == PixelArtPpu;
                 var ppuMatches = importer != null &&
                                  Mathf.Approximately(importer.spritePixelsPerUnit, PixelArtPpu);
+                var spriteRectMatches = existingSprite != null &&
+                                        Mathf.Approximately(existingSprite.rect.width, PixelArtPpu) &&
+                                        Mathf.Approximately(existingSprite.rect.height, PixelArtPpu);
 
-                if (sizeMatches && ppuMatches)
+                if (sizeMatches && ppuMatches && spriteRectMatches)
                 {
                     counters.Unchanged++;
                     return;
@@ -651,16 +661,39 @@ namespace WhereAreU.Editor
                 if (!sizeMatches)
                 {
                     WriteWhiteSquarePng(PlaceholderSpritePath, PixelArtPpu);
+                    AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
+                    importer = AssetImporter.GetAtPath(PlaceholderSpritePath) as TextureImporter;
                 }
 
-                if (importer != null && !ppuMatches)
+                if (importer != null)
                 {
-                    importer.spritePixelsPerUnit = PixelArtPpu;
-                    importer.SaveAndReimport();
-                }
-                else
-                {
-                    AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
+                    var reimport = false;
+                    if (!Mathf.Approximately(importer.spritePixelsPerUnit, PixelArtPpu))
+                    {
+                        importer.spritePixelsPerUnit = PixelArtPpu;
+                        reimport = true;
+                    }
+
+                    if (importer.spriteImportMode == SpriteImportMode.Multiple && !spriteRectMatches)
+                    {
+                        var serializedImporter = new SerializedObject(importer);
+                        var spritesProp = serializedImporter.FindProperty("m_SpriteSheet.m_Sprites");
+                        if (spritesProp != null && spritesProp.arraySize > 0)
+                        {
+                            var rectProp = spritesProp.GetArrayElementAtIndex(0).FindPropertyRelative("m_Rect");
+                            if (rectProp != null)
+                            {
+                                rectProp.rectValue = new Rect(0f, 0f, PixelArtPpu, PixelArtPpu);
+                                serializedImporter.ApplyModifiedPropertiesWithoutUndo();
+                                reimport = true;
+                            }
+                        }
+                    }
+
+                    if (reimport)
+                    {
+                        importer.SaveAndReimport();
+                    }
                 }
 
                 counters.Updated++;
@@ -730,6 +763,331 @@ namespace WhereAreU.Editor
             {
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             }
+        }
+
+        private static void EnsureAngkorWarSpriteAtlas(ref SetupCounters counters)
+        {
+            var created = false;
+            if (!File.Exists(AngkorWarLayout.AtlasAssetPath))
+            {
+                var folderObj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(AngkorWarLayout.ArtRootAssetPath);
+                if (folderObj == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Could not load Angkor War art folder '{AngkorWarLayout.ArtRootAssetPath}' for sprite atlas packing.");
+                }
+
+                var atlas = new SpriteAtlasAsset();
+                atlas.Add(new[] { folderObj });
+                SpriteAtlasAsset.Save(atlas, AngkorWarLayout.AtlasAssetPath);
+                AssetDatabase.ImportAsset(AngkorWarLayout.AtlasAssetPath, ImportAssetOptions.ForceSynchronousImport);
+                created = true;
+            }
+
+            var importer = AssetImporter.GetAtPath(AngkorWarLayout.AtlasAssetPath) as SpriteAtlasImporter;
+            if (importer == null)
+            {
+                if (created)
+                {
+                    counters.Created++;
+                }
+                else
+                {
+                    counters.Unchanged++;
+                }
+
+                return;
+            }
+
+            var packing = importer.packingSettings;
+            var texture = importer.textureSettings;
+            var platform = importer.GetPlatformSettings("DefaultTexturePlatform");
+
+            var needsUpdate =
+                packing.padding != 2 ||
+                packing.enableRotation ||
+                packing.enableTightPacking ||
+                texture.filterMode != FilterMode.Point ||
+                texture.generateMipMaps ||
+                !texture.sRGB ||
+                platform.maxTextureSize != 4096 ||
+                platform.textureCompression != TextureImporterCompression.Uncompressed;
+
+            if (needsUpdate)
+            {
+                packing.padding = 2;
+                packing.enableRotation = false;
+                packing.enableTightPacking = false;
+                importer.packingSettings = packing;
+
+                texture.filterMode = FilterMode.Point;
+                texture.generateMipMaps = false;
+                texture.sRGB = true;
+                importer.textureSettings = texture;
+
+                platform.maxTextureSize = 4096;
+                platform.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SetPlatformSettings(platform);
+
+                importer.SaveAndReimport();
+            }
+
+            if (created)
+            {
+                counters.Created++;
+            }
+            else if (needsUpdate)
+            {
+                counters.Updated++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static void EnsureAngkorWarBackdropPrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(AngkorWarLayout.PrefabAssetPath) == null)
+            {
+                var temp = new GameObject("PF_Backdrop_AngkorWar");
+                try
+                {
+                    EnsureAngkorWarBackdropHierarchy(temp);
+                    PrefabUtility.SaveAsPrefabAsset(temp, AngkorWarLayout.PrefabAssetPath);
+                    counters.Created++;
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(temp);
+                }
+
+                return;
+            }
+
+            var root = PrefabUtility.LoadPrefabContents(AngkorWarLayout.PrefabAssetPath);
+            try
+            {
+                var modified = EnsureAngkorWarBackdropHierarchy(root);
+                if (modified)
+                {
+                    PrefabUtility.SaveAsPrefabAsset(root, AngkorWarLayout.PrefabAssetPath);
+                    counters.Updated++;
+                }
+                else
+                {
+                    counters.Unchanged++;
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private static bool EnsureAngkorWarBackdropHierarchy(GameObject root)
+        {
+            var modified = false;
+
+            if (!root.TryGetComponent<ParallaxRig>(out _))
+            {
+                var rig = root.AddComponent<ParallaxRig>();
+                var serializedRig = new SerializedObject(rig);
+                serializedRig.FindProperty("_anchorCameraPosition").vector2Value = Vector2.zero;
+                serializedRig.ApplyModifiedPropertiesWithoutUndo();
+                modified = true;
+            }
+
+            var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(AngkorWarLayout.EmberSpriteAssetPath);
+            var layers = AngkorWarLayout.Layers;
+            for (var i = 0; i < layers.Count; i++)
+            {
+                var spec = layers[i];
+                var childTransform = root.transform.Find(spec.ChildName);
+                if (childTransform == null)
+                {
+                    var childGo = new GameObject(spec.ChildName);
+                    childGo.transform.SetParent(root.transform, false);
+                    childGo.transform.localPosition = new Vector3(spec.DefaultLocalPosition.x, spec.DefaultLocalPosition.y, 0f);
+
+                    var parallaxLayer = childGo.AddComponent<ParallaxLayer>();
+                    var serializedLayer = new SerializedObject(parallaxLayer);
+                    serializedLayer.FindProperty("_follow").vector2Value = spec.Follow;
+                    serializedLayer.FindProperty("_loopX").boolValue = spec.LoopX;
+                    serializedLayer.FindProperty("_autoScrollX").floatValue = spec.AutoScrollX;
+                    serializedLayer.FindProperty("_pixelSnap").boolValue = true;
+                    serializedLayer.FindProperty("_pixelsPerUnit").intValue = AngkorWarLayout.PixelsPerUnit;
+                    serializedLayer.FindProperty("_referenceViewWidth").floatValue = AngkorWarLayout.ReferenceViewWidthUnits;
+                    serializedLayer.ApplyModifiedPropertiesWithoutUndo();
+
+                    if (spec.HasLayerSprite)
+                    {
+                        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spec.AssetPath);
+                        var sr = childGo.AddComponent<SpriteRenderer>();
+                        sr.sprite = sprite;
+                        sr.sortingLayerName = spec.SortingLayer;
+                        sr.sortingOrder = spec.SortingOrder;
+                        sr.color = new Color(1f, 1f, 1f, spec.RendererAlpha);
+
+                        if (spec.LoopX && sprite != null && sprite.pixelsPerUnit > 0f)
+                        {
+                            var tileW = sprite.rect.width / sprite.pixelsPerUnit;
+                            var tileH = sprite.rect.height / sprite.pixelsPerUnit;
+                            sr.drawMode = SpriteDrawMode.Tiled;
+                            sr.tileMode = SpriteTileMode.Continuous;
+                            sr.size = new Vector2(
+                                ParallaxLayer.ComputeTiledWidth(tileW, AngkorWarLayout.ReferenceViewWidthUnits),
+                                tileH);
+                        }
+                    }
+
+                    childTransform = childGo.transform;
+                    modified = true;
+                }
+
+                if (spec.HasFill && childTransform.Find("Fill") == null && fillSprite != null)
+                {
+                    var fillGo = new GameObject("Fill");
+                    fillGo.transform.SetParent(childTransform, false);
+                    fillGo.transform.localPosition = new Vector3(0f, -20f, 0f);
+
+                    var spriteWidthUnits = fillSprite.rect.width / fillSprite.pixelsPerUnit;
+                    var spriteHeightUnits = fillSprite.rect.height / fillSprite.pixelsPerUnit;
+                    var layerWidthUnits = spec.Width / (float)AngkorWarLayout.PixelsPerUnit;
+                    var fillWidthUnits = spec.LoopX
+                        ? ParallaxLayer.ComputeTiledWidth(layerWidthUnits, AngkorWarLayout.ReferenceViewWidthUnits)
+                        : layerWidthUnits;
+
+                    fillGo.transform.localScale = new Vector3(
+                        fillWidthUnits / spriteWidthUnits,
+                        20f / spriteHeightUnits,
+                        1f);
+
+                    var fillSr = fillGo.AddComponent<SpriteRenderer>();
+                    fillSr.sprite = fillSprite;
+                    fillSr.sortingLayerName = spec.SortingLayer;
+                    fillSr.sortingOrder = spec.SortingOrder;
+                    fillSr.color = ComputeFillTintForEmberSprite(spec.FillHex);
+                    modified = true;
+                }
+            }
+
+            if (root.transform.Find("BackdropGlobalLight") == null)
+            {
+                var lightGo = new GameObject("BackdropGlobalLight");
+                lightGo.transform.SetParent(root.transform, false);
+                var light2D = lightGo.AddComponent<Light2D>();
+                light2D.lightType = Light2D.LightType.Global;
+                light2D.color = new Color(1f, 0.94f, 0.86f, 1f);
+                light2D.intensity = 1f;
+                light2D.targetSortingLayers = new[] { SortingLayer.NameToID(SortingLayers.Background) };
+                modified = true;
+            }
+
+            return modified;
+        }
+
+        private static Color ComputeFillTintForEmberSprite(string rrggbb)
+        {
+            var rgb = int.Parse(rrggbb, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            var targetR = ((rgb >> 16) & 0xFF) / 255f;
+            var targetG = ((rgb >> 8) & 0xFF) / 255f;
+            var targetB = (rgb & 0xFF) / 255f;
+
+            // Compensate for SPR_AngkorWar_Ember base colour (#fff4b8) so rendered pixels match target hex.
+            const float BaseR = 255f / 255f;
+            const float BaseG = 244f / 255f;
+            const float BaseB = 184f / 255f;
+
+            return new Color(
+                Mathf.Clamp01(targetR / BaseR),
+                Mathf.Clamp01(targetG / BaseG),
+                Mathf.Clamp01(targetB / BaseB),
+                1f);
+        }
+
+        private static void EnsureSandboxAngkorWarScene(ref SetupCounters counters)
+        {
+            if (File.Exists(AngkorWarLayout.SandboxSceneAssetPath))
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
+            var playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);
+            var cameraRigPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPrefabPath);
+            var backdropPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(AngkorWarLayout.PrefabAssetPath);
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            // Host scene Global Light 2D targets every sorting layer EXCEPT Background
+            // because PF_Backdrop_AngkorWar owns the Background Global Light 2D.
+            var lightGo = new GameObject("Global Light 2D");
+            var light2D = lightGo.AddComponent<Light2D>();
+            light2D.lightType = Light2D.LightType.Global;
+            light2D.intensity = 1f;
+            var nonBackgroundLayers = new List<int>(SortingLayers.Ordered.Count);
+            for (var i = 0; i < SortingLayers.Ordered.Count; i++)
+            {
+                var layerName = SortingLayers.Ordered[i];
+                if (!string.Equals(layerName, SortingLayers.Background, StringComparison.Ordinal))
+                {
+                    nonBackgroundLayers.Add(SortingLayer.NameToID(layerName));
+                }
+            }
+
+            light2D.targetSortingLayers = nonBackgroundLayers.ToArray();
+
+            // 120-unit wide floor and walls at +/-60.
+            CreateSandboxSolid("Floor", new Vector3(0f, -0.5f, 0f), new Vector3(120f, 1f, 1f), sprite);
+            CreateSandboxSolid("LeftWall", new Vector3(-60.5f, 6.5f, 0f), new Vector3(1f, 15f, 1f), sprite);
+            CreateSandboxSolid("RightWall", new Vector3(60.5f, 6.5f, 0f), new Vector3(1f, 15f, 1f), sprite);
+
+            // Five platforms at heights 2-6 to showcase vertical parallax.
+            CreateSandboxSolid("Platform_01", new Vector3(-24f, 2f, 0f), new Vector3(4f, 0.5f, 1f), sprite);
+            CreateSandboxSolid("Platform_02", new Vector3(-8f, 3.5f, 0f), new Vector3(4f, 0.5f, 1f), sprite);
+            CreateSandboxSolid("Platform_03", new Vector3(6f, 5f, 0f), new Vector3(4f, 0.5f, 1f), sprite);
+            CreateSandboxSolid("Platform_04", new Vector3(20f, 3f, 0f), new Vector3(4f, 0.5f, 1f), sprite);
+            CreateSandboxSolid("Platform_05", new Vector3(36f, 6f, 0f), new Vector3(4f, 0.5f, 1f), sprite);
+
+            var boundsGo = new GameObject("CameraBounds");
+            boundsGo.layer = Layers.Trigger;
+            var boundsCollider = boundsGo.AddComponent<PolygonCollider2D>();
+            boundsCollider.isTrigger = true;
+            boundsCollider.SetPath(0, new[]
+            {
+                new Vector2(-60f, -1f),
+                new Vector2(60f, -1f),
+                new Vector2(60f, 14f),
+                new Vector2(-60f, 14f),
+            });
+
+            if (backdropPrefab != null)
+            {
+                var backdropInstance = (GameObject)PrefabUtility.InstantiatePrefab(backdropPrefab);
+                backdropInstance.transform.position = Vector3.zero;
+            }
+
+            if (cameraRigPrefab != null)
+            {
+                var rigInstance = (GameObject)PrefabUtility.InstantiatePrefab(cameraRigPrefab);
+                rigInstance.transform.position = Vector3.zero;
+                var confiner = rigInstance.GetComponentInChildren<CinemachineConfiner2D>();
+                if (confiner != null)
+                {
+                    confiner.BoundingShape2D = boundsCollider;
+                }
+            }
+
+            if (playerPrefab != null)
+            {
+                var playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
+                playerInstance.transform.position = new Vector3(0f, 1.5f, 0f);
+            }
+
+            EditorSceneManager.SaveScene(scene, AngkorWarLayout.SandboxSceneAssetPath);
+            counters.Created++;
         }
 
         private static void EnsurePlayerConfig(ref SetupCounters counters)
