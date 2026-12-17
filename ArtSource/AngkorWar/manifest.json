@@ -29,6 +29,96 @@
       "alphaThreshold": 0.5,
       "seamless": false,
       "dither": false
+    },
+    {
+      "source": "src_moat.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Moat.png",
+      "width": 1280,
+      "height": 256,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": true,
+      "dither": false
+    },
+    {
+      "source": "src_groundhaze.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_GroundHaze.png",
+      "width": 1280,
+      "height": 192,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": true,
+      "dither": false
+    },
+    {
+      "source": "src_nearsmoke.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_NearSmoke.png",
+      "width": 1280,
+      "height": 360,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": true,
+      "dither": false
+    },
+    {
+      "source": "src_fire_01.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_01.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    },
+    {
+      "source": "src_fire_02.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_02.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    },
+    {
+      "source": "src_fire_03.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_03.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    },
+    {
+      "source": "src_fire_04.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_04.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    },
+    {
+      "source": "src_fire_05.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_05.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
+    },
+    {
+      "source": "src_fire_06.png",
+      "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_06.png",
+      "width": 48,
+      "height": 64,
+      "keyColor": "#FF00FF",
+      "alphaThreshold": 0.5,
+      "seamless": false,
+      "dither": false
     }
   ]
 }
