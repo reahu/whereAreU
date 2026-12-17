@@ -33,7 +33,7 @@ Logs and NUnit XML reports are written to `Logs/` (git-ignored).
 ```text
 Assets/
 └─ _Project/                      # All project-owned assets and code
-   ├─ Art/                        # Sprites, Animations, Tilesets, Materials, VFX, Fonts (32 PPU pixel art)
+   ├─ Art/                        # Sprites, Animations, Tilesets, Materials, VFX, Fonts (64 PPU pixel art)
    ├─ Audio/                      # Music, SFX, Mixers (MainMixer.mixer)
    ├─ Data/Config/                # ScriptableObject configs (PlayerConfig_Default.asset, ...)
    ├─ Prefabs/                    # Characters (PF_Player), Environment, Interactables, Systems (PF_CameraRig)

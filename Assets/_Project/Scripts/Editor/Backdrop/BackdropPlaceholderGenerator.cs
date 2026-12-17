@@ -2,17 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using UnityEditor;
 using UnityEngine;
+using WhereAreU.Core.Common;
 
 namespace WhereAreU.Editor.Backdrop
 {
     /// <summary>
     /// Generates missing Angkor War backdrop placeholder PNGs at their exact spec sizes
     /// using strictly colours from <c>ArtSource/AngkorWar/palette.hex</c> and binary alpha (0 or 255).
-    /// Existing PNGs are never overwritten.
+    /// <see cref="GenerateMissing"/> never overwrites an existing PNG.
     /// </summary>
     public static class BackdropPlaceholderGenerator
     {
+        private const int BackgroundsMaxTextureSize = 4096;
         private static readonly Color32 s_transparent = new(0, 0, 0, 0);
 
         private readonly struct PaletteLookup
@@ -121,7 +124,7 @@ namespace WhereAreU.Editor.Backdrop
                 }
             }
 
-            public void DrawLine(int x0, int y0, int x1, int y1, Color32 color)
+            public void DrawLine(int x0, int y0, int x1, int y1, Color32 color, int thickness = 1)
             {
                 var dx = Math.Abs(x1 - x0);
                 var sx = x0 < x1 ? 1 : -1;
@@ -131,7 +134,15 @@ namespace WhereAreU.Editor.Backdrop
 
                 while (true)
                 {
-                    SetPixel(x0, y0, color);
+                    if (thickness <= 1)
+                    {
+                        SetPixel(x0, y0, color);
+                    }
+                    else
+                    {
+                        FillRect(x0, y0, thickness, thickness, color);
+                    }
+
                     if (x0 == x1 && y0 == y1)
                     {
                         break;
@@ -170,19 +181,84 @@ namespace WhereAreU.Editor.Backdrop
 
         /// <summary>
         /// Generates every PNG listed in <see cref="AngkorWarLayout"/> that does not yet exist on disk.
-        /// Returns the number of PNG files created.
+        /// Never overwrites existing PNGs. Returns the number of PNG files created.
         /// </summary>
         public static int GenerateMissing(string projectRoot)
         {
+            return GenerateInternal(projectRoot, overwriteExisting: false);
+        }
+
+        /// <summary>
+        /// Explicit batch-mode helper used when changing target PPU/resolution before final art exists.
+        /// Overwrites placeholder PNG bytes in place (keeping every <c>.meta</c> GUID) and updates
+        /// sprite importer PPU and maxTextureSize settings to match <see cref="AngkorWarLayout"/>.
+        /// </summary>
+        public static void RegenerateAllInPlaceBatch()
+        {
+            var success = false;
+            try
+            {
+                var projectRoot = AngkorWarLayout.GetProjectRoot();
+                var written = GenerateInternal(projectRoot, overwriteExisting: true);
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+                var expectedPngs = AngkorWarLayout.GetAllExpectedPngs();
+                var reimported = 0;
+                for (var i = 0; i < expectedPngs.Count; i++)
+                {
+                    var path = expectedPngs[i].AssetPath;
+                    var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                    if (importer == null)
+                    {
+                        continue;
+                    }
+
+                    var changed = false;
+                    if (!Mathf.Approximately(importer.spritePixelsPerUnit, AngkorWarLayout.PixelsPerUnit))
+                    {
+                        importer.spritePixelsPerUnit = AngkorWarLayout.PixelsPerUnit;
+                        changed = true;
+                    }
+
+                    if (importer.maxTextureSize < BackgroundsMaxTextureSize)
+                    {
+                        importer.maxTextureSize = BackgroundsMaxTextureSize;
+                        changed = true;
+                    }
+
+                    if (changed)
+                    {
+                        importer.SaveAndReimport();
+                        reimported++;
+                    }
+                }
+
+                AssetDatabase.SaveAssets();
+                Log.Info(
+                    $"[BackdropPlaceholderGenerator] Regenerated {written} placeholder PNG(s) in place; updated {reimported} importer(s).");
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Exception(ex);
+            }
+            finally
+            {
+                EditorApplication.Exit(success ? 0 : 1);
+            }
+        }
+
+        private static int GenerateInternal(string projectRoot, bool overwriteExisting)
+        {
             var palette = new PaletteLookup(AngkorWarLayout.LoadPalette(projectRoot));
             var expectedPngs = AngkorWarLayout.GetAllExpectedPngs();
-            var createdCount = 0;
+            var writtenCount = 0;
 
             for (var i = 0; i < expectedPngs.Count; i++)
             {
                 var item = expectedPngs[i];
                 var fullPath = Path.Combine(projectRoot, item.AssetPath);
-                if (File.Exists(fullPath))
+                if (!overwriteExisting && File.Exists(fullPath))
                 {
                     continue;
                 }
@@ -196,10 +272,15 @@ namespace WhereAreU.Editor.Backdrop
                 var canvas = new PixelCanvas(item.Width, item.Height);
                 RenderPlaceholder(canvas, item, palette);
                 File.WriteAllBytes(fullPath, canvas.EncodeToPng());
-                createdCount++;
+                writtenCount++;
             }
 
-            return createdCount;
+            return writtenCount;
+        }
+
+        private static int S(int value, int scale)
+        {
+            return value * scale;
         }
 
         private static void RenderPlaceholder(
@@ -251,7 +332,7 @@ namespace WhereAreU.Editor.Backdrop
 
         private static void DrawSky(PixelCanvas c, PaletteLookup p)
         {
-            // Horizontal dawn gradient bands from bottom (horizon) to top (zenith).
+            var scaleY = Math.Max(1, c.Height / 360);
             var bands = new[]
             {
                 p.Hex("f8dc96"),
@@ -263,26 +344,29 @@ namespace WhereAreU.Editor.Backdrop
                 p.Hex("1a1424"),
             };
 
-            var bandStarts = new[] { 0, 76, 130, 178, 224, 272, 316, c.Height };
+            var bandStarts = new[] { 0, 76, 130, 178, 224, 272, 316, 360 };
             for (var i = 0; i < bands.Length; i++)
             {
-                c.FillRect(0, bandStarts[i], c.Width, bandStarts[i + 1] - bandStarts[i], bands[i]);
+                var y0 = S(bandStarts[i], scaleY);
+                var y1 = i == bands.Length - 1 ? c.Height : S(bandStarts[i + 1], scaleY);
+                c.FillRect(0, y0, c.Width, y1 - y0, bands[i]);
             }
 
             // Low dawn sun behind the central tower (right third).
             var sunX = (int)(c.Width * 0.68f);
             var sunY = (int)(c.Height * 0.36f);
-            c.FillCircle(sunX, sunY, 34, p.Hex("f8dc96"));
-            c.FillCircle(sunX, sunY, 22, p.Hex("fff4b8"));
+            c.FillCircle(sunX, sunY, S(34, scaleY), p.Hex("f8dc96"));
+            c.FillCircle(sunX, sunY, S(22, scaleY), p.Hex("fff4b8"));
 
             // Subtle horizontal haze bands near the horizon.
-            c.FillRect(0, 66, c.Width, 6, p.Hex("eda54f"));
-            c.FillRect(0, 114, c.Width, 4, p.Hex("9a8580"));
-            c.FillRect(0, 152, c.Width, 3, p.Hex("6c5b5c"));
+            c.FillRect(0, S(66, scaleY), c.Width, S(6, scaleY), p.Hex("eda54f"));
+            c.FillRect(0, S(114, scaleY), c.Width, S(4, scaleY), p.Hex("9a8580"));
+            c.FillRect(0, S(152, scaleY), c.Width, S(3, scaleY), p.Hex("6c5b5c"));
         }
 
         private static void DrawFarSmoke(PixelCanvas c, PaletteLookup p)
         {
+            var sy = c.Height / 180f;
             var smokeDark = p.Hex("262029");
             var smokeMid = p.Hex("44393f");
             var smokeLight = p.Hex("6c5b5c");
@@ -291,21 +375,24 @@ namespace WhereAreU.Editor.Backdrop
             for (var x = 0; x < c.Width; x++)
             {
                 var phase = (x / (float)c.Width) * Mathf.PI * 2f;
-                var crest1 = 78 + Mathf.RoundToInt(26f * Mathf.Sin(phase * 3f) + 14f * Mathf.Cos(phase * 7f + 0.8f));
-                var crest2 = 46 + Mathf.RoundToInt(18f * Mathf.Sin(phase * 5f + 1.4f) + 10f * Mathf.Sin(phase * 11f));
-                var baseLine = 14 + Mathf.RoundToInt(8f * Mathf.Cos(phase * 4f));
+                var crest1 = Mathf.RoundToInt((78f + 26f * Mathf.Sin(phase * 3f) + 14f * Mathf.Cos(phase * 7f + 0.8f)) * sy);
+                var crest2 = Mathf.RoundToInt((46f + 18f * Mathf.Sin(phase * 5f + 1.4f) + 10f * Mathf.Sin(phase * 11f)) * sy);
+                var baseLine = Mathf.RoundToInt((14f + 8f * Mathf.Cos(phase * 4f)) * sy);
+                var hazeThickness = Mathf.RoundToInt(8f * sy);
+                var lightOffset = Mathf.RoundToInt(12f * sy);
+                var midOffset = Mathf.RoundToInt(6f * sy);
 
                 for (var y = baseLine; y < crest1; y++)
                 {
-                    if (y > crest1 - 8)
+                    if (y > crest1 - hazeThickness)
                     {
                         c.SetPixel(x, y, haze);
                     }
-                    else if (y > crest2 + 12)
+                    else if (y > crest2 + lightOffset)
                     {
                         c.SetPixel(x, y, smokeLight);
                     }
-                    else if (y > crest2 - 6)
+                    else if (y > crest2 - midOffset)
                     {
                         c.SetPixel(x, y, smokeMid);
                     }
@@ -319,6 +406,7 @@ namespace WhereAreU.Editor.Backdrop
 
         private static void DrawTemple(PixelCanvas c, PaletteLookup p)
         {
+            var s = Math.Max(1, c.Width / 1024);
             var stoneDeep = p.Hex("2e2629");
             var stoneDark = p.Hex("5a4a45");
             var stoneMid = p.Hex("86715d");
@@ -329,60 +417,59 @@ namespace WhereAreU.Editor.Backdrop
             var canopyMid = p.Hex("2b3f2e");
 
             // Distant jungle canopy framing left and right edges.
-            for (var x = 0; x < 160; x++)
+            var leftEdge = S(160, s);
+            for (var x = 0; x < leftEdge; x++)
             {
-                var h = 54 + Mathf.RoundToInt(18f * Mathf.Sin(x * 0.09f) + 8f * Mathf.Cos(x * 0.21f));
+                var nx = x / (float)s;
+                var h = Mathf.RoundToInt((54f + 18f * Mathf.Sin(nx * 0.09f) + 8f * Mathf.Cos(nx * 0.21f)) * s);
                 c.FillRect(x, 0, 1, h, canopyDark);
-                c.FillRect(x, h - 8, 1, 8, canopyMid);
+                c.FillRect(x, h - S(8, s), 1, S(8, s), canopyMid);
             }
 
-            for (var x = c.Width - 150; x < c.Width; x++)
+            var rightStart = c.Width - S(150, s);
+            for (var x = rightStart; x < c.Width; x++)
             {
-                var h = 52 + Mathf.RoundToInt(16f * Mathf.Cos(x * 0.1f) + 8f * Mathf.Sin(x * 0.23f));
+                var nx = x / (float)s;
+                var h = Mathf.RoundToInt((52f + 16f * Mathf.Cos(nx * 0.1f) + 8f * Mathf.Sin(nx * 0.23f)) * s);
                 c.FillRect(x, 0, 1, h, canopyDark);
-                c.FillRect(x, h - 8, 1, 8, canopyMid);
+                c.FillRect(x, h - S(8, s), 1, S(8, s), canopyMid);
             }
 
             // Outer laterite enclosure wall and long western gallery.
-            c.FillRect(96, 0, 832, 34, laterite);
-            c.FillRect(96, 30, 832, 4, stoneDark);
-            c.FillRect(140, 34, 744, 24, stoneDark);
-            c.FillRect(140, 54, 744, 4, stoneMid);
+            c.FillRect(S(96, s), 0, S(832, s), S(34, s), laterite);
+            c.FillRect(S(96, s), S(30, s), S(832, s), S(4, s), stoneDark);
+            c.FillRect(S(140, s), S(34, s), S(744, s), S(24, s), stoneDark);
+            c.FillRect(S(140, s), S(54, s), S(744, s), S(4, s), stoneMid);
 
-            // Western entrance gopura (small stepped gate on the left-front of the outer gallery).
-            DrawLotusTower(c, 250, 34, 62, 24, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            // Western entrance gopura.
+            DrawLotusTower(c, S(250, s), S(34, s), S(62, s), S(24, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
 
             // Three stepped gallery terraces rising toward the central quincunx.
-            c.FillRect(220, 58, 584, 24, stoneDark);
-            c.FillRect(220, 78, 584, 4, stoneLight);
+            c.FillRect(S(220, s), S(58, s), S(584, s), S(24, s), stoneDark);
+            c.FillRect(S(220, s), S(78, s), S(584, s), S(4, s), stoneLight);
 
-            c.FillRect(290, 82, 444, 24, stoneMid);
-            c.FillRect(290, 102, 444, 4, stoneLight);
+            c.FillRect(S(290, s), S(82, s), S(444, s), S(24, s), stoneMid);
+            c.FillRect(S(290, s), S(102, s), S(444, s), S(4, s), stoneLight);
 
-            c.FillRect(356, 106, 312, 24, stoneMid);
-            c.FillRect(356, 126, 312, 4, stoneRim);
+            c.FillRect(S(356, s), S(106, s), S(312, s), S(24, s), stoneMid);
+            c.FillRect(S(356, s), S(126, s), S(312, s), S(4, s), stoneRim);
 
             // Five lotus-bud towers in quincunx (slight western angle so all five read cleanly).
-            // Back pair (smaller, slightly behind)
-            DrawLotusTower(c, 452, 130, 108, 22, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
-            DrawLotusTower(c, 578, 130, 108, 22, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
-
-            // Outer front pair
-            DrawLotusTower(c, 384, 130, 122, 26, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
-            DrawLotusTower(c, 644, 130, 122, 26, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
-
-            // Central lotus-bud tower (clearly tallest)
-            DrawLotusTower(c, 514, 130, 152, 34, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            DrawLotusTower(c, S(452, s), S(130, s), S(108, s), S(22, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            DrawLotusTower(c, S(578, s), S(130, s), S(108, s), S(22, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            DrawLotusTower(c, S(384, s), S(130, s), S(122, s), S(26, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            DrawLotusTower(c, S(644, s), S(130, s), S(122, s), S(26, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
+            DrawLotusTower(c, S(514, s), S(130, s), S(152, s), S(34, s), s, stoneDeep, stoneDark, stoneMid, stoneLight, stoneRim);
 
             // Dark arcade openings along galleries.
             for (var x = 160; x < 860; x += 18)
             {
-                c.FillRect(x, 38, 6, 12, stoneDeep);
+                c.FillRect(S(x, s), S(38, s), S(6, s), S(12, s), stoneDeep);
             }
 
             for (var x = 240; x < 780; x += 22)
             {
-                c.FillRect(x, 62, 8, 12, stoneDeep);
+                c.FillRect(S(x, s), S(62, s), S(8, s), S(12, s), stoneDeep);
             }
         }
 
@@ -392,6 +479,7 @@ namespace WhereAreU.Editor.Backdrop
             int baseY,
             int totalHeight,
             int baseHalfWidth,
+            int scale,
             Color32 deep,
             Color32 dark,
             Color32 mid,
@@ -399,34 +487,32 @@ namespace WhereAreU.Editor.Backdrop
             Color32 rim)
         {
             const int TierCount = 7;
-            var tierHeight = Math.Max(4, totalHeight / TierCount);
+            var tierHeight = Math.Max(4 * scale, totalHeight / TierCount);
             var y = baseY;
 
             for (var tier = 0; tier < TierCount; tier++)
             {
                 var t0 = tier / (float)TierCount;
                 var t1 = (tier + 1) / (float)TierCount;
-                // Curved lotus-bud tapering (corncob profile).
-                var hwBottom = Math.Max(2, Mathf.RoundToInt(baseHalfWidth * Mathf.Pow(1f - t0 * 0.88f, 0.72f)));
-                var hwTop = Math.Max(1, Mathf.RoundToInt(baseHalfWidth * Mathf.Pow(1f - t1 * 0.92f, 0.75f)));
-                var h = tier == TierCount - 1 ? Math.Max(6, baseY + totalHeight - y) : tierHeight;
+                var hwBottom = Math.Max(2 * scale, Mathf.RoundToInt(baseHalfWidth * Mathf.Pow(1f - t0 * 0.88f, 0.72f)));
+                var hwTop = Math.Max(scale, Mathf.RoundToInt(baseHalfWidth * Mathf.Pow(1f - t1 * 0.92f, 0.75f)));
+                var h = tier == TierCount - 1 ? Math.Max(6 * scale, baseY + totalHeight - y) : tierHeight;
 
                 c.FillTrapezoid(centerX, y, y + h, hwBottom, hwTop, tier % 2 == 0 ? mid : dark);
-                // Sunlit rim on top edge of each stacked tier.
-                c.FillRect(centerX - hwTop, y + h - 1, hwTop * 2 + 1, 1, tier >= TierCount - 2 ? rim : light);
-                // Shadow recess notch under each tier.
-                c.FillRect(centerX - hwBottom + 1, y, Math.Max(1, hwBottom * 2 - 1), 1, deep);
+                c.FillRect(centerX - hwTop, y + h - scale, hwTop * 2 + 1, scale, tier >= TierCount - 2 ? rim : light);
+                c.FillRect(centerX - hwBottom + scale, y, Math.Max(scale, hwBottom * 2 - scale), scale, deep);
 
                 y += h;
             }
 
             // Narrow lotus-bud finial tip.
-            c.FillRect(centerX - 1, y, 3, 4, light);
-            c.SetPixel(centerX, y + 4, rim);
+            c.FillRect(centerX - scale, y, 2 * scale + 1, 4 * scale, light);
+            c.FillRect(centerX - scale / 2, y + 4 * scale, Math.Max(1, scale), Math.Max(1, scale), rim);
         }
 
         private static void DrawMoat(PixelCanvas c, PaletteLookup p)
         {
+            var s = Math.Max(1, c.Width / 640);
             var waterDark = p.Hex("1f2a3a");
             var waterLight = p.Hex("3e5568");
             var dawnReflect = p.Hex("eda54f");
@@ -439,24 +525,24 @@ namespace WhereAreU.Editor.Backdrop
             var leafLight = p.Hex("4a6540");
 
             // Flat still moat water at bottom.
-            c.FillRect(0, 0, c.Width, 42, waterDark);
-            for (var x = 0; x < c.Width; x += 32)
+            c.FillRect(0, 0, c.Width, S(42, s), waterDark);
+            for (var x = 0; x < 640; x += 32)
             {
-                c.FillRect(x + 4, 28, 18, 2, waterLight);
-                c.FillRect(x + 12, 16, 14, 1, waterLight);
-                c.FillRect(x + 8, 34, 10, 1, dawnReflect);
+                c.FillRect(S(x + 4, s), S(28, s), S(18, s), S(2, s), waterLight);
+                c.FillRect(S(x + 12, s), S(16, s), S(14, s), S(1, s), waterLight);
+                c.FillRect(S(x + 8, s), S(34, s), S(10, s), S(1, s), dawnReflect);
             }
 
             // Stone embankment and causeway deck.
-            c.FillRect(0, 42, c.Width, 12, stoneDark);
-            c.FillRect(0, 50, c.Width, 4, stoneMid);
-            c.FillRect(0, 54, c.Width, 2, stoneLight);
+            c.FillRect(0, S(42, s), c.Width, S(12, s), stoneDark);
+            c.FillRect(0, S(50, s), c.Width, S(4, s), stoneMid);
+            c.FillRect(0, S(54, s), c.Width, S(2, s), stoneLight);
 
-            // Repeating causeway balustrade posts (seamless across 640 px).
-            for (var x = 16; x < c.Width; x += 64)
+            // Repeating causeway balustrade posts (seamless across tile width).
+            for (var x = 16; x < 640; x += 64)
             {
-                c.FillRect(x, 56, 6, 8, stoneMid);
-                c.FillRect(x - 1, 64, 8, 2, stoneLight);
+                c.FillRect(S(x, s), S(56, s), S(6, s), S(8, s), stoneMid);
+                c.FillRect(S(x - 1, s), S(64, s), S(8, s), S(2, s), stoneLight);
             }
 
             // Stick sugar palms (tall bare trunk + round crown of fan leaves) spaced seamlessly.
@@ -464,67 +550,72 @@ namespace WhereAreU.Editor.Backdrop
             var palmHeights = new[] { 58, 66, 54, 62 };
             for (var i = 0; i < palmXs.Length; i++)
             {
-                var px = palmXs[i];
-                var baseY = 54;
-                var topY = baseY + palmHeights[i];
+                var px = S(palmXs[i], s);
+                var baseY = S(54, s);
+                var height = S(palmHeights[i], s);
+                var topY = baseY + height;
 
-                c.FillRect(px - 1, baseY, 3, palmHeights[i], trunkDark);
-                c.FillRect(px, baseY, 1, palmHeights[i], stoneDark);
+                c.FillRect(px - s, baseY, 3 * s, height, trunkDark);
+                c.FillRect(px, baseY, s, height, stoneDark);
 
-                // Round fan-leaf crown.
-                c.FillCircle(px, topY, 11, leafDark);
-                c.FillCircle(px, topY + 2, 8, leafMid);
-                c.FillCircle(px + 2, topY + 3, 4, leafLight);
+                c.FillCircle(px, topY, S(11, s), leafDark);
+                c.FillCircle(px, topY + S(2, s), S(8, s), leafMid);
+                c.FillCircle(px + S(2, s), topY + S(3, s), S(4, s), leafLight);
             }
         }
 
         private static void DrawGroundHaze(PixelCanvas c, PaletteLookup p)
         {
+            var sy = c.Height / 96f;
             var dark = p.Hex("262029");
             var mid = p.Hex("44393f");
             var light = p.Hex("6c5b5c");
             var pale = p.Hex("9a8580");
+            var paleHeight = Mathf.RoundToInt(4f * sy);
 
             for (var x = 0; x < c.Width; x++)
             {
                 var phase = (x / (float)c.Width) * Mathf.PI * 2f;
-                var top = 56 + Mathf.RoundToInt(18f * Mathf.Sin(phase * 3f) + 10f * Mathf.Cos(phase * 7f + 0.5f));
-                var midY = 34 + Mathf.RoundToInt(10f * Mathf.Sin(phase * 4f + 1.2f));
-                var darkY = 18 + Mathf.RoundToInt(6f * Mathf.Cos(phase * 2f));
+                var top = Mathf.RoundToInt((56f + 18f * Mathf.Sin(phase * 3f) + 10f * Mathf.Cos(phase * 7f + 0.5f)) * sy);
+                var midY = Mathf.RoundToInt((34f + 10f * Mathf.Sin(phase * 4f + 1.2f)) * sy);
+                var darkY = Mathf.RoundToInt((18f + 6f * Mathf.Cos(phase * 2f)) * sy);
 
                 c.FillRect(x, 0, 1, darkY, dark);
                 c.FillRect(x, darkY, 1, Math.Max(0, midY - darkY), mid);
-                c.FillRect(x, midY, 1, Math.Max(0, top - midY - 4), light);
-                c.FillRect(x, Math.Max(0, top - 4), 1, 4, pale);
+                c.FillRect(x, midY, 1, Math.Max(0, top - midY - paleHeight), light);
+                c.FillRect(x, Math.Max(0, top - paleHeight), 1, paleHeight, pale);
             }
         }
 
         private static void DrawNearSmoke(PixelCanvas c, PaletteLookup p)
         {
+            var sy = c.Height / 180f;
             var dark = p.Hex("262029");
             var mid = p.Hex("44393f");
             var light = p.Hex("6c5b5c");
+            var rimH = Math.Max(1, Mathf.RoundToInt(2f * sy));
 
-            // Thin, mostly transparent drifting wisps (seamless in X).
             for (var x = 0; x < c.Width; x++)
             {
                 var phase = (x / (float)c.Width) * Mathf.PI * 2f;
-                var wisp1Y = 48 + Mathf.RoundToInt(22f * Mathf.Sin(phase * 2f) + 8f * Mathf.Cos(phase * 5f));
-                var wisp2Y = 112 + Mathf.RoundToInt(24f * Mathf.Cos(phase * 3f + 0.9f));
+                var wisp1Y = Mathf.RoundToInt((48f + 22f * Mathf.Sin(phase * 2f) + 8f * Mathf.Cos(phase * 5f)) * sy);
+                var wisp2Y = Mathf.RoundToInt((112f + 24f * Mathf.Cos(phase * 3f + 0.9f)) * sy);
 
-                var thickness1 = 10 + Mathf.RoundToInt(6f * Mathf.Sin(phase * 3f + 0.4f));
-                var thickness2 = 8 + Mathf.RoundToInt(5f * Mathf.Cos(phase * 4f + 1.1f));
+                var rawT1 = 10f + 6f * Mathf.Sin(phase * 3f + 0.4f);
+                var rawT2 = 8f + 5f * Mathf.Cos(phase * 4f + 1.1f);
 
-                if (thickness1 > 6)
+                if (rawT1 > 6f)
                 {
-                    c.FillRect(x, wisp1Y, 1, thickness1, mid);
-                    c.FillRect(x, wisp1Y + thickness1 - 2, 1, 2, light);
+                    var t1 = Mathf.RoundToInt(rawT1 * sy);
+                    c.FillRect(x, wisp1Y, 1, t1, mid);
+                    c.FillRect(x, wisp1Y + t1 - rimH, 1, rimH, light);
                 }
 
-                if (thickness2 > 6)
+                if (rawT2 > 6f)
                 {
-                    c.FillRect(x, wisp2Y, 1, thickness2, dark);
-                    c.FillRect(x, wisp2Y + thickness2 - 2, 1, 2, mid);
+                    var t2 = Mathf.RoundToInt(rawT2 * sy);
+                    c.FillRect(x, wisp2Y, 1, t2, dark);
+                    c.FillRect(x, wisp2Y + t2 - rimH, 1, rimH, mid);
                 }
             }
         }
@@ -589,47 +680,44 @@ namespace WhereAreU.Editor.Backdrop
             Color32 wood,
             bool isArcher)
         {
+            var s = Math.Max(1, c.Width / 24);
             var cx = c.Width / 2;
-            var thrust = (frame % 2) * dir * 2;
-            var step = frame % 2;
+            var thrust = S((frame % 2) * dir * 2, s);
+            var step = S(frame % 2, s);
 
             // Legs
-            c.FillRect(cx - 3, 0, 2, 6 + step, outline);
-            c.FillRect(cx + 1, 0, 2, 7 - step, outline);
+            c.FillRect(cx - S(3, s), 0, S(2, s), S(6, s) + step, outline);
+            c.FillRect(cx + S(1, s), 0, S(2, s), S(7, s) - step, outline);
 
             // Sampot / tunic two-colour block
-            c.FillRect(cx - 4, 6, 8, 5, secondary);
-            c.FillRect(cx - 4, 11, 8, 6, primary);
+            c.FillRect(cx - S(4, s), S(6, s), S(8, s), S(5, s), secondary);
+            c.FillRect(cx - S(4, s), S(11, s), S(8, s), S(6, s), primary);
 
             // Head + distinct side headgear silhouette
-            c.FillRect(cx - 2, 17, 5, 4, skin);
+            c.FillRect(cx - S(2, s), S(17, s), S(5, s), S(4, s), skin);
             if (dir < 0)
             {
-                // Khmer peaked headband/crown silhouette
-                c.FillRect(cx - 3, 21, 7, 2, primary);
-                c.SetPixel(cx, 23, primary);
+                c.FillRect(cx - S(3, s), S(21, s), S(7, s), S(2, s), primary);
+                c.FillRect(cx, S(23, s), s, s, primary);
             }
             else
             {
-                // Siamese brimmed/rounded war cap silhouette
-                c.FillRect(cx - 3, 21, 7, 1, secondary);
-                c.FillRect(cx - 2, 22, 5, 2, primary);
+                c.FillRect(cx - S(3, s), S(21, s), S(7, s), s, secondary);
+                c.FillRect(cx - S(2, s), S(22, s), S(5, s), S(2, s), primary);
             }
 
             if (isArcher)
             {
-                // Bow arc + arrow
-                var bowX = cx + dir * 5;
-                c.DrawLine(bowX, 10, bowX + dir * 2, 14, wood);
-                c.DrawLine(bowX + dir * 2, 14, bowX, 18, wood);
-                c.DrawLine(cx, 14, bowX + dir * (3 + (frame % 2)), 14, secondary);
+                var bowX = cx + dir * S(5, s);
+                c.DrawLine(bowX, S(10, s), bowX + dir * S(2, s), S(14, s), wood, s);
+                c.DrawLine(bowX + dir * S(2, s), S(14, s), bowX, S(18, s), wood, s);
+                c.DrawLine(cx, S(14, s), bowX + dir * S(3 + (frame % 2), s), S(14, s), secondary, s);
             }
             else
             {
-                // Shield + diagonal spear line
-                c.FillRect(cx + dir * 4 - 1, 9, 3, 7, secondary);
-                c.DrawLine(cx - dir * 5 + thrust, 9, cx + dir * 10 + thrust, 18, wood);
-                c.SetPixel(cx + dir * 10 + thrust, 18, secondary);
+                c.FillRect(cx + dir * S(4, s) - s, S(9, s), S(3, s), S(7, s), secondary);
+                c.DrawLine(cx - dir * S(5, s) + thrust, S(9, s), cx + dir * S(10, s) + thrust, S(18, s), wood, s);
+                c.FillRect(cx + dir * S(10, s) + thrust, S(18, s), s, s, secondary);
             }
         }
 
@@ -647,59 +735,55 @@ namespace WhereAreU.Editor.Backdrop
             Color32 wood,
             bool isBallista)
         {
+            var s = Math.Max(1, c.Width / 56);
             var cx = c.Width / 2;
-            var stride = (frame % 3) - 1;
+            var stride = S((frame % 3) - 1, s);
 
             // Four elephant legs
-            c.FillRect(cx - 14 + stride, 0, 5, 13, bodyDark);
-            c.FillRect(cx - 6 - stride, 0, 5, 13, bodyMid);
-            c.FillRect(cx + 4 + stride, 0, 5, 13, bodyDark);
-            c.FillRect(cx + 11 - stride, 0, 5, 13, bodyMid);
+            c.FillRect(cx - S(14, s) + stride, 0, S(5, s), S(13, s), bodyDark);
+            c.FillRect(cx - S(6, s) - stride, 0, S(5, s), S(13, s), bodyMid);
+            c.FillRect(cx + S(4, s) + stride, 0, S(5, s), S(13, s), bodyDark);
+            c.FillRect(cx + S(11, s) - stride, 0, S(5, s), S(13, s), bodyMid);
 
             // Body + head + trunk + tusks
-            c.FillRect(cx - 16, 12, 32, 16, bodyMid);
-            c.FillRect(cx - 15, 26, 30, 2, bodyDark);
-            var headX = dir > 0 ? cx + 12 : cx - 22;
-            c.FillRect(headX, 14, 10, 12, bodyMid);
-            var trunkX = dir > 0 ? headX + 8 : headX - 2;
-            c.FillRect(trunkX, 6, 4, 12, bodyDark);
-            c.DrawLine(trunkX + dir, 14, trunkX + dir * 6, 17, ivory);
+            c.FillRect(cx - S(16, s), S(12, s), S(32, s), S(16, s), bodyMid);
+            c.FillRect(cx - S(15, s), S(26, s), S(30, s), S(2, s), bodyDark);
+            var headX = dir > 0 ? cx + S(12, s) : cx - S(22, s);
+            c.FillRect(headX, S(14, s), S(10, s), S(12, s), bodyMid);
+            var trunkX = dir > 0 ? headX + S(8, s) : headX - S(2, s);
+            c.FillRect(trunkX, S(6, s), S(4, s), S(12, s), bodyDark);
+            c.DrawLine(trunkX + dir * s, S(14, s), trunkX + dir * S(6, s), S(17, s), ivory, s);
 
             // Side caparison cloth
-            c.FillRect(cx - 10, 14, 20, 10, secondary);
-            c.FillRect(cx - 8, 16, 16, 4, primary);
+            c.FillRect(cx - S(10, s), S(14, s), S(20, s), S(10, s), secondary);
+            c.FillRect(cx - S(8, s), S(16, s), S(16, s), S(4, s), primary);
 
-            // Howdah or ballista mount on back
             if (isBallista)
             {
-                c.FillRect(cx - 9, 28, 18, 9, wood);
-                c.FillRect(cx - 7, 30, 14, 5, primary);
-                // Double crossbow arms
-                c.DrawLine(cx - 14, 34, cx + 14, 34, wood);
-                c.DrawLine(cx - 10, 38, cx + 10, 38, secondary);
-                c.DrawLine(cx, 32, cx + dir * 18, 35, ivory);
+                c.FillRect(cx - S(9, s), S(28, s), S(18, s), S(9, s), wood);
+                c.FillRect(cx - S(7, s), S(30, s), S(14, s), S(5, s), primary);
+                c.DrawLine(cx - S(14, s), S(34, s), cx + S(14, s), S(34, s), wood, s);
+                c.DrawLine(cx - S(10, s), S(38, s), cx + S(10, s), S(38, s), secondary, s);
+                c.DrawLine(cx, S(32, s), cx + dir * S(18, s), S(35, s), ivory, s);
             }
             else
             {
-                c.FillRect(cx - 8, 28, 16, 9, primary);
-                c.FillRect(cx - 6, 30, 12, 5, secondary);
-                // Commander + mahout
-                c.FillRect(cx - 2, 37, 4, 5, skin);
-                c.FillRect(cx + dir * 11 - 1, 26, 3, 5, skin);
-                // Tiered parasol
-                c.FillRect(cx, 37, 1, 16, wood);
-                c.FillRect(cx - 7, 46, 15, 3, primary);
-                c.FillRect(cx - 5, 50, 11, 2, secondary);
-                c.FillRect(cx - 3, 53, 7, 2, primary);
-                // Rear banner pole
-                var bannerX = cx - dir * 12;
-                c.FillRect(bannerX, 28, 1, 24, wood);
-                c.FillRect(bannerX - dir * 5, 44, 6, 6, secondary);
-                c.FillRect(bannerX - dir * 4, 46, 4, 2, primary);
+                c.FillRect(cx - S(8, s), S(28, s), S(16, s), S(9, s), primary);
+                c.FillRect(cx - S(6, s), S(30, s), S(12, s), S(5, s), secondary);
+                c.FillRect(cx - S(2, s), S(37, s), S(4, s), S(5, s), skin);
+                c.FillRect(cx + dir * S(11, s) - s, S(26, s), S(3, s), S(5, s), skin);
+                c.FillRect(cx, S(37, s), s, S(16, s), wood);
+                c.FillRect(cx - S(7, s), S(46, s), S(15, s), S(3, s), primary);
+                c.FillRect(cx - S(5, s), S(50, s), S(11, s), S(2, s), secondary);
+                c.FillRect(cx - S(3, s), S(53, s), S(7, s), S(2, s), primary);
+
+                var bannerX = cx - dir * S(12, s);
+                c.FillRect(bannerX, S(28, s), s, S(24, s), wood);
+                c.FillRect(bannerX - dir * S(5, s), S(44, s), S(6, s), S(6, s), secondary);
+                c.FillRect(bannerX - dir * S(4, s), S(46, s), S(4, s), S(2, s), primary);
             }
 
-            // Ground shadow outline accent
-            c.FillRect(cx - 14, 0, 28, 1, outline);
+            c.FillRect(cx - S(14, s), 0, S(28, s), s, outline);
         }
 
         private static void DrawFarElephantPlaceholder(
@@ -712,21 +796,21 @@ namespace WhereAreU.Editor.Backdrop
             Color32 body,
             Color32 ivory)
         {
+            var s = Math.Max(1, c.Width / 28);
             var cx = c.Width / 2;
-            var stride = frame % 2;
+            var stride = S(frame % 2, s);
 
-            c.FillRect(cx - 7 + stride, 0, 3, 6, outline);
-            c.FillRect(cx + 4 - stride, 0, 3, 6, outline);
-            c.FillRect(cx - 8, 6, 16, 8, body);
-            c.FillRect(cx - 5, 8, 10, 4, secondary);
-            c.FillRect(cx + dir * 8, 4, 2, 7, body);
-            c.DrawLine(cx + dir * 9, 8, cx + dir * 12, 10, ivory);
+            c.FillRect(cx - S(7, s) + stride, 0, S(3, s), S(6, s), outline);
+            c.FillRect(cx + S(4, s) - stride, 0, S(3, s), S(6, s), outline);
+            c.FillRect(cx - S(8, s), S(6, s), S(16, s), S(8, s), body);
+            c.FillRect(cx - S(5, s), S(8, s), S(10, s), S(4, s), secondary);
+            c.FillRect(cx + dir * S(8, s), S(4, s), S(2, s), S(7, s), body);
+            c.DrawLine(cx + dir * S(9, s), S(8, s), cx + dir * S(12, s), S(10, s), ivory, s);
 
-            // Tiny parasol silhouette
-            c.FillRect(cx - 4, 14, 8, 4, primary);
-            c.FillRect(cx, 18, 1, 6, outline);
-            c.FillRect(cx - 4, 22, 9, 2, primary);
-            c.FillRect(cx - 2, 24, 5, 2, secondary);
+            c.FillRect(cx - S(4, s), S(14, s), S(8, s), S(4, s), primary);
+            c.FillRect(cx, S(18, s), s, S(6, s), outline);
+            c.FillRect(cx - S(4, s), S(22, s), S(9, s), S(2, s), primary);
+            c.FillRect(cx - S(2, s), S(24, s), S(5, s), S(2, s), secondary);
         }
 
         private static void DrawRowMarchPlaceholder(
@@ -739,22 +823,21 @@ namespace WhereAreU.Editor.Backdrop
             Color32 skin,
             Color32 wood)
         {
-            // 7 small soldiers (8-12 px tall) across 96 px width.
+            var s = Math.Max(1, c.Width / 96);
             const int SoldierCount = 7;
             var spacing = c.Width / SoldierCount;
 
             for (var i = 0; i < SoldierCount; i++)
             {
                 var x = i * spacing + spacing / 2;
-                var bob = (i + frame) % 2;
+                var bob = S((i + frame) % 2, s);
 
-                c.FillRect(x - 1, 0, 1, 3 + bob, outline);
-                c.FillRect(x + 1, 0, 1, 4 - bob, outline);
-                c.FillRect(x - 2, 3, 5, 3, secondary);
-                c.FillRect(x - 2, 6, 5, 3, primary);
-                c.FillRect(x - 1, 9, 3, 2, skin);
-                // Spear line
-                c.DrawLine(x + dir * 2, 4, x + dir * 4, 14 + bob, wood);
+                c.FillRect(x - s, 0, s, S(3, s) + bob, outline);
+                c.FillRect(x + s, 0, s, S(4, s) - bob, outline);
+                c.FillRect(x - S(2, s), S(3, s), S(5, s), S(3, s), secondary);
+                c.FillRect(x - S(2, s), S(6, s), S(5, s), S(3, s), primary);
+                c.FillRect(x - s, S(9, s), S(3, s), S(2, s), skin);
+                c.DrawLine(x + dir * S(2, s), S(4, s), x + dir * S(4, s), S(14, s) + bob, wood, s);
             }
         }
 
@@ -767,22 +850,23 @@ namespace WhereAreU.Editor.Backdrop
             Color32 outline,
             Color32 wood)
         {
-            var poleX = isKhmer ? 11 : 4;
+            var s = Math.Max(1, c.Width / 16);
+            var poleX = S(isKhmer ? 11 : 4, s);
             var dir = isKhmer ? -1 : 1;
             var wave = frame % 2;
 
-            c.FillRect(poleX, 0, 2, 30, wood);
-            c.FillRect(poleX, 30, 2, 2, primary);
+            c.FillRect(poleX, 0, S(2, s), S(30, s), wood);
+            c.FillRect(poleX, S(30, s), S(2, s), S(2, s), primary);
 
             for (var i = 1; i <= 9; i++)
             {
-                var px = poleX + dir * i;
+                var px = poleX + dir * S(i, s);
                 var ripple = ((i + frame) % 3) == 0 ? 1 : 0;
-                var topY = 28 - (isKhmer ? i / 2 : 0) + ripple - wave;
-                var height = isKhmer ? Math.Max(3, 12 - i) : (i > 6 ? 4 : 10);
+                var topY = S(28 - (isKhmer ? i / 2 : 0) + ripple - wave, s);
+                var height = S(isKhmer ? Math.Max(3, 12 - i) : (i > 6 ? 4 : 10), s);
 
-                c.FillRect(px, topY - height, 1, height, i % 2 == 0 ? primary : secondary);
-                c.SetPixel(px, topY, outline);
+                c.FillRect(px, topY - height, s, height, i % 2 == 0 ? primary : secondary);
+                c.FillRect(px, topY, s, s, outline);
             }
         }
 
@@ -794,18 +878,24 @@ namespace WhereAreU.Editor.Backdrop
                     DrawFireWall(c, frame, p);
                     break;
                 case "Arrow":
-                    c.SetPixel(0, 0, p.Hex("5a4a45"));
-                    c.SetPixel(1, 0, p.Hex("b09a7a"));
-                    c.SetPixel(2, 0, p.Hex("e6e0d0"));
+                {
+                    var sw = Math.Max(1, c.Width / 3);
+                    c.FillRect(0, 0, sw, c.Height, p.Hex("5a4a45"));
+                    c.FillRect(sw, 0, sw, c.Height, p.Hex("b09a7a"));
+                    c.FillRect(sw * 2, 0, c.Width - sw * 2, c.Height, p.Hex("e6e0d0"));
                     break;
+                }
                 case "Ember":
-                    c.SetPixel(0, 0, p.Hex("fff4b8"));
+                    c.Clear(p.Hex("fff4b8"));
                     break;
                 case "SmokePuff":
-                    c.FillCircle(4, 4, 3, p.Hex("44393f"));
-                    c.FillCircle(4, 4, 2, p.Hex("6c5b5c"));
-                    c.FillCircle(3, 5, 1, p.Hex("9a8580"));
+                {
+                    var s = Math.Max(1, c.Width / 8);
+                    c.FillCircle(S(4, s), S(4, s), S(3, s), p.Hex("44393f"));
+                    c.FillCircle(S(4, s), S(4, s), S(2, s), p.Hex("6c5b5c"));
+                    c.FillCircle(S(3, s), S(5, s), s, p.Hex("9a8580"));
                     break;
+                }
                 default:
                     throw new InvalidOperationException($"Unknown Angkor War FX placeholder '{key}'.");
             }
@@ -813,19 +903,20 @@ namespace WhereAreU.Editor.Backdrop
 
         private static void DrawFireWall(PixelCanvas c, int frame, PaletteLookup p)
         {
+            var s = Math.Max(1, c.Width / 24);
             var red = p.Hex("b8321f");
             var orange = p.Hex("f0662a");
             var amber = p.Hex("ffb347");
             var core = p.Hex("fff4b8");
 
             var cx = c.Width / 2;
-            var sway = Mathf.RoundToInt(Mathf.Sin(frame * Mathf.PI / 3f) * 2f);
-            var tipHeight = 26 + (frame % 3) * 2;
+            var sway = Mathf.RoundToInt(Mathf.Sin(frame * Mathf.PI / 3f) * 2f * s);
+            var tipHeight = S(26 + (frame % 3) * 2, s);
 
-            c.FillTrapezoid(cx, 0, tipHeight, 9, 1, red);
-            c.FillTrapezoid(cx + sway / 2, 0, tipHeight - 4, 7, 1, orange);
-            c.FillTrapezoid(cx + sway / 2, 1, tipHeight - 10, 5, 1, amber);
-            c.FillTrapezoid(cx, 2, tipHeight - 16, 3, 1, core);
+            c.FillTrapezoid(cx, 0, tipHeight, S(9, s), s, red);
+            c.FillTrapezoid(cx + sway / 2, 0, tipHeight - S(4, s), S(7, s), s, orange);
+            c.FillTrapezoid(cx + sway / 2, s, tipHeight - S(10, s), S(5, s), s, amber);
+            c.FillTrapezoid(cx, S(2, s), tipHeight - S(16, s), S(3, s), s, core);
         }
     }
 }

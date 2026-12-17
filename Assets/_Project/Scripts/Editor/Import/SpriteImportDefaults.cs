@@ -5,15 +5,16 @@ using UnityEngine;
 namespace WhereAreU.Editor.Import
 {
     /// <summary>
-    /// Applies pixel-art (32 PPU, Point filter, uncompressed, no mipmaps) sprite import defaults
-    /// on first import for textures placed under <c>Assets/_Project/Art/</c>, and Full Rect mesh
-    /// plus bottom-centre pivot for textures under <c>Assets/_Project/Art/Backgrounds/</c>.
+    /// Applies pixel-art (64 PPU, Point filter, uncompressed, no mipmaps) sprite import defaults
+    /// on first import for textures placed under <c>Assets/_Project/Art/</c>, and Full Rect mesh,
+    /// 4096 max texture size, plus bottom-centre pivot for textures under <c>Assets/_Project/Art/Backgrounds/</c>.
     /// </summary>
     public sealed class SpriteImportDefaults : AssetPostprocessor
     {
         private const string ArtRootPrefix = "Assets/_Project/Art/";
         private const string BackgroundsRootPrefix = "Assets/_Project/Art/Backgrounds/";
-        private const float DefaultPixelsPerUnit = 32f;
+        private const float DefaultPixelsPerUnit = 64f;
+        private const int BackgroundsMaxTextureSize = 4096;
 
         private void OnPreprocessTexture()
         {
@@ -38,6 +39,8 @@ namespace WhereAreU.Editor.Import
 
             if (normalizedPath.StartsWith(BackgroundsRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
+                importer.maxTextureSize = BackgroundsMaxTextureSize;
+
                 var settings = new TextureImporterSettings();
                 importer.ReadTextureSettings(settings);
                 settings.spriteMode = (int)SpriteImportMode.Single;

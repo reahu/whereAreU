@@ -202,6 +202,13 @@ namespace WhereAreU.Tests.EditMode
                 {
                     failures.AppendLine($"{path}: spriteAlignment={settings.spriteAlignment} (expected BottomCenter)");
                 }
+
+                var minMaxSize = Math.Max(expectedPngs[i].Width, expectedPngs[i].Height);
+                if (importer.maxTextureSize < minMaxSize)
+                {
+                    failures.AppendLine(
+                        $"{path}: maxTextureSize={importer.maxTextureSize} (must be >= {minMaxSize} to avoid downscaling)");
+                }
             }
 
             Assert.That(failures.Length, Is.EqualTo(0), failures.ToString());

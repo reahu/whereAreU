@@ -1,6 +1,6 @@
 # "Where are u" — Architecture Guide
 
-This is the living architecture reference for **Where are u** (Unity `6000.7.0f1`, 2D URP, Side-View Platformer, 32 PPU Pixel Art at `640×360` reference resolution, UI Toolkit).
+This is the living architecture reference for **Where are u** (Unity `6000.7.0f1`, 2D URP, Side-View Platformer, 64 PPU Pixel Art at `1280×720` reference resolution, UI Toolkit).
 
 ---
 
@@ -92,8 +92,8 @@ stateDiagram-v2
 ## 4. Gameplay & Art Defaults
 
 - **Camera view (D1):** Side-view platformer. `PlayerConfig` derives `Gravity`, `JumpVelocity`, and `GravityScale` from `JumpHeight` and `TimeToApex`. `PlayerMotor2D` processes all physics in `FixedUpdate` via `Rigidbody2D.linearVelocity`, with coyote time (`0.1 s`), jump buffer (`0.1 s`), jump cut on release, and `IsTouching(ContactFilter2D)` ground checks filtered to layer `World` (`45°–135°`).
-- **Art style (D2):** Pixel art at **32 PPU**, reference resolution **640×360** (`PF_CameraRig` uses URP `PixelPerfectCamera` + `CinemachinePixelPerfect` + `CinemachinePositionComposer` + `CinemachineConfiner2D`).
-- **Sprite import defaults:** `SpriteImportDefaults` (`AssetPostprocessor`) configures textures placed under `Assets/_Project/Art/` **on first import only** (`Sprite`, `32 PPU`, mipmaps off, `Point` filter, uncompressed).
+- **Art style (D2):** Pixel art at **64 PPU**, reference resolution **1280×720** (`PF_CameraRig` uses URP `PixelPerfectCamera` + `CinemachinePixelPerfect` + `CinemachinePositionComposer` + `CinemachineConfiner2D`).
+- **Sprite import defaults:** `SpriteImportDefaults` (`AssetPostprocessor`) configures textures placed under `Assets/_Project/Art/` **on first import only** (`Sprite`, `64 PPU`, mipmaps off, `Point` filter, uncompressed).
 - **Interaction:** `Interactor2D` queries `Physics2D.OverlapCircle` on `Layers.Interactable` in `FixedUpdate` using a reused `List<Collider2D>` and raises `InteractionTargetChanged` only when the closest `IInteractable` changes.
 
 ---

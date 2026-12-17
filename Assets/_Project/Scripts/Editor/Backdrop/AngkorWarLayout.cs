@@ -13,7 +13,9 @@ namespace WhereAreU.Editor.Backdrop
     /// </summary>
     public static class AngkorWarLayout
     {
-        public const int PixelsPerUnit = 32;
+        public const int PixelsPerUnit = 64;
+        public const int ReferenceResolutionX = 1280;
+        public const int ReferenceResolutionY = 720;
         public const float ReferenceViewWidthUnits = 20f;
         public const float ReferenceViewHeightUnits = 11.25f;
 
@@ -159,40 +161,40 @@ namespace WhereAreU.Editor.Backdrop
 
         private static readonly LayerSpec[] s_layers =
         {
-            new("L0", "Sky", SortingLayers.Background, -100, new Vector2(1f, 1f), 640, 360, false, 0f),
-            new("L1", "FarSmoke", SortingLayers.Background, -90, new Vector2(0.97f, 1f), 1280, 180, true, -0.15f),
-            new("L2", "Temple", SortingLayers.Background, -80, new Vector2(0.92f, 0.97f), 1024, 288, false, 0f),
-            new("L3", "Moat", SortingLayers.Background, -70, new Vector2(0.85f, 0.95f), 640, 128, true, 0f),
+            new("L0", "Sky", SortingLayers.Background, -100, new Vector2(1f, 1f), 1280, 720, false, 0f),
+            new("L1", "FarSmoke", SortingLayers.Background, -90, new Vector2(0.97f, 1f), 2560, 360, true, -0.15f),
+            new("L2", "Temple", SortingLayers.Background, -80, new Vector2(0.92f, 0.97f), 2048, 576, false, 0f),
+            new("L3", "Moat", SortingLayers.Background, -70, new Vector2(0.85f, 0.95f), 1280, 256, true, 0f),
             new("L4", "FarArmies", SortingLayers.Background, -60, new Vector2(0.75f, 0.9f), 0, 0, false, 0f),
             new("L5", "BattleLine", SortingLayers.Background, -50, new Vector2(0.6f, 0.85f), 0, 0, false, 0f),
-            new("L6", "GroundHaze", SortingLayers.Background, -40, new Vector2(0.5f, 0.8f), 640, 96, true, 0f),
-            new("F1", "NearSmoke", SortingLayers.Foreground, 0, new Vector2(-0.15f, 0f), 640, 180, true, -0.4f, 0.3f),
+            new("L6", "GroundHaze", SortingLayers.Background, -40, new Vector2(0.5f, 0.8f), 1280, 192, true, 0f),
+            new("F1", "NearSmoke", SortingLayers.Foreground, 0, new Vector2(-0.15f, 0f), 1280, 360, true, -0.4f, 0.3f),
             new("F2", "Embers", SortingLayers.Effects, 0, new Vector2(1f, 1f), 0, 0, false, 0f),
         };
 
         private static readonly SpriteSequenceSpec[] s_units =
         {
-            new("KhmerSpear_Fight", UnitsFolderAssetPath, 4, 24, 24, true),
-            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 24, 24, true),
-            new("KhmerArcher_Shoot", UnitsFolderAssetPath, 4, 24, 24, true),
-            new("SiamArcher_Shoot", UnitsFolderAssetPath, 4, 24, 24, true),
-            new("KhmerElephant_Walk", UnitsFolderAssetPath, 6, 56, 56, true),
-            new("SiamElephant_Walk", UnitsFolderAssetPath, 6, 56, 56, true),
-            new("KhmerBallista_Idle", UnitsFolderAssetPath, 4, 56, 56, true),
-            new("KhmerElephantFar_Walk", UnitsFolderAssetPath, 4, 28, 28, true),
-            new("SiamElephantFar_Walk", UnitsFolderAssetPath, 4, 28, 28, true),
-            new("KhmerRow_March", UnitsFolderAssetPath, 4, 96, 16, true),
-            new("SiamRow_March", UnitsFolderAssetPath, 4, 96, 16, true),
-            new("KhmerBanner_Wave", UnitsFolderAssetPath, 4, 16, 32, true),
-            new("SiamBanner_Wave", UnitsFolderAssetPath, 4, 16, 32, true),
+            new("KhmerSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true),
+            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true),
+            new("KhmerArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true),
+            new("SiamArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true),
+            new("KhmerElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true),
+            new("SiamElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true),
+            new("KhmerBallista_Idle", UnitsFolderAssetPath, 4, 112, 112, true),
+            new("KhmerElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true),
+            new("SiamElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true),
+            new("KhmerRow_March", UnitsFolderAssetPath, 4, 192, 32, true),
+            new("SiamRow_March", UnitsFolderAssetPath, 4, 192, 32, true),
+            new("KhmerBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true),
+            new("SiamBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true),
         };
 
         private static readonly SpriteSequenceSpec[] s_fx =
         {
-            new("Fire_Wall", FxFolderAssetPath, 6, 24, 32, false),
-            new("Arrow", FxFolderAssetPath, 1, 3, 1, false),
-            new("Ember", FxFolderAssetPath, 1, 1, 1, false),
-            new("SmokePuff", FxFolderAssetPath, 1, 8, 8, false),
+            new("Fire_Wall", FxFolderAssetPath, 6, 48, 64, false),
+            new("Arrow", FxFolderAssetPath, 1, 6, 2, false),
+            new("Ember", FxFolderAssetPath, 1, 2, 2, false),
+            new("SmokePuff", FxFolderAssetPath, 1, 16, 16, false),
         };
 
         /// <summary>

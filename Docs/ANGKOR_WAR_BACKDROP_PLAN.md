@@ -125,7 +125,7 @@ The palette has 32 colours. It goes in `ArtSource/AngkorWar/palette.hex`, one `R
 
 ## 3. Layer and sprite spec
 
-Sprites use 32 PPU. `PF_CameraRig` shows 640 × 360 px, which is 20 × 11.25 units.
+Sprites use 64 PPU. `PF_CameraRig` shows 1280 × 720 px, which is 20 × 11.25 units.
 
 **Follow** says how much a layer moves with the camera:
 - 0: the layer is fixed in the world, like the platforms;
@@ -136,15 +136,15 @@ Layer position = anchor + camera delta × follow.
 
 | ID | Child name | Sorting layer, order | Follow X / Y | Canvas (px) | Loops in X | Content |
 |---|---|---|---|---|---|---|
-| L0 | `Sky` | Background −100 | 1 / 1 | 640×360 | no | gradient, sun disc, haze bands |
-| L1 | `FarSmoke` | Background −90 | 0.97 / 1 | 1280×180, seamless | yes, drifts −0.15 u/s | high smoke and cloud bands |
-| L2 | `Temple` | Background −80 | 0.92 / 0.97 | 1024×288 | no | Angkor Wat, outer gallery, gopura; fires and lights on the walls |
-| L3 | `Moat` | Background −70 | 0.85 / 0.95 | 640×128, seamless | yes | moat, causeway, naga balustrade, sugar palms |
-| L4 | `FarArmies` | Background −60 | 0.75 / 0.9 | unit sprites | no | rows of troops 8–12 px tall, elephants 20–28 px, banners |
-| L5 | `BattleLine` | Background −50 | 0.6 / 0.85 | unit sprites | no | infantry 16–24 px, elephants 40–56 px, ballista elephant, arrow volleys |
-| L6 | `GroundHaze` | Background −40 | 0.5 / 0.8 | 640×96, seamless | yes | a band of dust and smoke that fades into the back edge of the playfield |
-| F1 | `NearSmoke` | Foreground 0 | −0.15 / 0 | 640×180, seamless | yes, drifts −0.4 u/s | thin wisps; renderer alpha 0.3 (rule 4) |
-| F2 | `Embers` | Effects 0 | 1 / 1 | particles | no | embers and ash, 1×1 and 2×1 px, rising |
+| L0 | `Sky` | Background −100 | 1 / 1 | 1280×720 | no | gradient, sun disc, haze bands |
+| L1 | `FarSmoke` | Background −90 | 0.97 / 1 | 2560×360, seamless | yes, drifts −0.15 u/s | high smoke and cloud bands |
+| L2 | `Temple` | Background −80 | 0.92 / 0.97 | 2048×576 | no | Angkor Wat, outer gallery, gopura; fires and lights on the walls |
+| L3 | `Moat` | Background −70 | 0.85 / 0.95 | 1280×256, seamless | yes | moat, causeway, naga balustrade, sugar palms |
+| L4 | `FarArmies` | Background −60 | 0.75 / 0.9 | unit sprites | no | rows of troops 16–24 px tall, elephants 40–56 px, banners |
+| L5 | `BattleLine` | Background −50 | 0.6 / 0.85 | unit sprites | no | infantry 32–48 px, elephants 80–112 px, ballista elephant, arrow volleys |
+| L6 | `GroundHaze` | Background −40 | 0.5 / 0.8 | 1280×192, seamless | yes | a band of dust and smoke that fades into the back edge of the playfield |
+| F1 | `NearSmoke` | Foreground 0 | −0.15 / 0 | 1280×360, seamless | yes, drifts −0.4 u/s | thin wisps; renderer alpha 0.3 (rule 4) |
+| F2 | `Embers` | Effects 0 | 1 / 1 | particles | no | embers and ash, 2×2 and 4×2 px, rising |
 
 - **No gaps:** every layer except Sky gets a `Fill` child under it. The fill is a 1 × 1 sprite in the layer's bottom colour, stretched 20 units down, so jumping never shows a gap below a layer.
 - **Layer files** are named `Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_<ChildName>.png`.
@@ -153,15 +153,15 @@ Layer position = anchor + camera delta × follow.
 
 | Sprite | Frames | Size (px) |
 |---|---|---|
-| `KhmerSpear_Fight`, `SiamSpear_Fight` | 4 | 24×24 |
-| `KhmerArcher_Shoot`, `SiamArcher_Shoot` | 4 | 24×24 |
-| `KhmerElephant_Walk`, `SiamElephant_Walk` (howdah, parasol, banner) | 6 | 56×56 |
-| `KhmerBallista_Idle` | 4 | 56×56 |
-| `KhmerElephantFar_Walk`, `SiamElephantFar_Walk` | 4 | 28×28 |
-| `KhmerRow_March`, `SiamRow_March` (a far row of 6–8 small soldiers) | 4 | 96×16 |
-| `KhmerBanner_Wave`, `SiamBanner_Wave` | 4 | 16×32 |
-| FX: `Fire_Wall` | 6 | 24×32 |
-| FX: `Arrow`, `Ember`, `SmokePuff` | 1 each | 3×1, 1×1, 8×8 |
+| `KhmerSpear_Fight`, `SiamSpear_Fight` | 4 | 48×48 |
+| `KhmerArcher_Shoot`, `SiamArcher_Shoot` | 4 | 48×48 |
+| `KhmerElephant_Walk`, `SiamElephant_Walk` (howdah, parasol, banner) | 6 | 112×112 |
+| `KhmerBallista_Idle` | 4 | 112×112 |
+| `KhmerElephantFar_Walk`, `SiamElephantFar_Walk` | 4 | 56×56 |
+| `KhmerRow_March`, `SiamRow_March` (a far row of 6–8 small soldiers) | 4 | 192×32 |
+| `KhmerBanner_Wave`, `SiamBanner_Wave` | 4 | 32×64 |
+| FX: `Fire_Wall` | 6 | 48×64 |
+| FX: `Arrow`, `Ember`, `SmokePuff` | 1 each | 6×2, 2×2, 16×16 |
 
 ---
 
@@ -285,8 +285,8 @@ It has a `RunBatch()` entry point.
 2. Calls `ParticleSystem.Simulate(3f)` on every particle system, so the previews show smoke and arrows.
 3. For camera X = −40, 0 and +40, plus one shot with the camera 4 units higher:
    - calls `ParallaxRig.ApplyFor`;
-   - renders the camera into a 640 × 360 RenderTexture;
-   - writes `Logs/preview/angkorwar_<n>.png` and a copy upscaled 4× with nearest-neighbour filtering, for easier viewing.
+   - renders the camera into a 1280 × 720 RenderTexture;
+   - writes `Logs/preview/angkorwar_<n>.png` and a copy upscaled 2× with nearest-neighbour filtering, for easier viewing.
 
 It must run **without** `-nographics`. If URP refuses `Camera.Render()` in batch mode, use `RenderPipeline.SubmitRenderRequest` with a `RenderPipeline.StandardRequest`.
 
@@ -339,10 +339,10 @@ Add a `-Preview` switch. It runs `BackdropPreviewCapture.RunBatch` after the tes
    - **EditMode, `ParallaxMath`:**
      - follow 0 keeps the anchor, follow 1 moves with the camera, and 0.5 moves half as far;
      - the result of `WrapX` is within ±tileWidth/2 of the camera and differs from the input by a whole number of tiles;
-     - `SnapToPixel` rounds to 1/32;
+     - `SnapToPixel` rounds to 1/64;
      - `FlipbookFrame` wraps around.
    - **PlayMode, fallback path:** in an empty test scene with a plain Camera, instantiate the prefab, move the camera +10 units in X and wait one frame. Then check that:
-     - the Temple layer has moved 9.2 ± 1/32 units;
+     - the Temple layer has moved 9.2 ± 1/64 units;
      - each looping layer's renderer bounds still contain the camera's view rectangle.
    - **PlayMode, smoke test:** load `Sandbox_AngkorWar`, wait 30 frames, then call `LogAssert.NoUnexpectedReceived()`.
 5. Run verify with `-Preview` and put the preview paths in the report.

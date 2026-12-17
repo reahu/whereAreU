@@ -50,9 +50,9 @@ namespace WhereAreU.Editor
         private const int UIReferenceHeight = 1080;
         private const float UIMatchWidthOrHeight = 0.5f;
 
-        private const int PixelArtPpu = 32;
-        private const int ReferenceResolutionX = 640;
-        private const int ReferenceResolutionY = 360;
+        private const int PixelArtPpu = 64;
+        private const int ReferenceResolutionX = 1280;
+        private const int ReferenceResolutionY = 720;
         private const float DefaultOrthoSize = ReferenceResolutionY / (2f * PixelArtPpu);
 
         private static readonly string[] s_requiredFolders =
@@ -634,14 +634,50 @@ namespace WhereAreU.Editor
         {
             if (File.Exists(PlaceholderSpritePath))
             {
-                counters.Unchanged++;
+                var existingTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(PlaceholderSpritePath);
+                var importer = AssetImporter.GetAtPath(PlaceholderSpritePath) as TextureImporter;
+                var sizeMatches = existingTexture != null &&
+                                  existingTexture.width == PixelArtPpu &&
+                                  existingTexture.height == PixelArtPpu;
+                var ppuMatches = importer != null &&
+                                 Mathf.Approximately(importer.spritePixelsPerUnit, PixelArtPpu);
+
+                if (sizeMatches && ppuMatches)
+                {
+                    counters.Unchanged++;
+                    return;
+                }
+
+                if (!sizeMatches)
+                {
+                    WriteWhiteSquarePng(PlaceholderSpritePath, PixelArtPpu);
+                }
+
+                if (importer != null && !ppuMatches)
+                {
+                    importer.spritePixelsPerUnit = PixelArtPpu;
+                    importer.SaveAndReimport();
+                }
+                else
+                {
+                    AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
+                }
+
+                counters.Updated++;
                 return;
             }
 
-            var texture = new Texture2D(PixelArtPpu, PixelArtPpu, TextureFormat.RGBA32, mipChain: false);
+            WriteWhiteSquarePng(PlaceholderSpritePath, PixelArtPpu);
+            AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
+            counters.Created++;
+        }
+
+        private static void WriteWhiteSquarePng(string assetPath, int size)
+        {
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, mipChain: false);
             try
             {
-                var pixels = new Color[PixelArtPpu * PixelArtPpu];
+                var pixels = new Color[size * size];
                 for (var i = 0; i < pixels.Length; i++)
                 {
                     pixels[i] = Color.white;
@@ -651,15 +687,12 @@ namespace WhereAreU.Editor
                 texture.Apply();
 
                 var pngBytes = texture.EncodeToPNG();
-                File.WriteAllBytes(PlaceholderSpritePath, pngBytes);
+                File.WriteAllBytes(assetPath, pngBytes);
             }
             finally
             {
                 UnityEngine.Object.DestroyImmediate(texture);
             }
-
-            AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceSynchronousImport);
-            counters.Created++;
         }
 
         private static void EnsureAngkorWarBackdropArt(ref SetupCounters counters)
@@ -716,7 +749,47 @@ namespace WhereAreU.Editor
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPrefabPath) != null)
             {
-                counters.Unchanged++;
+                var existingRoot = PrefabUtility.LoadPrefabContents(CameraRigPrefabPath);
+                try
+                {
+                    var changed = false;
+                    var existingPixelPerfect = existingRoot.GetComponentInChildren<PixelPerfectCamera>();
+                    if (existingPixelPerfect != null)
+                    {
+                        if (existingPixelPerfect.assetsPPU != PixelArtPpu)
+                        {
+                            existingPixelPerfect.assetsPPU = PixelArtPpu;
+                            changed = true;
+                        }
+
+                        if (existingPixelPerfect.refResolutionX != ReferenceResolutionX)
+                        {
+                            existingPixelPerfect.refResolutionX = ReferenceResolutionX;
+                            changed = true;
+                        }
+
+                        if (existingPixelPerfect.refResolutionY != ReferenceResolutionY)
+                        {
+                            existingPixelPerfect.refResolutionY = ReferenceResolutionY;
+                            changed = true;
+                        }
+                    }
+
+                    if (changed)
+                    {
+                        PrefabUtility.SaveAsPrefabAsset(existingRoot, CameraRigPrefabPath);
+                        counters.Updated++;
+                    }
+                    else
+                    {
+                        counters.Unchanged++;
+                    }
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(existingRoot);
+                }
+
                 return;
             }
 
