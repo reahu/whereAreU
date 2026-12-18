@@ -163,6 +163,16 @@ namespace WhereAreU.Editor.Backdrop
                 }
             }
 
+            public void SetPixels(Color32[] pixels)
+            {
+                if (pixels == null || pixels.Length != _pixels.Length)
+                {
+                    throw new ArgumentException("Pixel buffer size does not match canvas dimensions.", nameof(pixels));
+                }
+
+                Array.Copy(pixels, _pixels, _pixels.Length);
+            }
+
             public byte[] EncodeToPng()
             {
                 var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, mipChain: false);
@@ -179,6 +189,8 @@ namespace WhereAreU.Editor.Backdrop
             }
         }
 
+        private static readonly int[] s_attackShifts = { 0, 2, 3, 1 };
+
         /// <summary>
         /// Generates every PNG listed in <see cref="AngkorWarLayout"/> that does not yet exist on disk.
         /// Never overwrites existing PNGs. Returns the number of PNG files created.
@@ -186,6 +198,112 @@ namespace WhereAreU.Editor.Backdrop
         public static int GenerateMissing(string projectRoot)
         {
             return GenerateInternal(projectRoot, overwriteExisting: false);
+        }
+
+        /// <summary>
+        /// Rewrites the derived frames of one unit sequence over its existing PNG bytes, keeping every
+        /// <c>.meta</c> GUID intact. Used as the Phase D fallback when generated art fails consistency checks.
+        /// </summary>
+        public static int RegenerateDerivedInPlace(string key)
+        {
+            return RegenerateDerivedInPlace(AngkorWarLayout.GetProjectRoot(), key, refreshAssetDatabase: true);
+        }
+
+        /// <summary>
+        /// Batch-mode entry point for <see cref="RegenerateDerivedInPlace(string)"/>.
+        /// Pass one or more <c>-derivedKey &lt;Key&gt;</c> command-line arguments.
+        /// </summary>
+        public static void RegenerateDerivedInPlaceBatch()
+        {
+            var success = false;
+            try
+            {
+                var args = Environment.GetCommandLineArgs();
+                var keys = new List<string>();
+                for (var i = 0; i < args.Length - 1; i++)
+                {
+                    if (string.Equals(args[i], "-derivedKey", StringComparison.OrdinalIgnoreCase))
+                    {
+                        keys.Add(args[i + 1]);
+                    }
+                }
+
+                if (keys.Count == 0)
+                {
+                    throw new InvalidOperationException("Missing -derivedKey <Key> argument.");
+                }
+
+                var projectRoot = AngkorWarLayout.GetProjectRoot();
+                for (var i = 0; i < keys.Count; i++)
+                {
+                    RegenerateDerivedInPlace(projectRoot, keys[i], refreshAssetDatabase: false);
+                }
+
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                AssetDatabase.SaveAssets();
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Exception(ex);
+            }
+            finally
+            {
+                EditorApplication.Exit(success ? 0 : 1);
+            }
+        }
+
+        /// <summary>
+        /// Rewrites the derived frames of one unit sequence under <paramref name="projectRoot"/>.
+        /// </summary>
+        public static int RegenerateDerivedInPlace(string projectRoot, string key, bool refreshAssetDatabase = false)
+        {
+            if (!TryParseDerivedSpearKey(key, out _, out _))
+            {
+                throw new ArgumentException($"Sequence '{key}' is not a derived spearman sequence.", nameof(key));
+            }
+
+            if (!AngkorWarLayout.TryGetUnitSequence(key, out var spec))
+            {
+                throw new ArgumentException($"Unknown Angkor War unit sequence '{key}'.", nameof(key));
+            }
+
+            var palette = new PaletteLookup(AngkorWarLayout.LoadPalette(projectRoot));
+            var stillCache = new Dictionary<string, Color32[]>(StringComparer.Ordinal);
+            var writtenCount = 0;
+
+            for (var frame = 0; frame < spec.FrameCount; frame++)
+            {
+                var assetPath = spec.GetFrameAssetPath(frame);
+                var fullPath = Path.Combine(projectRoot, assetPath);
+                var directory = Path.GetDirectoryName(fullPath);
+                if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                var item = new AngkorWarLayout.ExpectedPng(
+                    assetPath,
+                    spec.Width,
+                    spec.Height,
+                    "Unit",
+                    spec.Key,
+                    frame,
+                    spec.FrameCount);
+
+                var canvas = new PixelCanvas(item.Width, item.Height);
+                RenderPlaceholder(canvas, item, palette, projectRoot, stillCache);
+                File.WriteAllBytes(fullPath, canvas.EncodeToPng());
+                writtenCount++;
+            }
+
+            if (refreshAssetDatabase)
+            {
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            Log.Info($"[BackdropPlaceholderGenerator] Regenerated {writtenCount} derived frame(s) in place for '{key}'.");
+            return writtenCount;
         }
 
         /// <summary>
@@ -252,6 +370,7 @@ namespace WhereAreU.Editor.Backdrop
         {
             var palette = new PaletteLookup(AngkorWarLayout.LoadPalette(projectRoot));
             var expectedPngs = AngkorWarLayout.GetAllExpectedPngs();
+            var stillCache = new Dictionary<string, Color32[]>(StringComparer.Ordinal);
             var writtenCount = 0;
 
             for (var i = 0; i < expectedPngs.Count; i++)
@@ -270,7 +389,7 @@ namespace WhereAreU.Editor.Backdrop
                 }
 
                 var canvas = new PixelCanvas(item.Width, item.Height);
-                RenderPlaceholder(canvas, item, palette);
+                RenderPlaceholder(canvas, item, palette, projectRoot, stillCache);
                 File.WriteAllBytes(fullPath, canvas.EncodeToPng());
                 writtenCount++;
             }
@@ -286,7 +405,9 @@ namespace WhereAreU.Editor.Backdrop
         private static void RenderPlaceholder(
             PixelCanvas canvas,
             AngkorWarLayout.ExpectedPng item,
-            PaletteLookup p)
+            PaletteLookup p,
+            string projectRoot,
+            Dictionary<string, Color32[]> stillCache)
         {
             if (string.Equals(item.Category, "Layer", StringComparison.Ordinal))
             {
@@ -296,7 +417,7 @@ namespace WhereAreU.Editor.Backdrop
 
             if (string.Equals(item.Category, "Unit", StringComparison.Ordinal))
             {
-                RenderUnit(canvas, item.Key, item.FrameIndex, p);
+                RenderUnit(canvas, item.Key, item.FrameIndex, p, projectRoot, stillCache);
                 return;
             }
 
@@ -620,7 +741,13 @@ namespace WhereAreU.Editor.Backdrop
             }
         }
 
-        private static void RenderUnit(PixelCanvas c, string key, int frame, PaletteLookup p)
+        private static void RenderUnit(
+            PixelCanvas c,
+            string key,
+            int frame,
+            PaletteLookup p,
+            string projectRoot,
+            Dictionary<string, Color32[]> stillCache)
         {
             var isKhmer = key.StartsWith("Khmer", StringComparison.Ordinal);
             var primary = isKhmer ? p.Hex("c8942e") : p.Hex("2e3f86");
@@ -634,6 +761,18 @@ namespace WhereAreU.Editor.Backdrop
 
             // Khmer hold the right (face left = -1); Siamese advance from the left (face right = +1).
             var dir = isKhmer ? -1 : 1;
+
+            if (TryParseDerivedSpearKey(key, out var side, out var animState))
+            {
+                if (TryLoadSpearStill(projectRoot, side, c.Width, c.Height, stillCache, out var sourcePixels))
+                {
+                    c.SetPixels(DeriveSpearFrame(sourcePixels, c.Width, c.Height, dir, animState, frame));
+                    return;
+                }
+
+                DrawInfantryPlaceholder(c, dir, frame, primary, secondary, outline, skin, wood, isArcher: false);
+                return;
+            }
 
             if (key.EndsWith("Spear_Fight", StringComparison.Ordinal))
             {
@@ -667,6 +806,316 @@ namespace WhereAreU.Editor.Backdrop
             {
                 throw new InvalidOperationException($"Unknown Angkor War unit placeholder '{key}'.");
             }
+        }
+
+        private static bool TryParseDerivedSpearKey(string key, out string side, out string animState)
+        {
+            const string Marker = "Spear_";
+            var markerIndex = key.IndexOf(Marker, StringComparison.Ordinal);
+            if (markerIndex > 0)
+            {
+                var candidateSide = key.Substring(0, markerIndex);
+                var candidateState = key.Substring(markerIndex + Marker.Length);
+                if ((string.Equals(candidateSide, "Khmer", StringComparison.Ordinal) ||
+                     string.Equals(candidateSide, "Siam", StringComparison.Ordinal)) &&
+                    (string.Equals(candidateState, "Walk", StringComparison.Ordinal) ||
+                     string.Equals(candidateState, "Attack", StringComparison.Ordinal) ||
+                     string.Equals(candidateState, "Die", StringComparison.Ordinal)))
+                {
+                    side = candidateSide;
+                    animState = candidateState;
+                    return true;
+                }
+            }
+
+            side = null;
+            animState = null;
+            return false;
+        }
+
+        private static bool TryLoadSpearStill(
+            string projectRoot,
+            string side,
+            int expectedWidth,
+            int expectedHeight,
+            Dictionary<string, Color32[]> cache,
+            out Color32[] pixels)
+        {
+            if (cache.TryGetValue(side, out pixels))
+            {
+                return pixels != null;
+            }
+
+            var stillAssetPath = $"{AngkorWarLayout.UnitsFolderAssetPath}/SPR_AngkorWar_{side}Spear_Fight_01.png";
+            var fullPath = Path.Combine(projectRoot, stillAssetPath);
+            if (!File.Exists(fullPath))
+            {
+                cache[side] = null;
+                pixels = null;
+                return false;
+            }
+
+            var bytes = File.ReadAllBytes(fullPath);
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
+            try
+            {
+                if (!texture.LoadImage(bytes, markNonReadable: false) ||
+                    texture.width != expectedWidth ||
+                    texture.height != expectedHeight)
+                {
+                    cache[side] = null;
+                    pixels = null;
+                    return false;
+                }
+
+                pixels = texture.GetPixels32();
+                cache[side] = pixels;
+                return true;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
+        private static Color32[] DeriveSpearFrame(
+            Color32[] src,
+            int width,
+            int height,
+            int dir,
+            string animState,
+            int frame)
+        {
+            if (string.Equals(animState, "Walk", StringComparison.Ordinal))
+            {
+                // Frames 1 and 3 are the still; frames 2 and 4 are shifted up 1 px.
+                return ShiftPixels(src, width, height, 0, frame % 2 == 1 ? 1 : 0);
+            }
+
+            if (string.Equals(animState, "Attack", StringComparison.Ordinal))
+            {
+                // Shifted toward the enemy by 0, 2, 3, and 1 px.
+                var shift = frame >= 0 && frame < s_attackShifts.Length ? s_attackShifts[frame] : 0;
+                return ShiftPixels(src, width, height, dir * shift, 0);
+            }
+
+            // Die: 1 = 1 px away, 2 = sunk 4 px, 3 = 45° away about feet, 4 = 90° exact lying on row 0.
+            switch (frame)
+            {
+                case 0:
+                    return ShiftPixels(src, width, height, -dir, 0);
+                case 1:
+                    return ShiftPixels(src, width, height, 0, -4);
+                case 2:
+                    var (footX, footY) = FindFootPivot(src, width, height);
+                    return RotateNearest(src, width, height, dir * 45f, footX, footY);
+                default:
+                    return Rotate90AwayAndGround(src, width, height, dir);
+            }
+        }
+
+        private static Color32[] ShiftPixels(Color32[] src, int width, int height, int dx, int dy)
+        {
+            var dst = new Color32[width * height];
+            for (var y = 0; y < height; y++)
+            {
+                var sy = y - dy;
+                if (sy < 0 || sy >= height)
+                {
+                    continue;
+                }
+
+                var dstRow = y * width;
+                var srcRow = sy * width;
+                for (var x = 0; x < width; x++)
+                {
+                    var sx = x - dx;
+                    if (sx >= 0 && sx < width)
+                    {
+                        dst[dstRow + x] = src[srcRow + sx];
+                    }
+                }
+            }
+
+            return dst;
+        }
+
+        private static (float X, float Y) FindFootPivot(Color32[] src, int width, int height)
+        {
+            var minY = -1;
+            for (var y = 0; y < height && minY < 0; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    if (src[row + x].a == 255)
+                    {
+                        minY = y;
+                        break;
+                    }
+                }
+            }
+
+            if (minY < 0)
+            {
+                return (width * 0.5f, 0f);
+            }
+
+            var endY = Math.Min(height - 1, minY + 3);
+            var sumX = 0L;
+            var count = 0;
+            for (var y = minY; y <= endY; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    if (src[row + x].a == 255)
+                    {
+                        sumX += x;
+                        count++;
+                    }
+                }
+            }
+
+            return (count > 0 ? sumX / (float)count : width * 0.5f, minY);
+        }
+
+        private static Color32[] RotateNearest(
+            Color32[] src,
+            int width,
+            int height,
+            float angleDegrees,
+            float pivotX,
+            float pivotY)
+        {
+            var dst = new Color32[width * height];
+            var radians = angleDegrees * Mathf.Deg2Rad;
+            var cos = Mathf.Cos(radians);
+            var sin = Mathf.Sin(radians);
+
+            // Compute forward-rotated bounds so the falling figure stays unclipped inside the frame.
+            var minX = float.PositiveInfinity;
+            var maxX = float.NegativeInfinity;
+            var minY = float.PositiveInfinity;
+            for (var sy = 0; sy < height; sy++)
+            {
+                var row = sy * width;
+                var dy = sy - pivotY;
+                for (var sx = 0; sx < width; sx++)
+                {
+                    if (src[row + sx].a != 255)
+                    {
+                        continue;
+                    }
+
+                    var dx = sx - pivotX;
+                    var fx = pivotX + dx * cos - dy * sin;
+                    var fy = pivotY + dx * sin + dy * cos;
+                    if (fx < minX) minX = fx;
+                    if (fx > maxX) maxX = fx;
+                    if (fy < minY) minY = fy;
+                }
+            }
+
+            var shiftX = 0f;
+            var shiftY = 0f;
+            if (!float.IsPositiveInfinity(minX))
+            {
+                if (minX < 0f && maxX > width - 1)
+                {
+                    shiftX = (width - 1 - (minX + maxX)) * 0.5f;
+                }
+                else if (minX < 0f)
+                {
+                    shiftX = Math.Min(-minX, width - 1 - maxX);
+                }
+                else if (maxX > width - 1)
+                {
+                    shiftX = Math.Max(width - 1 - maxX, -minX);
+                }
+
+                if (minY < 0f)
+                {
+                    shiftY = -minY;
+                }
+            }
+
+            for (var y = 0; y < height; y++)
+            {
+                var ry = (y - shiftY) - pivotY;
+                var dstRow = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    var rx = (x - shiftX) - pivotX;
+                    var sx = Mathf.RoundToInt(pivotX + rx * cos + ry * sin);
+                    var sy = Mathf.RoundToInt(pivotY - rx * sin + ry * cos);
+                    if (sx >= 0 && sx < width && sy >= 0 && sy < height)
+                    {
+                        dst[dstRow + x] = src[sy * width + sx];
+                    }
+                }
+            }
+
+            return dst;
+        }
+
+        private static Color32[] Rotate90AwayAndGround(Color32[] src, int width, int height, int dir)
+        {
+            var dst = new Color32[width * height];
+            var minRx = int.MaxValue;
+            var maxRx = int.MinValue;
+            var minRy = int.MaxValue;
+
+            for (var sy = 0; sy < height; sy++)
+            {
+                var srcRow = sy * width;
+                for (var sx = 0; sx < width; sx++)
+                {
+                    if (src[srcRow + sx].a != 255)
+                    {
+                        continue;
+                    }
+
+                    var rx = dir > 0 ? (height - 1) - sy : sy;
+                    var ry = dir > 0 ? sx : (width - 1) - sx;
+
+                    if (rx < minRx) minRx = rx;
+                    if (rx > maxRx) maxRx = rx;
+                    if (ry < minRy) minRy = ry;
+                }
+            }
+
+            if (minRx == int.MaxValue)
+            {
+                return dst;
+            }
+
+            var offsetX = (width - 1 - (minRx + maxRx)) / 2;
+            var offsetY = -minRy;
+
+            for (var sy = 0; sy < height; sy++)
+            {
+                var srcRow = sy * width;
+                for (var sx = 0; sx < width; sx++)
+                {
+                    var pixel = src[srcRow + sx];
+                    if (pixel.a != 255)
+                    {
+                        continue;
+                    }
+
+                    var rx = dir > 0 ? (height - 1) - sy : sy;
+                    var ry = dir > 0 ? sx : (width - 1) - sx;
+                    var dx = rx + offsetX;
+                    var dy = ry + offsetY;
+                    if (dx >= 0 && dx < width && dy >= 0 && dy < height)
+                    {
+                        dst[dy * width + dx] = pixel;
+                    }
+                }
+            }
+
+            return dst;
         }
 
         private static void DrawInfantryPlaceholder(

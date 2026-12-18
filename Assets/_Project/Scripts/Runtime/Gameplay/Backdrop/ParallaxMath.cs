@@ -61,5 +61,25 @@ namespace WhereAreU.Gameplay.Backdrop
             var wrapped = (startFrame + step) % frameCount;
             return wrapped < 0 ? wrapped + frameCount : wrapped;
         }
+
+        /// <summary>
+        /// Computes a 0-based frame index for a non-looping clip, clamping at the last frame.
+        /// </summary>
+        public static int OneShotFrame(float timeInState, float fps, int frameCount)
+        {
+            if (frameCount <= 1 || timeInState <= 0f || fps <= 0f)
+            {
+                return 0;
+            }
+
+            var scaled = timeInState * fps;
+            var lastFrame = frameCount - 1;
+            if (scaled >= lastFrame)
+            {
+                return lastFrame;
+            }
+
+            return Mathf.FloorToInt(scaled);
+        }
     }
 }

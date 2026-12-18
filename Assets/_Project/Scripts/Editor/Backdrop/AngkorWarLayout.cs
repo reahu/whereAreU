@@ -85,6 +85,21 @@ namespace WhereAreU.Editor.Backdrop
         }
 
         /// <summary>
+        /// Consistency rule enforced by the art audit once a unit sequence's final art is approved.
+        /// </summary>
+        public enum FrameRule
+        {
+            /// <summary>Stills or derived placeholders are allowed.</summary>
+            None,
+
+            /// <summary>Consecutive frames differ; feet stay on one row with steady anchor and height.</summary>
+            Grounded,
+
+            /// <summary>Consecutive frames differ without grounded foot constraints (e.g. death fall).</summary>
+            Free,
+        }
+
+        /// <summary>
         /// Specification for a unit or FX sprite sequence (one PNG per frame).
         /// </summary>
         public readonly struct SpriteSequenceSpec
@@ -95,6 +110,7 @@ namespace WhereAreU.Editor.Backdrop
             public int Width { get; }
             public int Height { get; }
             public bool IsUnit { get; }
+            public FrameRule FrameRule { get; }
 
             public SpriteSequenceSpec(
                 string key,
@@ -102,7 +118,8 @@ namespace WhereAreU.Editor.Backdrop
                 int frameCount,
                 int width,
                 int height,
-                bool isUnit)
+                bool isUnit,
+                FrameRule frameRule = FrameRule.None)
             {
                 Key = key;
                 FolderAssetPath = folderAssetPath;
@@ -110,6 +127,7 @@ namespace WhereAreU.Editor.Backdrop
                 Width = width;
                 Height = height;
                 IsUnit = isUnit;
+                FrameRule = frameRule;
             }
 
             /// <summary>
@@ -160,6 +178,106 @@ namespace WhereAreU.Editor.Backdrop
             }
         }
 
+        /// <summary>
+        /// Depth-lane geometry and sorting order within a melee zone.
+        /// </summary>
+        public readonly struct BattleLaneSpec
+        {
+            public string Name { get; }
+            public int YOffsetPixels { get; }
+            public float XOffset { get; }
+            public int SortingOrder { get; }
+
+            public float YOffsetUnits => YOffsetPixels / (float)PixelsPerUnit;
+
+            public BattleLaneSpec(string name, int yOffsetPixels, float xOffset, int sortingOrder)
+            {
+                Name = name;
+                YOffsetPixels = yOffsetPixels;
+                XOffset = xOffset;
+                SortingOrder = sortingOrder;
+            }
+        }
+
+        /// <summary>
+        /// Melee zone centre and assigned fighter child names per side (nearest-centre first).
+        /// </summary>
+        public readonly struct BattleZoneSpec
+        {
+            public float CenterX { get; }
+            public IReadOnlyList<string> SiamFighters { get; }
+            public IReadOnlyList<string> KhmerFighters { get; }
+
+            public BattleZoneSpec(float centerX, string[] siamFighters, string[] khmerFighters)
+            {
+                CenterX = centerX;
+                SiamFighters = siamFighters;
+                KhmerFighters = khmerFighters;
+            }
+        }
+
+        /// <summary>
+        /// Single source of truth for battle-line melee zones, duel lanes, offsets, and fighter assignments.
+        /// </summary>
+        public static class BattleZones
+        {
+            public const float BaseY = 0.25f;
+            public const float DuelGap = 0.55f;
+            public const float ReserveOffsetX = 2.6f;
+            public const int ReserveLaneIndex = 1;
+            public const float RearSpawnOffsetX = 6f;
+            public const float RearSpawnJitter = 0.5f;
+            public const int FallenSortingOrder = -53;
+
+            private static readonly BattleLaneSpec[] s_lanes =
+            {
+                new("back", 4, -0.4f, -50),
+                new("middle", 0, 0f, -49),
+                new("front", -4, 0.4f, -48),
+            };
+
+            private static readonly BattleZoneSpec[] s_zones =
+            {
+                new(
+                    0f,
+                    new[] { "SiamSpear_05", "SiamSpear_04", "SiamSpear_03", "SiamSpear_02" },
+                    new[] { "KhmerSpear_01", "KhmerSpear_02", "KhmerSpear_03", "KhmerSpear_04" }),
+            };
+
+            private static readonly string[] s_patrolSpearmen =
+            {
+                "SiamSpear_01",
+                "KhmerSpear_05",
+            };
+
+            public static IReadOnlyList<BattleLaneSpec> Lanes => s_lanes;
+            public static IReadOnlyList<BattleZoneSpec> Zones => s_zones;
+            public static IReadOnlyList<string> PatrolSpearmen => s_patrolSpearmen;
+
+            /// <summary>
+            /// Computes the local position of a duellist's stand point in the specified zone and lane.
+            /// </summary>
+            public static Vector2 GetStandPoint(int zoneIndex, int laneIndex, bool isSiam)
+            {
+                var zone = s_zones[zoneIndex];
+                var lane = s_lanes[laneIndex];
+                var laneCenterX = zone.CenterX + lane.XOffset;
+                var x = isSiam ? laneCenterX - DuelGap * 0.5f : laneCenterX + DuelGap * 0.5f;
+                return new Vector2(x, BaseY + lane.YOffsetUnits);
+            }
+
+            /// <summary>
+            /// Computes the local position of a side's reserve waiting point in the specified zone.
+            /// </summary>
+            public static Vector2 GetReservePoint(int zoneIndex, bool isSiam)
+            {
+                var zone = s_zones[zoneIndex];
+                var lane = s_lanes[ReserveLaneIndex];
+                var x = isSiam ? zone.CenterX - ReserveOffsetX : zone.CenterX + ReserveOffsetX;
+                return new Vector2(x, BaseY + lane.YOffsetUnits);
+            }
+        }
+
         private static readonly string[] s_requiredArtFolders =
         {
             LayersFolderAssetPath,
@@ -182,19 +300,25 @@ namespace WhereAreU.Editor.Backdrop
 
         private static readonly SpriteSequenceSpec[] s_units =
         {
-            new("KhmerSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true),
-            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true),
-            new("KhmerArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true),
-            new("SiamArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true),
-            new("KhmerElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true),
-            new("SiamElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true),
-            new("KhmerBallista_Idle", UnitsFolderAssetPath, 4, 112, 112, true),
-            new("KhmerElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true),
-            new("SiamElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true),
-            new("KhmerRow_March", UnitsFolderAssetPath, 4, 192, 32, true),
-            new("SiamRow_March", UnitsFolderAssetPath, 4, 192, 32, true),
-            new("KhmerBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true),
-            new("SiamBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true),
+            new("KhmerSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("KhmerSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("KhmerSpear_Attack", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamSpear_Attack", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("KhmerSpear_Die", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamSpear_Die", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("KhmerArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamArcher_Shoot", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("KhmerElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true, FrameRule.None),
+            new("SiamElephant_Walk", UnitsFolderAssetPath, 6, 112, 112, true, FrameRule.None),
+            new("KhmerBallista_Idle", UnitsFolderAssetPath, 4, 112, 112, true, FrameRule.None),
+            new("KhmerElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true, FrameRule.None),
+            new("SiamElephantFar_Walk", UnitsFolderAssetPath, 4, 56, 56, true, FrameRule.None),
+            new("KhmerRow_March", UnitsFolderAssetPath, 4, 192, 32, true, FrameRule.None),
+            new("SiamRow_March", UnitsFolderAssetPath, 4, 192, 32, true, FrameRule.None),
+            new("KhmerBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true, FrameRule.None),
+            new("SiamBanner_Wave", UnitsFolderAssetPath, 4, 32, 64, true, FrameRule.None),
         };
 
         private static readonly SpriteSequenceSpec[] s_fx =
@@ -226,11 +350,29 @@ namespace WhereAreU.Editor.Backdrop
         public static IReadOnlyList<SpriteSequenceSpec> Fx => s_fx;
 
         /// <summary>
+        /// Looks up a unit sprite sequence specification by its key.
+        /// </summary>
+        public static bool TryGetUnitSequence(string key, out SpriteSequenceSpec spec)
+        {
+            for (var i = 0; i < s_units.Length; i++)
+            {
+                if (string.Equals(s_units[i].Key, key, StringComparison.Ordinal))
+                {
+                    spec = s_units[i];
+                    return true;
+                }
+            }
+
+            spec = default;
+            return false;
+        }
+
+        /// <summary>
         /// Returns every expected PNG asset under <see cref="ArtRootAssetPath"/>.
         /// </summary>
         public static IReadOnlyList<ExpectedPng> GetAllExpectedPngs()
         {
-            var result = new List<ExpectedPng>(71);
+            var result = new List<ExpectedPng>(95);
 
             for (var i = 0; i < s_layers.Length; i++)
             {

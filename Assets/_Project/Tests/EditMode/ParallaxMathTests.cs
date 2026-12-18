@@ -57,5 +57,21 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(ParallaxMath.FlipbookFrame(1.25f, 6f, 6, 2), Is.EqualTo(3));
             Assert.That(ParallaxMath.FlipbookFrame(10f, 8f, 1, 5), Is.EqualTo(0));
         }
+
+        [Test]
+        public void OneShotFrame_AdvancesThroughClipAndClampsAtLastFrame()
+        {
+            Assert.That(ParallaxMath.OneShotFrame(-0.5f, 10f, 4), Is.EqualTo(0));
+            Assert.That(ParallaxMath.OneShotFrame(0f, 10f, 4), Is.EqualTo(0));
+            Assert.That(ParallaxMath.OneShotFrame(0.09f, 10f, 4), Is.EqualTo(0));
+            Assert.That(ParallaxMath.OneShotFrame(0.1f, 10f, 4), Is.EqualTo(1));
+            Assert.That(ParallaxMath.OneShotFrame(0.2f, 10f, 4), Is.EqualTo(2));
+            Assert.That(ParallaxMath.OneShotFrame(0.3f, 10f, 4), Is.EqualTo(3));
+            Assert.That(ParallaxMath.OneShotFrame(10f, 10f, 4), Is.EqualTo(3));
+            Assert.That(ParallaxMath.OneShotFrame(1e9f, 10f, 4), Is.EqualTo(3));
+            Assert.That(ParallaxMath.OneShotFrame(0.5f, 0f, 4), Is.EqualTo(0));
+            Assert.That(ParallaxMath.OneShotFrame(0.5f, 10f, 1), Is.EqualTo(0));
+            Assert.That(ParallaxMath.OneShotFrame(0.5f, 10f, 0), Is.EqualTo(0));
+        }
     }
 }
