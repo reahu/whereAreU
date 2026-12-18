@@ -5,6 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using WhereAreU.Core.Common;
+using WhereAreU.Editor.Player;
 using WhereAreU.Gameplay.Backdrop;
 
 namespace WhereAreU.Editor.Backdrop
@@ -41,6 +42,7 @@ namespace WhereAreU.Editor.Backdrop
             try
             {
                 UnitContactSheet.Write();
+                PlayerContactSheet.Write();
                 CaptureAll();
                 success = true;
             }

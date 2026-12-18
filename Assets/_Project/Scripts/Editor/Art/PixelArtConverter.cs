@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using WhereAreU.Core.Common;
 using WhereAreU.Editor.Backdrop;
+using WhereAreU.Editor.Player;
 
 namespace WhereAreU.Editor.Art
 {
@@ -92,13 +93,57 @@ namespace WhereAreU.Editor.Art
         }
 
         /// <summary>
+        /// Batch-mode entry point for converting all entries in <c>ArtSource/Player/manifest.json</c>.
+        /// </summary>
+        public static void RunBatchPlayer()
+        {
+            var success = false;
+            try
+            {
+                ConvertPlayer();
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Exception(ex);
+            }
+            finally
+            {
+                EditorApplication.Exit(success ? 0 : 1);
+            }
+        }
+
+        /// <summary>
         /// Converts every entry in <c>ArtSource/AngkorWar/manifest.json</c> and refreshes the AssetDatabase.
         /// </summary>
         [MenuItem("Tools/Where Are U/Convert Angkor War Pixel Art")]
         public static void ConvertAll()
         {
+            ConvertManifest(ManifestRelativePath, SourceRootRelativePath, AngkorWarLayout.PaletteRelativePath);
+        }
+
+        /// <summary>
+        /// Converts every entry in <c>ArtSource/Player/manifest.json</c> and refreshes the AssetDatabase.
+        /// </summary>
+        [MenuItem("Tools/Where Are U/Convert Khmer Player Pixel Art")]
+        public static void ConvertPlayer()
+        {
+            ConvertManifest(
+                PlayerArtLayout.ManifestRelativePath,
+                PlayerArtLayout.SourceRootRelativePath,
+                PlayerArtLayout.PaletteRelativePath);
+        }
+
+        /// <summary>
+        /// Converts every entry in the specified manifest using its source folder and locked palette.
+        /// </summary>
+        public static void ConvertManifest(
+            string manifestRelativePath,
+            string sourceRootRelativePath,
+            string paletteRelativePath)
+        {
             var projectRoot = AngkorWarLayout.GetProjectRoot();
-            var manifestPath = Path.Combine(projectRoot, ManifestRelativePath);
+            var manifestPath = Path.Combine(projectRoot, manifestRelativePath);
             if (!File.Exists(manifestPath))
             {
                 throw new FileNotFoundException($"Pixel art manifest not found at '{manifestPath}'.", manifestPath);
@@ -112,7 +157,7 @@ namespace WhereAreU.Editor.Art
                 return;
             }
 
-            var palette = AngkorWarLayout.LoadPalette(projectRoot);
+            var palette = PlayerArtLayout.LoadPaletteFromRelativePath(projectRoot, paletteRelativePath);
             var convertedCount = 0;
 
             for (var i = 0; i < manifest.entries.Length; i++)
@@ -128,7 +173,7 @@ namespace WhereAreU.Editor.Art
                     throw new InvalidOperationException($"Manifest entry {i} ('{entry.target}') has invalid target size.");
                 }
 
-                var sourceFullPath = ResolveSourcePath(projectRoot, entry.source);
+                var sourceFullPath = ResolveSourcePath(projectRoot, sourceRootRelativePath, entry.source);
                 if (!File.Exists(sourceFullPath))
                 {
                     throw new FileNotFoundException(
@@ -177,7 +222,7 @@ namespace WhereAreU.Editor.Art
             }
 
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            Log.Info($"[PixelArtConverter] Converted {convertedCount} asset(s) from '{ManifestRelativePath}'.");
+            Log.Info($"[PixelArtConverter] Converted {convertedCount} asset(s) from '{manifestRelativePath}'.");
         }
 
         /// <summary>
@@ -593,14 +638,14 @@ namespace WhereAreU.Editor.Art
             }
         }
 
-        private static string ResolveSourcePath(string projectRoot, string sourcePath)
+        private static string ResolveSourcePath(string projectRoot, string sourceRootRelativePath, string sourcePath)
         {
             if (Path.IsPathRooted(sourcePath))
             {
                 return sourcePath;
             }
 
-            var underArtSource = Path.Combine(projectRoot, SourceRootRelativePath, sourcePath);
+            var underArtSource = Path.Combine(projectRoot, sourceRootRelativePath, sourcePath);
             if (File.Exists(underArtSource))
             {
                 return underArtSource;

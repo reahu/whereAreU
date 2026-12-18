@@ -59,13 +59,13 @@ Ask these **in the same message** as the Khmer plan's P1 and P3–P5 (its Phase 
 
 | ID | Question | Options | Affects | Decision |
 |---|---|---|---|---|
-| A1 | Main weapon? (replaces Khmer P2) | ★ **Short sword** in the leading hand: about 1.1 u reach, clear arcs / **Unarmed, Bokator-style**: elbows, knees and kicks, about 0.8 u reach / **Spear**: about 1.5 u reach, slower thrusts | identity still, attack poses, hitboxes, action canvas width | |
-| A2 | Evasive move? | ★ **Dash**: a 0.18 s burst of about 2.5 u, on the ground and once per jump in the air, invulnerable throughout / **Roll**: ground only, 0.35 s, about 2.8 u, invulnerable for the middle 0.25 s / **None** | §4.4, Dodge clip | |
-| A3 | Extra movement? (any number) | ★ **None for now** / **Crouch** / **Wall slide and wall jump** (§4.7) | motor, clips, tests | |
-| A4 | Controls? | ★ **The map in §4.1** / the owner's own map | `.inputactions` | |
-| A5 | Can the player be hurt yet? | ★ **Not yet**: `Health` is built for targets only; hurt and death come with the first enemy plan / **Yes**: 5 HP, hurt knockback and invulnerability, death and respawn, a spike hazard in the sandbox, hearts on the HUD (§4.8) | scope of Phases B–C | |
-| S1 | Which two starter skills? | ★ **Lunge Strike + Throwing Knife** (§5.2) / any two of: Lunge Strike; Throwing Knife; **Rising Strike** (upward launcher that lifts the player about 1.5 u); **Ground Slam** (air only: plunge straight down, hit on landing); **Krama Lash** (the scarf snaps out 2.5 u for a light hit) | §5.2, skill clips | |
-| S2 | What limits skills? | ★ **Cooldowns only** / **Focus**: 3 pips, +1 per landed melee swing, each skill costs 1 pip plus a short cooldown (§5.3) | §5.3, HUD | |
+| A1 | Main weapon? (replaces Khmer P2) | ★ **Short sword** in the leading hand: about 1.1 u reach, clear arcs / **Unarmed, Bokator-style**: elbows, knees and kicks, about 0.8 u reach / **Spear**: about 1.5 u reach, slower thrusts | identity still, attack poses, hitboxes, action canvas width | Short sword (★) |
+| A2 | Evasive move? | ★ **Dash**: a 0.18 s burst of about 2.5 u, on the ground and once per jump in the air, invulnerable throughout / **Roll**: ground only, 0.35 s, about 2.8 u, invulnerable for the middle 0.25 s / **None** | §4.4, Dodge clip | Dash (★) |
+| A3 | Extra movement? (any number) | ★ **None for now** / **Crouch** / **Wall slide and wall jump** (§4.7) | motor, clips, tests | None for now (★) |
+| A4 | Controls? | ★ **The map in §4.1** / the owner's own map | `.inputactions` | Default §4.1 map (★) |
+| A5 | Can the player be hurt yet? | ★ **Not yet**: `Health` is built for targets only; hurt and death come with the first enemy plan / **Yes**: 5 HP, hurt knockback and invulnerability, death and respawn, a spike hazard in the sandbox, hearts on the HUD (§4.8) | scope of Phases B–C | Not yet (★) |
+| S1 | Which two starter skills? | ★ **Lunge Strike + Throwing Knife** (§5.2) / any two of: Lunge Strike; Throwing Knife; **Rising Strike** (upward launcher that lifts the player about 1.5 u); **Ground Slam** (air only: plunge straight down, hit on landing); **Krama Lash** (the scarf snaps out 2.5 u for a light hit) | §5.2, skill clips | Lunge Strike + Throwing Knife (★) |
+| S2 | What limits skills? | ★ **Cooldowns only** / **Focus**: 3 pips, +1 per landed melee swing, each skill costs 1 pip plus a short cooldown (§5.3) | §5.3, HUD | Cooldowns only (★) |
 
 ---
 

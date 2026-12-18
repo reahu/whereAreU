@@ -51,11 +51,11 @@ Ask these **in the same message** as `Docs/PLAYER_ACTIONS_SKILLS_PLAN.md` §1, s
 
 | ID | Question | Options | Affects | Decision |
 |---|---|---|---|---|
-| P1 | Who is the Khmer main character? | ★ **Khmer scout / messenger** (agile, light cloth + crimson krama scarf that trails on movement, bare-headed or headband — distinct from helmeted backdrop soldiers) / **Khmer royal warrior** (tiered golden Angkor crown/helmet, ornate gold-and-crimson armour) / **Khmer civilian / traveller** (simple sampot and tunic, searching through the siege) | §3 silhouette, art prompts | |
+| P1 | Who is the Khmer main character? | ★ **Khmer scout / messenger** (agile, light cloth + crimson krama scarf that trails on movement, bare-headed or headband — distinct from helmeted backdrop soldiers) / **Khmer royal warrior** (tiered golden Angkor crown/helmet, ornate gold-and-crimson armour) / **Khmer civilian / traveller** (simple sampot and tunic, searching through the siege) | §3 silhouette, art prompts | Khmer scout / messenger (★) |
 | P2 | Does the character carry a weapon/prop in locomotion? | **Moved:** decided by A1 in `Docs/PLAYER_ACTIONS_SKILLS_PLAN.md`, because the actions plan needs the weapon. Locomotion frames show the A1 weapon at rest (sheathed at the hip, or carried for a spear); unarmed shows empty hands. | §3, §4 poses, identity still | see A1 |
-| P3 | Sprite canvas size & height (at 64 PPU)? | ★ **64 × 64 px**, standing figure ~54 px tall (~0.84 u — reads slightly larger and clearer than 48 × 48 backdrop soldiers and fits the `1.0 u` collider cleanly) / **48 × 48 px**, standing figure ~44 px tall (same scale as backdrop infantry) | `PlayerArtLayout`, collider alignment | |
-| P4 | Player colour palette? | ★ **Angkor palette + bright Khmer hero accents** (crisp warm ivory, vivid crimson krama, luminous gold trim, deep ink outline so the player pops against the muted dawn backdrop) / **Strictly locked to `ArtSource/AngkorWar/palette.hex`** | `ArtSource/Player/palette.hex`, art audit | |
-| P5 | Animation driver? | ★ **Zero-GC sprite-clip driver (`PlayerAnimator` updated to play `Sprite[]` clips directly from `PlayerController.CurrentState`, optional `Animator` still supported)** — no `.anim`/`.controller` YAML bloat, pixel-snapped, deterministic / **Unity `AnimatorController` + `.anim` clips** generated in `ProjectSetup` | §5 runtime, `ProjectSetup` | |
+| P3 | Sprite canvas size & height (at 64 PPU)? | ★ **64 × 64 px**, standing figure ~54 px tall (~0.84 u — reads slightly larger and clearer than 48 × 48 backdrop soldiers and fits the `1.0 u` collider cleanly) / **48 × 48 px**, standing figure ~44 px tall (same scale as backdrop infantry) | `PlayerArtLayout`, collider alignment | 64 × 64 px, ~54 px figure (★) |
+| P4 | Player colour palette? | ★ **Angkor palette + bright Khmer hero accents** (crisp warm ivory, vivid crimson krama, luminous gold trim, deep ink outline so the player pops against the muted dawn backdrop) / **Strictly locked to `ArtSource/AngkorWar/palette.hex`** | `ArtSource/Player/palette.hex`, art audit | Angkor palette + bright Khmer hero accents (★) |
+| P5 | Animation driver? | ★ **Zero-GC sprite-clip driver (`PlayerAnimator` updated to play `Sprite[]` clips directly from `PlayerController.CurrentState`, optional `Animator` still supported)** — no `.anim`/`.controller` YAML bloat, pixel-snapped, deterministic / **Unity `AnimatorController` + `.anim` clips** generated in `ProjectSetup` | §5 runtime, `ProjectSetup` | Zero-GC sprite-clip driver (★) |
 
 ---
 
@@ -176,7 +176,7 @@ Commit:          <hash> <message>
 
 ## 8. Progress
 
-- [ ] Phase A: Decisions, layout, placeholders, runtime wiring
+- [x] Phase A: Decisions, layout, placeholders, runtime wiring
 - [ ] Phase B: Identity still & hero palette
 - [ ] Phase C: Animation strips (Idle, Run, Jump, Fall)
 - [ ] Phase D: Polish & docs

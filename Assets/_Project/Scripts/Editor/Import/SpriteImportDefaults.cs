@@ -13,6 +13,7 @@ namespace WhereAreU.Editor.Import
     {
         private const string ArtRootPrefix = "Assets/_Project/Art/";
         private const string BackgroundsRootPrefix = "Assets/_Project/Art/Backgrounds/";
+        private const string PlayerSpritesRootPrefix = "Assets/_Project/Art/Sprites/Player/";
         private const float DefaultPixelsPerUnit = 64f;
         private const int BackgroundsMaxTextureSize = 4096;
 
@@ -40,15 +41,23 @@ namespace WhereAreU.Editor.Import
             if (normalizedPath.StartsWith(BackgroundsRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 importer.maxTextureSize = BackgroundsMaxTextureSize;
-
-                var settings = new TextureImporterSettings();
-                importer.ReadTextureSettings(settings);
-                settings.spriteMode = (int)SpriteImportMode.Single;
-                settings.spriteMeshType = SpriteMeshType.FullRect;
-                settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
-                settings.spritePivot = new Vector2(0.5f, 0f);
-                importer.SetTextureSettings(settings);
+                ApplyFullRectBottomCenter(importer);
             }
+            else if (normalizedPath.StartsWith(PlayerSpritesRootPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                ApplyFullRectBottomCenter(importer);
+            }
+        }
+
+        private static void ApplyFullRectBottomCenter(TextureImporter importer)
+        {
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMode = (int)SpriteImportMode.Single;
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+            settings.spritePivot = new Vector2(0.5f, 0f);
+            importer.SetTextureSettings(settings);
         }
     }
 }

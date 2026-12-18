@@ -20,6 +20,7 @@ using WhereAreU.Core.Save;
 using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
 using WhereAreU.Editor.Backdrop;
+using WhereAreU.Editor.Player;
 using WhereAreU.Gameplay.Backdrop;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Interaction;
@@ -63,6 +64,7 @@ namespace WhereAreU.Editor
         private static readonly string[] s_requiredFolders =
         {
             "Assets/_Project/Art/Sprites",
+            "Assets/_Project/Art/Sprites/Player",
             "Assets/_Project/Art/Animations",
             "Assets/_Project/Art/Tilesets",
             "Assets/_Project/Art/Materials",
@@ -134,6 +136,7 @@ namespace WhereAreU.Editor
             EnsureAngkorWarBackdropArt(ref counters);
             EnsureAngkorWarSpriteAtlas(ref counters);
             EnsurePlayerConfig(ref counters);
+            EnsurePlayerArt(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
             EnsureAngkorWarBackdropPrefab(ref counters);
@@ -1944,54 +1947,279 @@ namespace WhereAreU.Editor
             }
         }
 
-        private static void EnsurePlayerPrefab(ref SetupCounters counters)
+        private static void EnsurePlayerArt(ref SetupCounters counters)
         {
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath) != null)
+            var projectRoot = PlayerArtLayout.GetProjectRoot();
+            var fullFolder = Path.Combine(projectRoot, PlayerArtLayout.SpritesFolderAssetPath);
+            var createdAny = false;
+
+            if (!Directory.Exists(fullFolder))
+            {
+                Directory.CreateDirectory(fullFolder);
+                counters.Created++;
+                createdAny = true;
+            }
+            else
             {
                 counters.Unchanged++;
+            }
+
+            var expectedCount = PlayerArtLayout.GetAllExpectedPngs().Count;
+            var createdPngs = PlayerPlaceholderGenerator.GenerateMissing(projectRoot);
+            if (createdPngs > 0)
+            {
+                counters.Created += createdPngs;
+                createdAny = true;
+            }
+
+            counters.Unchanged += expectedCount - createdPngs;
+
+            if (createdAny)
+            {
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+        }
+
+        private static void EnsurePlayerPrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath) == null)
+            {
+                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(PlayerConfigPath);
+                var root = new GameObject("PF_Player");
+                try
+                {
+                    root.layer = Layers.Player;
+
+                    var body = root.AddComponent<Rigidbody2D>();
+                    body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                    body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                    body.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+                    var collider = root.AddComponent<CapsuleCollider2D>();
+                    collider.size = new Vector2(0.8f, 1.0f);
+
+                    var motor = root.AddComponent<PlayerMotor2D>();
+                    if (config != null)
+                    {
+                        var serializedMotor = new SerializedObject(motor);
+                        serializedMotor.FindProperty("_config").objectReferenceValue = config;
+                        serializedMotor.ApplyModifiedPropertiesWithoutUndo();
+                    }
+
+                    root.AddComponent<PlayerController>();
+                    root.AddComponent<PlayerAnimator>();
+                    root.AddComponent<Interactor2D>();
+
+                    EnsurePlayerVisualAndAnimator(root);
+
+                    PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
+                    counters.Created++;
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(root);
+                }
+
                 return;
             }
 
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
-            var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(PlayerConfigPath);
-
-            var root = new GameObject("PF_Player");
+            var existingRoot = PrefabUtility.LoadPrefabContents(PlayerPrefabPath);
             try
             {
-                root.layer = Layers.Player;
-
-                var body = root.AddComponent<Rigidbody2D>();
-                body.interpolation = RigidbodyInterpolation2D.Interpolate;
-                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-                body.constraints = RigidbodyConstraints2D.FreezeRotation;
-
-                var collider = root.AddComponent<CapsuleCollider2D>();
-                collider.size = new Vector2(0.8f, 1.0f);
-
-                var spriteRenderer = root.AddComponent<SpriteRenderer>();
-                spriteRenderer.sprite = sprite;
-                spriteRenderer.sortingLayerName = SortingLayers.Characters;
-                spriteRenderer.color = new Color(0.25f, 0.8f, 0.95f, 1f);
-
-                var motor = root.AddComponent<PlayerMotor2D>();
-                if (config != null)
+                var modified = EnsurePlayerVisualAndAnimator(existingRoot);
+                if (modified)
                 {
-                    var serializedMotor = new SerializedObject(motor);
-                    serializedMotor.FindProperty("_config").objectReferenceValue = config;
-                    serializedMotor.ApplyModifiedPropertiesWithoutUndo();
+                    PrefabUtility.SaveAsPrefabAsset(existingRoot, PlayerPrefabPath);
+                    counters.Updated++;
                 }
-
-                root.AddComponent<PlayerController>();
-                root.AddComponent<PlayerAnimator>();
-                root.AddComponent<Interactor2D>();
-
-                PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
-                counters.Created++;
+                else
+                {
+                    counters.Unchanged++;
+                }
             }
             finally
             {
-                UnityEngine.Object.DestroyImmediate(root);
+                PrefabUtility.UnloadPrefabContents(existingRoot);
             }
+        }
+
+        private static bool EnsurePlayerVisualAndAnimator(GameObject root)
+        {
+            var modified = false;
+            var placeholderSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
+            var idleSprites = LoadPlayerSequenceSprites(PlayerClip.Idle);
+            var idleFirst = idleSprites.Length > 0 ? idleSprites[0] : null;
+
+            var visualTransform = root.transform.Find(PlayerArtLayout.VisualChildName);
+            var rootSr = root.GetComponent<SpriteRenderer>();
+
+            // One-time migration when PF_Player still uses the placeholder square on the root
+            // or does not yet have a Visual child positioned at collider bottom (0, -0.5, 0).
+            var hasPlaceholderRoot = rootSr != null &&
+                                     (placeholderSprite == null || ReferenceEquals(rootSr.sprite, placeholderSprite));
+
+            if (visualTransform == null)
+            {
+                var visualGo = new GameObject(PlayerArtLayout.VisualChildName);
+                visualGo.layer = root.layer;
+                visualGo.transform.SetParent(root.transform, false);
+                visualGo.transform.localPosition = PlayerArtLayout.VisualLocalPosition;
+
+                var visualSr = visualGo.AddComponent<SpriteRenderer>();
+                visualSr.sprite = idleFirst;
+                visualSr.sortingLayerName = SortingLayers.Characters;
+                visualSr.sortingOrder = 0;
+                visualSr.color = Color.white;
+
+                visualTransform = visualGo.transform;
+                modified = true;
+
+                if (rootSr != null && hasPlaceholderRoot)
+                {
+                    UnityEngine.Object.DestroyImmediate(rootSr);
+                }
+            }
+            else if (hasPlaceholderRoot)
+            {
+                UnityEngine.Object.DestroyImmediate(rootSr);
+                modified = true;
+            }
+
+            if (!visualTransform.TryGetComponent<SpriteRenderer>(out var targetSr))
+            {
+                targetSr = visualTransform.gameObject.AddComponent<SpriteRenderer>();
+                targetSr.sprite = idleFirst;
+                targetSr.sortingLayerName = SortingLayers.Characters;
+                targetSr.sortingOrder = 0;
+                targetSr.color = Color.white;
+                modified = true;
+            }
+            else if (targetSr.sprite == null && idleFirst != null)
+            {
+                targetSr.sprite = idleFirst;
+                modified = true;
+            }
+
+            if (root.TryGetComponent<PlayerAnimator>(out var playerAnimator))
+            {
+                modified |= EnsurePlayerAnimatorWired(playerAnimator, targetSr);
+            }
+
+            return modified;
+        }
+
+        private static bool EnsurePlayerAnimatorWired(PlayerAnimator animator, SpriteRenderer targetRenderer)
+        {
+            var serialized = new SerializedObject(animator);
+            var changed = false;
+
+            var srProp = serialized.FindProperty("_spriteRenderer");
+            if (srProp.objectReferenceValue == null && targetRenderer != null)
+            {
+                srProp.objectReferenceValue = targetRenderer;
+                changed = true;
+            }
+
+            var clipsProp = serialized.FindProperty("_clips");
+            var sequences = PlayerArtLayout.Sequences;
+
+            for (var s = 0; s < sequences.Count; s++)
+            {
+                var seq = sequences[s];
+                var existingIndex = FindClipEntryIndex(clipsProp, seq.Clip);
+                if (existingIndex < 0)
+                {
+                    var newIndex = clipsProp.arraySize;
+                    clipsProp.InsertArrayElementAtIndex(newIndex);
+                    var entryProp = clipsProp.GetArrayElementAtIndex(newIndex);
+                    PopulateClipEntry(entryProp, seq, LoadPlayerSequenceSprites(seq.Clip));
+                    changed = true;
+                    continue;
+                }
+
+                // Never overwrite tuned values; only fill if the frames array is empty or has a missing sprite.
+                var existingEntry = clipsProp.GetArrayElementAtIndex(existingIndex);
+                var framesProp = existingEntry.FindPropertyRelative("Frames");
+                var hasMissingSprite = framesProp.arraySize == 0;
+                if (!hasMissingSprite)
+                {
+                    for (var f = 0; f < framesProp.arraySize; f++)
+                    {
+                        if (framesProp.GetArrayElementAtIndex(f).objectReferenceValue == null)
+                        {
+                            hasMissingSprite = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hasMissingSprite)
+                {
+                    var sprites = LoadPlayerSequenceSprites(seq.Clip);
+                    framesProp.arraySize = sprites.Length;
+                    for (var f = 0; f < sprites.Length; f++)
+                    {
+                        framesProp.GetArrayElementAtIndex(f).objectReferenceValue = sprites[f];
+                    }
+
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            return changed;
+        }
+
+        private static int FindClipEntryIndex(SerializedProperty clipsProp, PlayerClip clip)
+        {
+            var targetId = (int)clip;
+            for (var i = 0; i < clipsProp.arraySize; i++)
+            {
+                var entry = clipsProp.GetArrayElementAtIndex(i);
+                if (entry.FindPropertyRelative("Clip").intValue == targetId)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        private static void PopulateClipEntry(
+            SerializedProperty entryProp,
+            PlayerArtLayout.SequenceSpec seq,
+            Sprite[] sprites)
+        {
+            entryProp.FindPropertyRelative("Clip").intValue = (int)seq.Clip;
+            entryProp.FindPropertyRelative("Fps").floatValue = seq.Fps;
+            entryProp.FindPropertyRelative("Loop").boolValue = seq.Loop;
+
+            var framesProp = entryProp.FindPropertyRelative("Frames");
+            framesProp.arraySize = sprites.Length;
+            for (var f = 0; f < sprites.Length; f++)
+            {
+                framesProp.GetArrayElementAtIndex(f).objectReferenceValue = sprites[f];
+            }
+        }
+
+        private static Sprite[] LoadPlayerSequenceSprites(PlayerClip clip)
+        {
+            if (!PlayerArtLayout.TryGetSequence(clip, out var seq))
+            {
+                return Array.Empty<Sprite>();
+            }
+
+            var result = new Sprite[seq.FrameCount];
+            for (var f = 0; f < seq.FrameCount; f++)
+            {
+                result[f] = AssetDatabase.LoadAssetAtPath<Sprite>(seq.GetFrameAssetPath(f));
+            }
+
+            return result;
         }
 
         private static void EnsureSandboxMovementScene(ref SetupCounters counters)
