@@ -467,5 +467,5 @@ Commit:          <hash> <message>
 - [x] Phase A: Spec, layout, derived frames
 - [x] Phase B: Combat runtime
 - [x] Phase C: Frame pipeline
-- [ ] Phase D: Real frames (D1 / D2 / D3 / D4 if K5)
-- [ ] Phase E: Tune, performance, docs
+- [ ] Phase D: Real frames (D1 partial: 3/4 done; D2 / D3 / D4 blocked on image-generator 503 capacity)
+- [x] Phase E: Tune, performance, docs (docs & verify done; human Inspector tuning & Profiler check pending)

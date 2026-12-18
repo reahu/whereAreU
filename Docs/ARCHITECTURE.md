@@ -200,3 +200,39 @@ To replace any sprite with hand-painted Aseprite art or a newly generated source
 1. Add a new `LayerSpec` entry to `AngkorWarLayout.s_layers` in `Assets/_Project/Scripts/Editor/Backdrop/AngkorWarLayout.cs` (using `SortingLayers` constants, follow factors, pixel dimensions, looping, drift, and optional bottom fill hex).
 2. Add a placeholder drawing branch for the new layer name in `BackdropPlaceholderGenerator.cs` (or supply the finished palette-locked PNG at `Layers/SPR_AngkorWar_<ChildName>.png`).
 3. Run **Tools ▸ Where Are U ▸ Run Project Setup** (or `Tools/verify.ps1 -Preview`). `ProjectSetup` generates any missing placeholder PNG and appends only missing children to `PF_Backdrop_AngkorWar.prefab` without overwriting tuned inspector values.
+
+### Battle Line
+
+`BattleLineDirector` (on `PF_Backdrop_AngkorWar/BattleLine`) drives decorative melee duels, deaths, and reinforcements on top of a pure C# simulation (`BattleSim`) wrapped in a `Backdrop.Battle` `ProfilerMarker` with 0 B GC allocation per frame and no runtime `Instantiate`/`Destroy`. Soldiers are recycled continuously; each `BattleSoldier` and `VolleyArcher` is the sole driver of its `SpriteRenderer` (Rule 9: never combined with `SpriteFlipbook` or `BackdropWalker`).
+
+#### Soldier States
+
+| State | Clip | Behaviour |
+|---|---|---|
+| `Reserve` | Ready (loop, 4 fps) | Waits at `zoneCenter ± 2.6` until a lane on its side opens, then transitions to `Advance`. |
+| `Advance` | Walk (loop, 7 fps) | Walks at `_walkSpeed` (0.9 u/s) to its target lane stand point (`→ Duel`) or reserve point (`→ Reserve`). |
+| `Duel` | Ready (loop, 4 fps) | Holds its lane stand point; when the PRNG attack timer expires and an opposing duellist is active, transitions to `Attack`. |
+| `Attack` | Attack (once, 10 fps) | Resolves hit on frame 3 (index 2). Kills send the opponent to `Dying` (capped at one soldier out per side per zone); non-lethal hits send the opponent to `Stagger`. |
+| `Stagger` | Ready (held) | Slides 2 px away from the enemy over 0.12 s and returns over 0.12 s (`→ Duel`). |
+| `Dying` | Die (once, 8 fps) | Drops sorting order to `-53` (behind living units and elephants) and plays the fall clip (`→ Down`). |
+| `Down` | Die (last frame) | Lies on the ground for `_downSeconds` (default 2 s) before `Fading`. |
+| `Fading` | Die (last frame) | Fades alpha `1 → 0` over `_fadeSeconds` (default 1 s), then jumps to the rear spawn (`→ Respawn`). |
+| `Respawn` | Walk (loop, 7 fps) | Fades alpha `0 → 1` over 0.6 s while marching forward from `zoneCenter ± 6` (±0.5 jitter), then `Advance`s into an open lane or the reserve point. |
+
+Archers use `VolleyArcher`, which reads the burst time and loop duration from `ArrowVolleys_Siam` / `ArrowVolleys_Khmer` at `Start` and selects frame `0..3` via `ParallaxMath.VolleyShootFrame` with a deterministic ±0.1 s per-archer offset.
+
+#### Add a Fighter
+
+1. Edit `AngkorWarLayout.BattleZones` in `Assets/_Project/Scripts/Editor/Backdrop/AngkorWarLayout.cs` to add the fighter's child name under the target zone's `SiamFighters` or `KhmerFighters` (and adjust lanes/centres if needed).
+2. Run **Tools ▸ Where Are U ▸ Run Project Setup** (or `Tools/verify.ps1`). `ProjectSetup` migrates or creates only children that lack `BattleSoldier`, wires all four clips (`Ready`, `Walk`, `Attack`, `Die`), and leaves already-tuned components untouched.
+
+#### Add a Sprite Strip to the Manifest
+
+1. Save a horizontal pose strip on flat `#FF00FF` under `ArtSource/AngkorWar/src_anim_<side>_<unit>_<state>.png`.
+2. In `ArtSource/AngkorWar/manifest.json`, replace any per-frame entries for that sequence with one strip entry using `{NN}` in `target` (expanded to `01..frames`), `frames`, `slice` (`"grid"` or `"gaps"`), `figureHeight` (one uniform scale across the whole strip, e.g. `44` for infantry), and `alignFeet` (`true` for grounded loops/attacks, `false` for `Die`).
+3. Run `WhereAreU.Editor.Art.PixelArtConverter.RunBatch` (or **Tools ▸ Where Are U ▸ Convert Angkor War Pixel Art**). Frame 1's foot anchor sets one shared horizontal offset for the entire strip so authored lunges are preserved.
+4. Raise the sequence's `FrameRule` (`Grounded` or `Free`) in `AngkorWarLayout.s_units`, then run `Tools/verify.ps1 -Preview` and inspect `Logs/preview/units/<Key>.png` (4× frames + 40% onion skin) and `Logs/preview/battle_*.png`. If a strip fails consistency checks, restore its derived fallback in place with `BackdropPlaceholderGenerator.RegenerateDerivedInPlace("<Key>")` and reset `FrameRule` to `None`.
+
+#### Deterministic Seed
+
+`BattleLineDirector._seed` (default `1431`) seeds an instance-owned `BattleRandom` (xorshift32) inside `BattleSim` — `UnityEngine.Random` is never used. The same seed replays identical attack timings, kill outcomes, and reinforcement spawn jitter across PlayMode runs, `BackdropPreviewCapture` strips, and `BattleSimTests`. Change `_seed` on the prefab Inspector to vary the battle choreography while staying repeatable.
