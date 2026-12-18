@@ -946,6 +946,20 @@ namespace WhereAreU.Editor
                     childTransform = childGo.transform;
                     modified = true;
                 }
+                else if (string.Equals(spec.ChildName, "FarArmies", StringComparison.Ordinal) &&
+                         Mathf.Approximately(childTransform.localPosition.y, -3.4f))
+                {
+                    var pos = childTransform.localPosition;
+                    childTransform.localPosition = new Vector3(pos.x, spec.DefaultLocalPosition.y, pos.z);
+                    modified = true;
+                }
+                else if (string.Equals(spec.ChildName, "BattleLine", StringComparison.Ordinal) &&
+                         Mathf.Approximately(childTransform.localPosition.y, -3.8f))
+                {
+                    var pos = childTransform.localPosition;
+                    childTransform.localPosition = new Vector3(pos.x, spec.DefaultLocalPosition.y, pos.z);
+                    modified = true;
+                }
 
                 if (spec.HasFill && childTransform.Find("Fill") == null && fillSprite != null)
                 {
@@ -1730,7 +1744,21 @@ namespace WhereAreU.Editor
         {
             if (File.Exists(AngkorWarLayout.SandboxSceneAssetPath))
             {
-                counters.Unchanged++;
+                var existingScene = EditorSceneManager.OpenScene(AngkorWarLayout.SandboxSceneAssetPath, OpenSceneMode.Single);
+                var existingPlayer = GameObject.Find("PF_Player");
+                if (existingPlayer != null &&
+                    Mathf.Approximately(existingPlayer.transform.position.x, 0f) &&
+                    Mathf.Approximately(existingPlayer.transform.position.y, 1.5f))
+                {
+                    existingPlayer.transform.position = new Vector3(0f, 0.5f, 0f);
+                    EditorSceneManager.SaveScene(existingScene, AngkorWarLayout.SandboxSceneAssetPath);
+                    counters.Updated++;
+                }
+                else
+                {
+                    counters.Unchanged++;
+                }
+
                 return;
             }
 
@@ -1803,7 +1831,7 @@ namespace WhereAreU.Editor
             if (playerPrefab != null)
             {
                 var playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
-                playerInstance.transform.position = new Vector3(0f, 1.5f, 0f);
+                playerInstance.transform.position = new Vector3(0f, 0.5f, 0f);
             }
 
             EditorSceneManager.SaveScene(scene, AngkorWarLayout.SandboxSceneAssetPath);
@@ -2015,7 +2043,7 @@ namespace WhereAreU.Editor
             if (playerPrefab != null)
             {
                 var playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
-                playerInstance.transform.position = new Vector3(0f, 1.5f, 0f);
+                playerInstance.transform.position = new Vector3(0f, 0.5f, 0f);
             }
 
             var interactableGo = new GameObject("DebugInteractable");
