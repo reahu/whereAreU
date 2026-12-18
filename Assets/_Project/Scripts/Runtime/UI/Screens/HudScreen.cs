@@ -1,30 +1,58 @@
+using UnityEngine;
 using UnityEngine.UIElements;
+using WhereAreU.Core;
 using WhereAreU.Core.Events;
+using WhereAreU.Core.Player;
 
 namespace WhereAreU.UI.Screens
 {
     /// <summary>
-    /// Gameplay HUD displaying contextual interaction prompts from <see cref="InteractionTargetChanged"/>.
+    /// Gameplay HUD displaying contextual interaction prompts from <see cref="InteractionTargetChanged"/>
+    /// and the bottom-left skill cooldown bar polled from <see cref="IPlayerSkillReadout"/>.
     /// </summary>
     public sealed class HudScreen : UIScreen
     {
         private const string PromptContainerName = "interaction-prompt-container";
         private const string PromptLabelName = "interaction-prompt-label";
+        private const string SkillBarName = "skill-bar";
+        private const int SkillSlotCount = 2;
+        private const long SkillPollIntervalMs = 50;
+        private const float CooldownEpsilon = 0.01f;
 
         private readonly VisualElement _promptContainer;
         private readonly Label _promptLabel;
+        private readonly VisualElement _skillBar;
+        private readonly Label[] _skillNameLabels = new Label[SkillSlotCount];
+        private readonly VisualElement[] _skillOverlays = new VisualElement[SkillSlotCount];
+        private readonly float[] _lastCooldown01 = { -1f, -1f };
+        private readonly IVisualElementScheduledItem _skillPollItem;
+
+        private IPlayerSkillReadout _boundReadout;
         private bool _isSubscribed;
 
         public HudScreen(VisualElement root) : base(root)
         {
             _promptContainer = root.Q<VisualElement>(PromptContainerName);
             _promptLabel = root.Q<Label>(PromptLabelName);
+            _skillBar = root.Q<VisualElement>(SkillBarName);
+
+            for (var i = 0; i < SkillSlotCount; i++)
+            {
+                _skillNameLabels[i] = root.Q<Label>($"skill-slot-{i}-name");
+                _skillOverlays[i] = root.Q<VisualElement>($"skill-slot-{i}-overlay");
+            }
+
             SetPrompt(false, string.Empty);
+            SetSkillBarVisible(false);
+
+            _skillPollItem = root.schedule.Execute(PollSkills).Every(SkillPollIntervalMs);
+            _skillPollItem.Pause();
         }
 
         /// <inheritdoc />
         public override void Dispose()
         {
+            _skillPollItem?.Pause();
             Unsubscribe();
         }
 
@@ -35,10 +63,14 @@ namespace WhereAreU.UI.Screens
                 EventBus<InteractionTargetChanged>.Subscribe(OnInteractionTargetChanged);
                 _isSubscribed = true;
             }
+
+            PollSkills();
+            _skillPollItem?.Resume();
         }
 
         protected override void OnHide()
         {
+            _skillPollItem?.Pause();
             Unsubscribe();
             SetPrompt(false, string.Empty);
         }
@@ -67,6 +99,65 @@ namespace WhereAreU.UI.Screens
             if (_promptLabel != null)
             {
                 _promptLabel.text = hasTarget ? prompt : string.Empty;
+            }
+        }
+
+        private void SetSkillBarVisible(bool visible)
+        {
+            if (_skillBar != null)
+            {
+                var desired = visible ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_skillBar.style.display != desired)
+                {
+                    _skillBar.style.display = desired;
+                }
+            }
+        }
+
+        private void PollSkills()
+        {
+            if (!Services.TryGet<IPlayerSkillReadout>(out var readout) || readout == null)
+            {
+                if (_boundReadout != null)
+                {
+                    _boundReadout = null;
+                }
+
+                SetSkillBarVisible(false);
+                return;
+            }
+
+            if (!ReferenceEquals(_boundReadout, readout))
+            {
+                _boundReadout = readout;
+                SetSkillBarVisible(true);
+                for (var i = 0; i < SkillSlotCount; i++)
+                {
+                    if (_skillNameLabels[i] != null)
+                    {
+                        _skillNameLabels[i].text = i < readout.SlotCount ? readout.GetSlotName(i) : string.Empty;
+                    }
+
+                    _lastCooldown01[i] = -1f;
+                }
+            }
+
+            for (var i = 0; i < SkillSlotCount; i++)
+            {
+                var overlay = _skillOverlays[i];
+                if (overlay == null)
+                {
+                    continue;
+                }
+
+                var cd = i < readout.SlotCount ? Mathf.Clamp01(readout.GetCooldown01(i)) : 0f;
+                var changedEnough = Mathf.Abs(cd - _lastCooldown01[i]) > CooldownEpsilon ||
+                                    (cd == 0f && _lastCooldown01[i] != 0f);
+                if (changedEnough)
+                {
+                    _lastCooldown01[i] = cd;
+                    overlay.style.height = Length.Percent(cd * 100f);
+                }
             }
         }
     }

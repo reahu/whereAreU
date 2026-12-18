@@ -120,6 +120,48 @@
     color: var(--color-text);
 }
 
+.hud-skills {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.hud-skill {
+    position: relative;
+    width: 148px;
+    height: 68px;
+    margin-right: var(--space-s);
+    padding: 8px 10px;
+    background-color: var(--color-surface);
+    border-width: 2px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    justify-content: space-between;
+}
+
+.hud-skill__overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    background-color: rgba(8, 10, 16, 0.72);
+}
+
+.hud-skill__key {
+    font-size: var(--font-size-s);
+    color: #ffd84d;
+    -unity-font-style: bold;
+}
+
+.hud-skill__name {
+    font-size: var(--font-size-s);
+    color: var(--color-text);
+}
+
 .settings-row {
     margin-top: var(--space-s);
     margin-bottom: var(--space-xs);

@@ -10,6 +10,7 @@ using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
 using WhereAreU.Gameplay.Combat;
 using WhereAreU.Gameplay.Player;
+using WhereAreU.Gameplay.Player.Skills;
 
 namespace WhereAreU.Tests.EditMode
 {
@@ -337,6 +338,13 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(fx.HitSparkPrefab != null, Is.True, "PlayerFx._hitSparkPrefab must be assigned.");
             Assert.That(fx.DashDustPrefab != null, Is.True, "PlayerFx._dashDustPrefab must be assigned.");
 
+            var skills = prefab.GetComponent<PlayerSkills>();
+            Assert.That(skills != null, Is.True, "PF_Player must have PlayerSkills.");
+            Assert.That(skills.SlotCount, Is.EqualTo(2));
+            Assert.That(skills.GetSlotDefinition(0) != null, Is.True, "PlayerSkills slot 0 must be assigned.");
+            Assert.That(skills.GetSlotDefinition(1) != null, Is.True, "PlayerSkills slot 1 must be assigned.");
+            Assert.That(skills.ThrownKnifePrefab != null, Is.True, "PlayerSkills._thrownKnifePrefab must be assigned.");
+
             var sequences = PlayerArtLayout.Sequences;
             for (var i = 0; i < sequences.Count; i++)
             {
@@ -504,6 +512,21 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(dashDust != null, Is.True, $"Missing {PlayerArtLayout.DashDustPrefabAssetPath}.");
             Assert.That(dashDust.GetComponent<Rigidbody2D>() == null, Is.True, "PF_DashDust must not have a Rigidbody2D.");
             Assert.That(dashDust.GetComponent<OneShotSpriteFx>() != null, Is.True);
+
+            var thrownKnife = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.ThrownKnifePrefabAssetPath);
+            Assert.That(thrownKnife != null, Is.True, $"Missing {PlayerArtLayout.ThrownKnifePrefabAssetPath}.");
+            Assert.That(thrownKnife.GetComponent<Rigidbody2D>() == null, Is.True, "PF_ThrownKnife must not have a Rigidbody2D.");
+            Assert.That(thrownKnife.GetComponent<ThrownKnife>() != null, Is.True);
+
+            var lungeDef = AssetDatabase.LoadAssetAtPath<LungeStrikeSkill>(PlayerArtLayout.LungeStrikeSkillAssetPath);
+            Assert.That(lungeDef != null, Is.True, $"Missing {PlayerArtLayout.LungeStrikeSkillAssetPath}.");
+            Assert.That(lungeDef.DisplayName, Is.EqualTo("Lunge Strike"));
+            Assert.That(lungeDef.CooldownSeconds, Is.EqualTo(3.0f).Within(1e-3f));
+
+            var knifeDef = AssetDatabase.LoadAssetAtPath<ThrowingKnifeSkill>(PlayerArtLayout.ThrowingKnifeSkillAssetPath);
+            Assert.That(knifeDef != null, Is.True, $"Missing {PlayerArtLayout.ThrowingKnifeSkillAssetPath}.");
+            Assert.That(knifeDef.DisplayName, Is.EqualTo("Throwing Knife"));
+            Assert.That(knifeDef.CooldownSeconds, Is.EqualTo(1.2f).Within(1e-3f));
         }
 
         private static void ValidateFrameSequence(

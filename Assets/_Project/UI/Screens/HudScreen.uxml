@@ -3,5 +3,17 @@
         <ui:VisualElement name="interaction-prompt-container" picking-mode="Ignore" class="hud-prompt">
             <ui:Label name="interaction-prompt-label" text="" picking-mode="Ignore" class="hud-prompt__label" />
         </ui:VisualElement>
+        <ui:VisualElement name="skill-bar" picking-mode="Ignore" class="hud-skills">
+            <ui:VisualElement name="skill-slot-0" picking-mode="Ignore" class="hud-skill">
+                <ui:VisualElement name="skill-slot-0-overlay" picking-mode="Ignore" class="hud-skill__overlay" />
+                <ui:Label name="skill-slot-0-key" text="U" picking-mode="Ignore" class="hud-skill__key" />
+                <ui:Label name="skill-slot-0-name" text="" picking-mode="Ignore" class="hud-skill__name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="skill-slot-1" picking-mode="Ignore" class="hud-skill">
+                <ui:VisualElement name="skill-slot-1-overlay" picking-mode="Ignore" class="hud-skill__overlay" />
+                <ui:Label name="skill-slot-1-key" text="I" picking-mode="Ignore" class="hud-skill__key" />
+                <ui:Label name="skill-slot-1-name" text="" picking-mode="Ignore" class="hud-skill__name" />
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

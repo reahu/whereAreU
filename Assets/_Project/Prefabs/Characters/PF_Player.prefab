@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 7542778523297042316}
   - component: {fileID: 7696126965164672905}
   - component: {fileID: 7041419721426657731}
+  - component: {fileID: 3713785965773899717}
   m_Layer: 6
   m_Name: PF_Player
   m_TagString: Untagged
@@ -378,6 +379,22 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e851d1ea4e7835f43b3a7e6122476405, type: 3}
   _hitSparkPrefab: {fileID: 460820826509714961, guid: dead11596ce5b174ca9dbe9d1a47f522, type: 3}
   _dashDustPrefab: {fileID: 1633760612078249610, guid: 0c5e20d5b9f103145a23166a4ff56672, type: 3}
+--- !u!114 &3713785965773899717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6562986659686785640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d813783074f33429ae3250dfb4318c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Player.Skills.PlayerSkills
+  _slots:
+  - {fileID: 11400000, guid: 81c86ad710c6aa04299507e8deef595a, type: 2}
+  - {fileID: 11400000, guid: a937a4213da52be4689b90b1de27f7d4, type: 2}
+  _thrownKnifePrefab: {fileID: 2878648384293394357, guid: 703c95c0d602f8c4990b48d4f45b3669, type: 3}
 --- !u!1 &7048299999313922685
 GameObject:
   m_ObjectHideFlags: 0

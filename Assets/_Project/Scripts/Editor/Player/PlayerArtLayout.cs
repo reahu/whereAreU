@@ -29,6 +29,8 @@ namespace WhereAreU.Editor.Player
         public const string SourceRootRelativePath = "ArtSource/Player";
         public const string PlayerPrefabAssetPath = "Assets/_Project/Prefabs/Characters/PF_Player.prefab";
         public const string CombatConfigAssetPath = "Assets/_Project/Data/Config/PlayerCombatConfig_Default.asset";
+        public const string LungeStrikeSkillAssetPath = "Assets/_Project/Data/Config/Skills/SkillDef_LungeStrike.asset";
+        public const string ThrowingKnifeSkillAssetPath = "Assets/_Project/Data/Config/Skills/SkillDef_ThrowingKnife.asset";
         public const string TrainingDummyPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_TrainingDummy.prefab";
         public const string HitSparkPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_HitSpark.prefab";
         public const string DashDustPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_DashDust.prefab";

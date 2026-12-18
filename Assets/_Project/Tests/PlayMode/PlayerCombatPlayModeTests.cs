@@ -7,6 +7,7 @@ using WhereAreU.Core;
 using WhereAreU.Core.Game;
 using WhereAreU.Gameplay.Combat;
 using WhereAreU.Gameplay.Player;
+using WhereAreU.Gameplay.Player.Skills;
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
 #endif
@@ -289,6 +290,113 @@ namespace WhereAreU.Tests.PlayMode
                 {
                     flow.TogglePause();
                 }
+            }
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator LungeStrike_ThroughDummy_AddsExactlyOneHitAndEndsOnFarSide()
+        {
+            PlayerMotor2D motor = null;
+            PlayerActions actions = null;
+            TrainingDummy dummy = null;
+            yield return LoadSandboxAndGetActors((m, a, d) => { motor = m; actions = a; dummy = d; });
+            yield return WaitForLanding(motor);
+
+            // Place player 1.2 u right of dummy, facing left so a 3 u lunge passes cleanly through the dummy.
+            var dummyX = dummy.transform.position.x;
+            PlacePlayerNearDummy(motor, dummy, offsetX: 1.2f, facing: -1);
+            yield return new WaitForFixedUpdate();
+
+            var hitsBefore = dummy.HitsTaken;
+            actions.RequestSkill(0);
+
+            var elapsed = 0f;
+            while (elapsed < 0.65f)
+            {
+                yield return new WaitForFixedUpdate();
+                elapsed += Time.fixedDeltaTime;
+            }
+
+            Assert.That(dummy.HitsTaken - hitsBefore, Is.EqualTo(1), "Lunge Strike through a dummy must hit it exactly once.");
+            Assert.That(motor.transform.position.x, Is.LessThan(dummyX - 0.3f),
+                $"Player should end on the far (left) side of the dummy at x={dummyX}, actual x={motor.transform.position.x:F2}.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator ThrowingKnife_HitsDummyAt5Units_DeactivatesWithin1Second_AndStopsOnWall()
+        {
+            PlayerMotor2D motor = null;
+            PlayerActions actions = null;
+            TrainingDummy dummy = null;
+            yield return LoadSandboxAndGetActors((m, a, d) => { motor = m; actions = a; dummy = d; });
+            yield return WaitForLanding(motor);
+
+            var skills = motor.GetComponent<PlayerSkills>();
+            Assert.That(skills != null, Is.True);
+
+            // 1. Throw at dummy 5 u away (player at dummy.x + 5, facing left).
+            PlacePlayerNearDummy(motor, dummy, offsetX: 5.0f, facing: -1);
+            yield return new WaitForFixedUpdate();
+
+            var dmgBefore = dummy.DamageTaken;
+            actions.RequestSkill(1);
+
+            var elapsed = 0f;
+            while (dummy.DamageTaken == dmgBefore && elapsed < 0.6f)
+            {
+                yield return new WaitForFixedUpdate();
+                elapsed += Time.fixedDeltaTime;
+            }
+
+            Assert.That(dummy.DamageTaken - dmgBefore, Is.EqualTo(1),
+                "Throwing Knife at dummy 5 u away should add 1 damage within 0.6 s.");
+
+            // Wait up to 1 s total and verify every pooled knife is inactive again.
+            while (elapsed < 1.0f)
+            {
+                yield return new WaitForFixedUpdate();
+                elapsed += Time.fixedDeltaTime;
+            }
+
+            for (var i = 0; i < skills.KnifePool.Length; i++)
+            {
+                Assert.That(skills.KnifePool[i].IsActive, Is.False, $"Pooled knife {i} should be inactive within 1 s.");
+            }
+
+            // Wait out 1.2 s cooldown before wall test.
+            var cdWait = 0f;
+            while (cdWait < 0.6f)
+            {
+                yield return new WaitForFixedUpdate();
+                cdWait += Time.fixedDeltaTime;
+            }
+
+            // 2. Throw directly into RightWall (x = 15) from x = 13.5 facing right; dummy takes no damage and knife deactivates.
+            var body = motor.GetComponent<Rigidbody2D>();
+            var wallStart = new Vector3(13.5f, 0.5f, 0f);
+            motor.transform.position = wallStart;
+            body.position = wallStart;
+            body.linearVelocity = Vector2.zero;
+            motor.SetFacing(1);
+            yield return new WaitForFixedUpdate();
+
+            var dmgBeforeWall = dummy.DamageTaken;
+            actions.RequestSkill(1);
+
+            elapsed = 0f;
+            while (elapsed < 0.5f)
+            {
+                yield return new WaitForFixedUpdate();
+                elapsed += Time.fixedDeltaTime;
+            }
+
+            Assert.That(dummy.DamageTaken, Is.EqualTo(dmgBeforeWall), "Knife thrown at wall must deal no damage.");
+            for (var i = 0; i < skills.KnifePool.Length; i++)
+            {
+                Assert.That(skills.KnifePool[i].IsActive, Is.False, "Knife thrown at wall must deactivate on contact.");
             }
 
             LogAssert.NoUnexpectedReceived();

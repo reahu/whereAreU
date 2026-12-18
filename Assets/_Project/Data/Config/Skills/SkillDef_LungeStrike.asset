@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c81e6506c3087b546a8edafcf6942153, type: 3}
+  m_Name: SkillDef_LungeStrike
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Player.Skills.LungeStrikeSkill
+  _displayName: Lunge Strike
+  _clip: 9
+  _startupSeconds: 0.08
+  _activeSeconds: 0.2
+  _recoverySeconds: 0.12
+  _cooldownSeconds: 3
+  _usableInAir: 1
+  _oncePerAirtime: 1
+  _invulnerableDuringActive: 1
+  _sfx: {fileID: 0}
+  _lungeSpeed: 15
+  _sweepHeight: 0.9
+  _bodyWidth: 0.8
+  _damage: 2
+  _knockback: 6
+  _hitStopSeconds: 0.05

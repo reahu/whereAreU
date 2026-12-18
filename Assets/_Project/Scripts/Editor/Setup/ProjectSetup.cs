@@ -26,6 +26,7 @@ using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Combat;
 using WhereAreU.Gameplay.Interaction;
 using WhereAreU.Gameplay.Player;
+using WhereAreU.Gameplay.Player.Skills;
 using WhereAreU.UI;
 
 namespace WhereAreU.Editor
@@ -143,9 +144,11 @@ namespace WhereAreU.Editor
             EnsureAngkorWarSpriteAtlas(ref counters);
             EnsurePlayerConfig(ref counters);
             EnsurePlayerCombatConfig(ref counters);
+            EnsureSkillAssets(ref counters);
             EnsurePlayerArt(ref counters);
             EnsureCombatArt(ref counters);
             EnsureCombatFxPrefabs(ref counters);
+            EnsureThrownKnifePrefab(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
             EnsureTrainingDummyPrefab(ref counters);
@@ -1890,6 +1893,60 @@ namespace WhereAreU.Editor
             counters.Created++;
         }
 
+        private static void EnsureSkillAssets(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<LungeStrikeSkill>(PlayerArtLayout.LungeStrikeSkillAssetPath) == null)
+            {
+                var lunge = ScriptableObject.CreateInstance<LungeStrikeSkill>();
+                AssetDatabase.CreateAsset(lunge, PlayerArtLayout.LungeStrikeSkillAssetPath);
+                counters.Created++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<ThrowingKnifeSkill>(PlayerArtLayout.ThrowingKnifeSkillAssetPath) == null)
+            {
+                var knife = ScriptableObject.CreateInstance<ThrowingKnifeSkill>();
+                AssetDatabase.CreateAsset(knife, PlayerArtLayout.ThrowingKnifeSkillAssetPath);
+                counters.Created++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static void EnsureThrownKnifePrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.ThrownKnifePrefabAssetPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var knifeSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlayerArtLayout.KnifeSpriteAssetPath);
+            var root = new GameObject("PF_ThrownKnife");
+            try
+            {
+                var sr = root.AddComponent<SpriteRenderer>();
+                sr.sprite = knifeSprite;
+                sr.sortingLayerName = SortingLayers.Effects;
+                sr.sortingOrder = 0;
+                sr.color = Color.white;
+
+                root.AddComponent<ThrownKnife>();
+
+                PrefabUtility.SaveAsPrefabAsset(root, PlayerArtLayout.ThrownKnifePrefabAssetPath);
+                counters.Created++;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
         private static void EnsureCombatArt(ref SetupCounters counters)
         {
             var projectRoot = PlayerArtLayout.GetProjectRoot();
@@ -2363,7 +2420,69 @@ namespace WhereAreU.Editor
 
             modified |= EnsurePlayerFxWired(playerFx, slashSr);
 
+            // Ensure PlayerSkills with 2 starter skill slots and PF_ThrownKnife prefab.
+            if (!root.TryGetComponent<PlayerSkills>(out var playerSkills))
+            {
+                playerSkills = root.AddComponent<PlayerSkills>();
+                modified = true;
+            }
+
+            modified |= EnsurePlayerSkillsWired(playerSkills);
+
             return modified;
+        }
+
+        private static bool EnsurePlayerSkillsWired(PlayerSkills playerSkills)
+        {
+            var serialized = new SerializedObject(playerSkills);
+            var changed = false;
+
+            var slotsProp = serialized.FindProperty("_slots");
+            if (slotsProp.arraySize < 2)
+            {
+                slotsProp.arraySize = 2;
+                changed = true;
+            }
+
+            var slot0 = slotsProp.GetArrayElementAtIndex(0);
+            if (slot0.objectReferenceValue == null)
+            {
+                var lunge = AssetDatabase.LoadAssetAtPath<PlayerSkillDefinition>(PlayerArtLayout.LungeStrikeSkillAssetPath);
+                if (lunge != null)
+                {
+                    slot0.objectReferenceValue = lunge;
+                    changed = true;
+                }
+            }
+
+            var slot1 = slotsProp.GetArrayElementAtIndex(1);
+            if (slot1.objectReferenceValue == null)
+            {
+                var knife = AssetDatabase.LoadAssetAtPath<PlayerSkillDefinition>(PlayerArtLayout.ThrowingKnifeSkillAssetPath);
+                if (knife != null)
+                {
+                    slot1.objectReferenceValue = knife;
+                    changed = true;
+                }
+            }
+
+            var knifePrefabProp = serialized.FindProperty("_thrownKnifePrefab");
+            if (knifePrefabProp.objectReferenceValue == null)
+            {
+                var knifeGo = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.ThrownKnifePrefabAssetPath);
+                if (knifeGo != null && knifeGo.TryGetComponent<ThrownKnife>(out var knifeComp))
+                {
+                    knifePrefabProp.objectReferenceValue = knifeComp;
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            return changed;
         }
 
         private static bool EnsurePlayerFxWired(PlayerFx playerFx, SpriteRenderer slashSr)
