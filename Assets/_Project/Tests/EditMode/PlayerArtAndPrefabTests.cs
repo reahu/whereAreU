@@ -50,7 +50,7 @@ namespace WhereAreU.Tests.EditMode
             var expectedPngs = PlayerArtLayout.GetAllExpectedPngs();
             var failures = new StringBuilder();
 
-            Assert.That(expectedPngs.Count, Is.EqualTo(14), "Expected 14 locomotion player PNGs (Idle 4, Run 6, Jump 2, Fall 2).");
+            Assert.That(expectedPngs.Count, Is.EqualTo(39), "Expected 39 player PNGs (14 locomotion + 25 action/skill).");
 
             for (var i = 0; i < expectedPngs.Count; i++)
             {
@@ -321,6 +321,22 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(ReferenceEquals(animator.TargetRenderer, sr), Is.True,
                 "PlayerAnimator._spriteRenderer must point to Visual's SpriteRenderer.");
 
+            var slashFx = visual.Find(PlayerArtLayout.SlashFxChildName);
+            Assert.That(slashFx != null, Is.True, "PF_Player must have Visual/SlashFx child.");
+            var slashSr = slashFx.GetComponent<SpriteRenderer>();
+            Assert.That(slashSr != null, Is.True);
+            Assert.That(slashSr.sortingLayerName, Is.EqualTo(SortingLayers.Effects));
+
+            var actions = prefab.GetComponent<PlayerActions>();
+            Assert.That(actions != null, Is.True, "PF_Player must have PlayerActions.");
+            Assert.That(actions.Config != null, Is.True, "PlayerActions._config must be assigned.");
+
+            var fx = prefab.GetComponent<PlayerFx>();
+            Assert.That(fx != null, Is.True, "PF_Player must have PlayerFx.");
+            Assert.That(ReferenceEquals(fx.SlashRenderer, slashSr), Is.True);
+            Assert.That(fx.HitSparkPrefab != null, Is.True, "PlayerFx._hitSparkPrefab must be assigned.");
+            Assert.That(fx.DashDustPrefab != null, Is.True, "PlayerFx._dashDustPrefab must be assigned.");
+
             var sequences = PlayerArtLayout.Sequences;
             for (var i = 0; i < sequences.Count; i++)
             {
@@ -404,6 +420,90 @@ namespace WhereAreU.Tests.EditMode
 
             var dummy = dummyPrefab.GetComponent<TrainingDummy>();
             Assert.That(dummy != null, Is.True);
+        }
+
+        [Test]
+        public void CombatVfxSpritesAndPrefabs_MeetArtImportAndNoRigidbodySpecs()
+        {
+            var projectRoot = PlayerArtLayout.GetProjectRoot();
+            var palette = PlayerArtLayout.LoadPaletteRgbSet(projectRoot);
+            var vfxSprites = PlayerArtLayout.VfxSprites;
+            var failures = new StringBuilder();
+
+            for (var i = 0; i < vfxSprites.Count; i++)
+            {
+                var spec = vfxSprites[i];
+                var fullPath = Path.Combine(projectRoot, spec.AssetPath);
+                if (!File.Exists(fullPath))
+                {
+                    failures.AppendLine($"Missing VFX PNG: {spec.AssetPath}");
+                    continue;
+                }
+
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
+                try
+                {
+                    if (!tex.LoadImage(File.ReadAllBytes(fullPath), markNonReadable: false) ||
+                        tex.width != spec.Width ||
+                        tex.height != spec.Height)
+                    {
+                        failures.AppendLine($"Size/decode mismatch for {spec.AssetPath}: expected {spec.Width}x{spec.Height}");
+                        continue;
+                    }
+
+                    var pixels = tex.GetPixels32();
+                    for (var p = 0; p < pixels.Length; p++)
+                    {
+                        var c = pixels[p];
+                        if (c.a != 0 && c.a != 255)
+                        {
+                            failures.AppendLine($"Non-binary alpha in {spec.AssetPath}");
+                            break;
+                        }
+
+                        if (c.a == 255 && !palette.Contains(AngkorWarLayout.PackRgb(c)))
+                        {
+                            failures.AppendLine($"Off-palette colour in {spec.AssetPath}");
+                            break;
+                        }
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(tex);
+                }
+
+                var importer = AssetImporter.GetAtPath(spec.AssetPath) as TextureImporter;
+                if (importer == null)
+                {
+                    failures.AppendLine($"Missing TextureImporter for {spec.AssetPath}");
+                    continue;
+                }
+
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                var expectedAlignment = spec.CenterPivot ? (int)SpriteAlignment.Center : (int)SpriteAlignment.BottomCenter;
+                if (!Mathf.Approximately(importer.spritePixelsPerUnit, PlayerArtLayout.PixelsPerUnit) ||
+                    importer.filterMode != FilterMode.Point ||
+                    importer.textureCompression != TextureImporterCompression.Uncompressed ||
+                    settings.spriteMeshType != SpriteMeshType.FullRect ||
+                    settings.spriteAlignment != expectedAlignment)
+                {
+                    failures.AppendLine($"Import defaults mismatch for {spec.AssetPath}");
+                }
+            }
+
+            Assert.That(failures.Length, Is.EqualTo(0), failures.ToString());
+
+            var hitSpark = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.HitSparkPrefabAssetPath);
+            Assert.That(hitSpark != null, Is.True, $"Missing {PlayerArtLayout.HitSparkPrefabAssetPath}.");
+            Assert.That(hitSpark.GetComponent<Rigidbody2D>() == null, Is.True, "PF_HitSpark must not have a Rigidbody2D.");
+            Assert.That(hitSpark.GetComponent<OneShotSpriteFx>() != null, Is.True);
+
+            var dashDust = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.DashDustPrefabAssetPath);
+            Assert.That(dashDust != null, Is.True, $"Missing {PlayerArtLayout.DashDustPrefabAssetPath}.");
+            Assert.That(dashDust.GetComponent<Rigidbody2D>() == null, Is.True, "PF_DashDust must not have a Rigidbody2D.");
+            Assert.That(dashDust.GetComponent<OneShotSpriteFx>() != null, Is.True);
         }
 
         private static void ValidateFrameSequence(

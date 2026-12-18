@@ -17,6 +17,8 @@ namespace WhereAreU.Editor.Player
         public const int PixelsPerUnit = 64;
         public const int SpriteWidth = 64;
         public const int SpriteHeight = 64;
+        public const int ActionSpriteWidth = 96;
+        public const int ActionSpriteHeight = 64;
         public const int StandingFigureHeight = 54;
 
         public const string SpritesFolderAssetPath = "Assets/_Project/Art/Sprites/Player";
@@ -28,13 +30,19 @@ namespace WhereAreU.Editor.Player
         public const string PlayerPrefabAssetPath = "Assets/_Project/Prefabs/Characters/PF_Player.prefab";
         public const string CombatConfigAssetPath = "Assets/_Project/Data/Config/PlayerCombatConfig_Default.asset";
         public const string TrainingDummyPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_TrainingDummy.prefab";
+        public const string HitSparkPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_HitSpark.prefab";
+        public const string DashDustPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_DashDust.prefab";
+        public const string ThrownKnifePrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_ThrownKnife.prefab";
         public const string VisualChildName = "Visual";
+        public const string SlashFxChildName = "SlashFx";
 
         public const string DummyIdleSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Idle_01.png";
         public const string DummyHitSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Hit_01.png";
         public const string DummyBurstSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Burst_01.png";
         public const int DummyWidth = 32;
         public const int DummyHeight = 48;
+
+        public const string KnifeSpriteAssetPath = "Assets/_Project/Art/VFX/Player/SPR_FX_Knife_01.png";
 
         public static readonly Vector3 VisualLocalPosition = new(0f, -0.5f, 0f);
 
@@ -124,6 +132,68 @@ namespace WhereAreU.Editor.Player
             new(PlayerClip.Run, "Run", 6, 10f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.Jump, "Jump", 2, 10f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.Fall, "Fall", 2, 8f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.Attack1, "Attack1", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.Attack2, "Attack2", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.Attack3, "Attack3", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.AirAttack, "AirAttack", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.Dodge, "Dodge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.SkillLunge, "SkillLunge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.SkillThrow, "SkillThrow", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+        };
+
+        private static readonly CombatSpriteSpec[] s_vfxSprites =
+        {
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash1_01.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash1_02.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash1_03.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash2_01.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash2_02.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash2_03.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash3_01.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash3_02.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_Slash3_03.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_SlashAir_01.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_SlashAir_02.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_SlashAir_03.png", ActionSpriteWidth, ActionSpriteHeight, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_01.png", 24, 24, centerPivot: true),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_02.png", 24, 24, centerPivot: true),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_03.png", 24, 24, centerPivot: true),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_01.png", 32, 16, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_02.png", 32, 16, centerPivot: false),
+            new($"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_03.png", 32, 16, centerPivot: false),
+            new(KnifeSpriteAssetPath, 16, 8, centerPivot: true),
+        };
+
+        /// <summary>
+        /// Expected code-drawn combat VFX sprites under <see cref="PlayerVfxFolderAssetPath"/>.
+        /// </summary>
+        public static IReadOnlyList<CombatSpriteSpec> VfxSprites => s_vfxSprites;
+
+        /// <summary>
+        /// Returns the 3 slash FX asset paths for an attack key (<c>Slash1</c>, <c>Slash2</c>, <c>Slash3</c>, <c>SlashAir</c>).
+        /// </summary>
+        public static string[] GetSlashFxAssetPaths(string slashKey)
+        {
+            return new[]
+            {
+                $"{PlayerVfxFolderAssetPath}/SPR_FX_{slashKey}_01.png",
+                $"{PlayerVfxFolderAssetPath}/SPR_FX_{slashKey}_02.png",
+                $"{PlayerVfxFolderAssetPath}/SPR_FX_{slashKey}_03.png",
+            };
+        }
+
+        public static string[] GetHitSparkAssetPaths() => new[]
+        {
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_01.png",
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_02.png",
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_HitSpark_03.png",
+        };
+
+        public static string[] GetDashDustAssetPaths() => new[]
+        {
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_01.png",
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_02.png",
+            $"{PlayerVfxFolderAssetPath}/SPR_FX_DashDust_03.png",
         };
 
         /// <summary>

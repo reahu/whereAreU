@@ -17,6 +17,7 @@ namespace WhereAreU.Gameplay.Player
         private const float MoveThreshold = 0.05f;
 
         private PlayerMotor2D _motor;
+        private PlayerActions _actions;
         private InputReader _input;
         private bool _isSubscribedToInput;
 
@@ -34,6 +35,7 @@ namespace WhereAreU.Gameplay.Player
         private void Awake()
         {
             _motor = GetComponent<PlayerMotor2D>();
+            TryGetComponent(out _actions);
             _idleState = new LocomotionState(this, PlayerLocomotionState.Idle);
             _moveState = new LocomotionState(this, PlayerLocomotionState.Move);
             _jumpState = new LocomotionState(this, PlayerLocomotionState.Jump);
@@ -94,6 +96,10 @@ namespace WhereAreU.Gameplay.Player
             _input = reader;
             _input.JumpPressed += OnJumpPressed;
             _input.JumpReleased += OnJumpReleased;
+            _input.AttackPressed += OnAttackPressed;
+            _input.DodgePressed += OnDodgePressed;
+            _input.Skill1Pressed += OnSkill1Pressed;
+            _input.Skill2Pressed += OnSkill2Pressed;
             _isSubscribedToInput = true;
         }
 
@@ -106,17 +112,42 @@ namespace WhereAreU.Gameplay.Player
 
             _input.JumpPressed -= OnJumpPressed;
             _input.JumpReleased -= OnJumpReleased;
+            _input.AttackPressed -= OnAttackPressed;
+            _input.DodgePressed -= OnDodgePressed;
+            _input.Skill1Pressed -= OnSkill1Pressed;
+            _input.Skill2Pressed -= OnSkill2Pressed;
             _isSubscribedToInput = false;
         }
 
         private void OnJumpPressed()
         {
+            _actions?.NotifyJumpPressed();
             _motor.RequestJump();
         }
 
         private void OnJumpReleased()
         {
             _motor.ReleaseJump();
+        }
+
+        private void OnAttackPressed()
+        {
+            _actions?.RequestAttack();
+        }
+
+        private void OnDodgePressed()
+        {
+            _actions?.RequestDodge();
+        }
+
+        private void OnSkill1Pressed()
+        {
+            _actions?.RequestSkill(0);
+        }
+
+        private void OnSkill2Pressed()
+        {
+            _actions?.RequestSkill(1);
         }
 
         private void UpdateLocomotionState()

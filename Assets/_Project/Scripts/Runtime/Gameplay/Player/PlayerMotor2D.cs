@@ -25,6 +25,12 @@ namespace WhereAreU.Gameplay.Player
         private float _coyoteTimer;
         private float _jumpBufferTimer;
         private bool _jumpReleaseRequested;
+        private MotorConstraints _constraints = MotorConstraints.None;
+
+        /// <summary>
+        /// Current horizontal movement intent in [-1, 1].
+        /// </summary>
+        public float MoveInputX => _moveInputX;
 
         /// <summary>
         /// True when the collider touches a surface on the World layer within walkable normal angles.
@@ -80,6 +86,44 @@ namespace WhereAreU.Gameplay.Player
             _jumpReleaseRequested = true;
         }
 
+        /// <summary>
+        /// Applies per-step action constraints. Pass <see cref="MotorConstraints.None"/> for normal movement.
+        /// </summary>
+        public void SetConstraints(in MotorConstraints constraints)
+        {
+            _constraints = constraints;
+        }
+
+        /// <summary>
+        /// Explicitly sets the player's horizontal facing sign (+1 right, -1 left).
+        /// </summary>
+        public void SetFacing(int facing)
+        {
+            if (facing != 0)
+            {
+                FacingDirection = facing > 0 ? 1 : -1;
+            }
+        }
+
+        /// <summary>
+        /// Clamps current horizontal body velocity to <see cref="PlayerConfig.MaxSpeed"/> (used at dash end).
+        /// </summary>
+        public void ClampHorizontalSpeedToMax()
+        {
+            if (_body == null || _config == null)
+            {
+                return;
+            }
+
+            var v = _body.linearVelocity;
+            var max = _config.MaxSpeed;
+            if (Mathf.Abs(v.x) > max)
+            {
+                v.x = Mathf.Sign(v.x) * max;
+                _body.linearVelocity = v;
+            }
+        }
+
         private void Reset()
         {
             if (TryGetComponent<Rigidbody2D>(out var body))
@@ -121,7 +165,7 @@ namespace WhereAreU.Gameplay.Player
             }
 
             var dt = Time.fixedDeltaTime;
-            _body.gravityScale = _config.GravityScale;
+            _body.gravityScale = _constraints.IgnoreGravity ? 0f : _config.GravityScale;
 
             IsGrounded = _body.IsTouching(_groundFilter);
             if (IsGrounded)
@@ -140,38 +184,49 @@ namespace WhereAreU.Gameplay.Player
 
             var velocity = _body.linearVelocity;
 
-            var targetSpeed = _moveInputX * _config.MaxSpeed;
-            var isAccelerating = Mathf.Abs(targetSpeed) > 0.01f &&
-                                 (Mathf.Abs(velocity.x) < 0.01f || Mathf.Sign(targetSpeed) == Mathf.Sign(velocity.x));
-            var baseRate = isAccelerating ? _config.Acceleration : _config.Deceleration;
-            var control = IsGrounded ? 1f : _config.AirControlMultiplier;
-            velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, baseRate * control * dt);
-
-            if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
+            if (_constraints.HasOverrideVelocity)
             {
-                velocity.y = _config.JumpVelocity;
-                _jumpBufferTimer = 0f;
-                _coyoteTimer = 0f;
-                IsGrounded = false;
-            }
-
-            if (_jumpReleaseRequested)
-            {
-                _jumpReleaseRequested = false;
-                if (velocity.y > 0f)
+                velocity = _constraints.OverrideVelocity;
+                if (_constraints.BlockJump)
                 {
-                    velocity.y *= _config.JumpCutMultiplier;
+                    _jumpReleaseRequested = false;
                 }
             }
-
-            if (velocity.y < -_config.MaxFallSpeed)
+            else
             {
-                velocity.y = -_config.MaxFallSpeed;
+                var targetSpeed = _moveInputX * _constraints.InputScale * _config.MaxSpeed;
+                var isAccelerating = Mathf.Abs(targetSpeed) > 0.01f &&
+                                     (Mathf.Abs(velocity.x) < 0.01f || Mathf.Sign(targetSpeed) == Mathf.Sign(velocity.x));
+                var baseRate = isAccelerating ? _config.Acceleration : _config.Deceleration;
+                var control = IsGrounded ? 1f : _config.AirControlMultiplier;
+                velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, baseRate * control * dt);
+
+                if (!_constraints.BlockJump && _jumpBufferTimer > 0f && _coyoteTimer > 0f)
+                {
+                    velocity.y = _config.JumpVelocity;
+                    _jumpBufferTimer = 0f;
+                    _coyoteTimer = 0f;
+                    IsGrounded = false;
+                }
+
+                if (_jumpReleaseRequested)
+                {
+                    _jumpReleaseRequested = false;
+                    if (velocity.y > 0f)
+                    {
+                        velocity.y *= _config.JumpCutMultiplier;
+                    }
+                }
+
+                if (!_constraints.IgnoreGravity && velocity.y < -_config.MaxFallSpeed)
+                {
+                    velocity.y = -_config.MaxFallSpeed;
+                }
             }
 
             _body.linearVelocity = velocity;
 
-            if (Mathf.Abs(_moveInputX) > 0.01f)
+            if (!_constraints.LockFacing && Mathf.Abs(_moveInputX) > 0.01f)
             {
                 FacingDirection = _moveInputX > 0f ? 1 : -1;
             }

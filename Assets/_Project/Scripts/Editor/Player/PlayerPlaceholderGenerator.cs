@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using UnityEditor;
 using UnityEngine;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Gameplay.Player;
@@ -264,9 +265,15 @@ namespace WhereAreU.Editor.Player
             var sequences = PlayerArtLayout.Sequences;
             var created = 0;
 
+            // Pass 1: Locomotion frames (Idle, Run, Jump, Fall) must exist before derived action frames.
             for (var s = 0; s < sequences.Count; s++)
             {
                 var seq = sequences[s];
+                if (!IsLocomotionClip(seq.Clip))
+                {
+                    continue;
+                }
+
                 for (var f = 0; f < seq.FrameCount; f++)
                 {
                     var fullPath = Path.Combine(projectRoot, seq.GetFrameAssetPath(f));
@@ -275,12 +282,7 @@ namespace WhereAreU.Editor.Player
                         continue;
                     }
 
-                    var dir = Path.GetDirectoryName(fullPath);
-                    if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
-                    {
-                        Directory.CreateDirectory(dir);
-                    }
-
+                    EnsureDirectory(fullPath);
                     var canvas = new PixelCanvas(seq.Width, seq.Height);
                     DrawPose(canvas, colors, BuildPose(seq.Clip, f));
                     canvas.ApplyOutline(colors.Ink);
@@ -289,7 +291,422 @@ namespace WhereAreU.Editor.Player
                 }
             }
 
+            // Pass 2: Derived action & skill frames pasted pixel-exactly from Idle_01 / Fall_01 onto the action canvas.
+            for (var s = 0; s < sequences.Count; s++)
+            {
+                var seq = sequences[s];
+                if (IsLocomotionClip(seq.Clip))
+                {
+                    continue;
+                }
+
+                created += GenerateDerivedSequence(projectRoot, seq, overwriteExisting: false);
+            }
+
             return created;
+        }
+
+        /// <summary>
+        /// Rewrites derived action/skill frames for <paramref name="state"/> in place, preserving all <c>.meta</c> GUIDs.
+        /// Used as the Phase D fallback if generated art fails audit checks.
+        /// </summary>
+        public static int RegenerateDerivedInPlace(string state)
+        {
+            if (!PlayerArtLayout.TryGetSequence(state, out var seq))
+            {
+                throw new ArgumentException($"Unknown player sequence state '{state}'.", nameof(state));
+            }
+
+            var projectRoot = PlayerArtLayout.GetProjectRoot();
+            var written = GenerateDerivedSequence(projectRoot, seq, overwriteExisting: true);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            return written;
+        }
+
+        /// <summary>
+        /// Generates all missing code-drawn combat VFX sprites (slashes, hit spark, dash dust, thrown knife).
+        /// Never overwrites existing PNGs.
+        /// </summary>
+        public static int GenerateMissingCombatFx(string projectRoot)
+        {
+            var palette = PlayerArtLayout.LoadPalette(projectRoot);
+            var pal = new PaletteLookup(palette);
+            var created = 0;
+
+            var slash1Paths = PlayerArtLayout.GetSlashFxAssetPaths("Slash1");
+            var slash2Paths = PlayerArtLayout.GetSlashFxAssetPaths("Slash2");
+            var slash3Paths = PlayerArtLayout.GetSlashFxAssetPaths("Slash3");
+            var slashAirPaths = PlayerArtLayout.GetSlashFxAssetPaths("SlashAir");
+            for (var f = 0; f < 3; f++)
+            {
+                var frameIndex = f;
+                created += WriteIfMissing(projectRoot, slash1Paths[f], () => BuildSlashPng(pal, 1, frameIndex));
+                created += WriteIfMissing(projectRoot, slash2Paths[f], () => BuildSlashPng(pal, 2, frameIndex));
+                created += WriteIfMissing(projectRoot, slash3Paths[f], () => BuildSlashPng(pal, 3, frameIndex));
+                created += WriteIfMissing(projectRoot, slashAirPaths[f], () => BuildSlashPng(pal, 4, frameIndex));
+            }
+
+            var sparkPaths = PlayerArtLayout.GetHitSparkAssetPaths();
+            for (var f = 0; f < 3; f++)
+            {
+                var frameIndex = f;
+                created += WriteIfMissing(projectRoot, sparkPaths[f], () => BuildHitSparkPng(pal, frameIndex));
+            }
+
+            var dustPaths = PlayerArtLayout.GetDashDustAssetPaths();
+            for (var f = 0; f < 3; f++)
+            {
+                var frameIndex = f;
+                created += WriteIfMissing(projectRoot, dustPaths[f], () => BuildDashDustPng(pal, frameIndex));
+            }
+
+            created += WriteIfMissing(projectRoot, PlayerArtLayout.KnifeSpriteAssetPath, () => BuildKnifePng(pal));
+            return created;
+        }
+
+        private static bool IsLocomotionClip(PlayerClip clip)
+        {
+            return clip == PlayerClip.Idle ||
+                   clip == PlayerClip.Run ||
+                   clip == PlayerClip.Jump ||
+                   clip == PlayerClip.Fall;
+        }
+
+        private static void EnsureDirectory(string fullPath)
+        {
+            var dir = Path.GetDirectoryName(fullPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+        }
+
+        private static int GenerateDerivedSequence(
+            string projectRoot,
+            PlayerArtLayout.SequenceSpec seq,
+            bool overwriteExisting)
+        {
+            var anyNeeded = overwriteExisting;
+            if (!anyNeeded)
+            {
+                for (var f = 0; f < seq.FrameCount; f++)
+                {
+                    if (!File.Exists(Path.Combine(projectRoot, seq.GetFrameAssetPath(f))))
+                    {
+                        anyNeeded = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!anyNeeded)
+            {
+                return 0;
+            }
+
+            var sourceClip = seq.Clip == PlayerClip.AirAttack ? PlayerClip.Fall : PlayerClip.Idle;
+            if (!PlayerArtLayout.TryGetSequence(sourceClip, out var sourceSeq))
+            {
+                throw new InvalidOperationException($"Missing base sequence for {sourceClip}.");
+            }
+
+            var sourcePath = Path.Combine(projectRoot, sourceSeq.GetFrameAssetPath(0));
+            var srcTex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
+            Color32[] srcPixels;
+            int srcW;
+            int srcH;
+            try
+            {
+                if (!srcTex.LoadImage(File.ReadAllBytes(sourcePath), markNonReadable: false))
+                {
+                    throw new InvalidOperationException($"Failed to load base frame '{sourcePath}'.");
+                }
+
+                srcW = srcTex.width;
+                srcH = srcTex.height;
+                srcPixels = srcTex.GetPixels32();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(srcTex);
+            }
+
+            var written = 0;
+            for (var f = 0; f < seq.FrameCount; f++)
+            {
+                var fullPath = Path.Combine(projectRoot, seq.GetFrameAssetPath(f));
+                if (!overwriteExisting && File.Exists(fullPath))
+                {
+                    continue;
+                }
+
+                EnsureDirectory(fullPath);
+                GetDerivedShift(seq.Clip, f, out var shiftX, out var shiftY);
+                var png = BlitDerivedFrame(srcPixels, srcW, srcH, seq.Width, seq.Height, shiftX, shiftY);
+                File.WriteAllBytes(fullPath, png);
+                written++;
+            }
+
+            return written;
+        }
+
+        private static void GetDerivedShift(PlayerClip clip, int frame, out int shiftX, out int shiftY)
+        {
+            switch (clip)
+            {
+                case PlayerClip.Attack1:
+                case PlayerClip.Attack2:
+                    shiftX = frame switch { 0 => 0, 1 => 3, 2 => 2, _ => 1 };
+                    shiftY = 0;
+                    break;
+
+                case PlayerClip.Attack3:
+                    shiftX = frame switch { 0 => 0, 1 => 3, 2 => 2, _ => 1 };
+                    shiftY = (frame == 1 || frame == 2) ? -2 : 0;
+                    break;
+
+                case PlayerClip.AirAttack:
+                    shiftX = frame switch { 0 => 0, 1 => 3, 2 => 2, _ => 1 };
+                    shiftY = 0;
+                    break;
+
+                case PlayerClip.Dodge:
+                    shiftX = frame == 1 ? 4 : 2;
+                    shiftY = -3;
+                    break;
+
+                case PlayerClip.SkillLunge:
+                    shiftX = frame switch { 0 => 0, 1 => 6, _ => 2 };
+                    shiftY = frame == 0 ? -4 : 0;
+                    break;
+
+                case PlayerClip.SkillThrow:
+                    shiftX = frame switch { 0 => -1, 1 => 2, _ => 0 };
+                    shiftY = 0;
+                    break;
+
+                default:
+                    shiftX = 0;
+                    shiftY = 0;
+                    break;
+            }
+        }
+
+        private static byte[] BlitDerivedFrame(
+            Color32[] srcPixels,
+            int srcW,
+            int srcH,
+            int dstW,
+            int dstH,
+            int shiftX,
+            int shiftY)
+        {
+            var canvas = new PixelCanvas(dstW, dstH);
+            var baseOffsetX = (dstW - srcW) / 2 + shiftX;
+
+            for (var sy = 0; sy < srcH; sy++)
+            {
+                var dy = sy + shiftY;
+                if (dy < 0 || dy >= dstH)
+                {
+                    continue;
+                }
+
+                var srcRow = sy * srcW;
+                for (var sx = 0; sx < srcW; sx++)
+                {
+                    var c = srcPixels[srcRow + sx];
+                    if (c.a == 0)
+                    {
+                        continue;
+                    }
+
+                    var dx = sx + baseOffsetX;
+                    if (dx >= 0 && dx < dstW)
+                    {
+                        canvas.SetPixel(dx, dy, c);
+                    }
+                }
+            }
+
+            return canvas.EncodeToPng();
+        }
+
+        private static byte[] BuildSlashPng(PaletteLookup pal, int style, int frameIndex)
+        {
+            var canvas = new PixelCanvas(PlayerArtLayout.ActionSpriteWidth, PlayerArtLayout.ActionSpriteHeight);
+            var ivory = pal.Hex("fff9ec");
+            var gold = pal.Hex("ffd84d");
+            var goldShadow = pal.Hex("c8942e");
+
+            // Action canvas is 96x64 with bottom-centre pivot at (48, 0) and player root at (48, 32).
+            // Style 1: Attack 1 rising slash covering (0.65, 0.05); (1.0, 0.8) -> x [58..95], y [10..60].
+            // Style 2: Attack 2 downward back-slash covering (0.65, 0.05); (1.0, 0.8).
+            // Style 3: Attack 3 big overhead chop covering (0.75, 0.10); (1.3, 1.0).
+            // Style 4: AirAttack forward-down arc covering (0.55, -0.10); (1.1, 1.0).
+            var centerX = style switch { 3 => 52f, 4 => 48f, _ => 50f };
+            var centerY = style switch { 3 => 36f, 4 => 26f, _ => 35f };
+            var radiusX = style switch { 3 => 41f, 4 => 36f, _ => 38f };
+            var radiusY = style switch { 3 => 26f, 4 => 25f, _ => 24f };
+            var maxThickness = frameIndex switch { 0 => 9f, 1 => 5f, _ => 2.5f };
+
+            float startDeg;
+            float endDeg;
+            switch (style)
+            {
+                case 1: // Rising crescent (-75 deg to +65 deg)
+                    startDeg = -75f + frameIndex * 18f;
+                    endDeg = 68f;
+                    break;
+                case 2: // Downward back-slash (+75 deg down to -65 deg)
+                    startDeg = -68f;
+                    endDeg = 75f - frameIndex * 18f;
+                    break;
+                case 3: // Wide overhead chop (+110 deg down to -55 deg)
+                    startDeg = -58f;
+                    endDeg = 112f - frameIndex * 22f;
+                    break;
+                default: // Air attack forward-down sweep (+50 deg down to -95 deg)
+                    startDeg = -95f;
+                    endDeg = 55f - frameIndex * 18f;
+                    break;
+            }
+
+            const int samples = 140;
+            for (var s = 0; s <= samples; s++)
+            {
+                var t = s / (float)samples;
+                var deg = Mathf.Lerp(startDeg, endDeg, t);
+                var rad = deg * Mathf.Deg2Rad;
+                var cos = Mathf.Cos(rad);
+                var sin = Mathf.Sin(rad);
+
+                // Taper ends smoothly into a crescent.
+                var taper = Mathf.Sin(t * Mathf.PI);
+                var band = maxThickness * (0.25f + 0.75f * taper);
+                var steps = Mathf.Max(1, Mathf.CeilToInt(band));
+
+                for (var b = 0; b <= steps; b++)
+                {
+                    var frac = steps > 0 ? b / (float)steps : 0f;
+                    var inset = frac * band;
+                    var px = Mathf.RoundToInt(centerX + (radiusX - inset) * cos);
+                    var py = Mathf.RoundToInt(centerY + (radiusY - inset * 0.75f) * sin);
+
+                    Color32 col;
+                    if (frac < 0.30f)
+                    {
+                        col = gold;
+                    }
+                    else if (frac < 0.78f)
+                    {
+                        col = ivory;
+                    }
+                    else
+                    {
+                        col = goldShadow;
+                    }
+
+                    canvas.SetPixel(px, py, col);
+                }
+            }
+
+            return canvas.EncodeToPng();
+        }
+
+        private static byte[] BuildHitSparkPng(PaletteLookup pal, int frameIndex)
+        {
+            var canvas = new PixelCanvas(24, 24);
+            var ivory = pal.Hex("fff9ec");
+            var gold = pal.Hex("ffd84d");
+            var amber = pal.Hex("f0662a");
+            const int c = 12;
+
+            if (frameIndex == 0)
+            {
+                // 4-point star
+                canvas.DrawThickLine(c - 10, c, c + 10, c, 2, gold);
+                canvas.DrawThickLine(c, c - 10, c, c + 10, 2, gold);
+                canvas.DrawThickLine(c - 6, c - 6, c + 6, c + 6, 1, amber);
+                canvas.DrawThickLine(c - 6, c + 6, c + 6, c - 6, 1, amber);
+                canvas.FillCircle(c, c, 3, ivory);
+            }
+            else if (frameIndex == 1)
+            {
+                // Expanding hollow cross
+                canvas.DrawThickLine(c - 9, c, c - 4, c, 2, ivory);
+                canvas.DrawThickLine(c + 4, c, c + 9, c, 2, ivory);
+                canvas.DrawThickLine(c, c - 9, c, c - 4, 2, ivory);
+                canvas.DrawThickLine(c, c + 4, c, c + 9, 2, ivory);
+                canvas.SetPixel(c - 5, c - 5, gold);
+                canvas.SetPixel(c + 5, c - 5, gold);
+                canvas.SetPixel(c - 5, c + 5, gold);
+                canvas.SetPixel(c + 5, c + 5, gold);
+            }
+            else
+            {
+                // Fading spark dots
+                canvas.FillRect(c - 10, c - 1, 2, 2, gold);
+                canvas.FillRect(c + 9, c - 1, 2, 2, gold);
+                canvas.FillRect(c - 1, c - 10, 2, 2, gold);
+                canvas.FillRect(c - 1, c + 9, 2, 2, gold);
+                canvas.SetPixel(c - 7, c - 7, amber);
+                canvas.SetPixel(c + 7, c + 7, amber);
+                canvas.SetPixel(c - 7, c + 7, amber);
+                canvas.SetPixel(c + 7, c - 7, amber);
+            }
+
+            return canvas.EncodeToPng();
+        }
+
+        private static byte[] BuildDashDustPng(PaletteLookup pal, int frameIndex)
+        {
+            var canvas = new PixelCanvas(32, 16);
+            var light = pal.Hex("e6e0d0");
+            var mid = pal.Hex("d8c49c");
+            var shadow = pal.Hex("9a8580");
+
+            if (frameIndex == 0)
+            {
+                canvas.FillCircle(18, 4, 4, shadow);
+                canvas.FillCircle(18, 5, 3, light);
+                canvas.FillCircle(12, 3, 3, mid);
+                canvas.FillCircle(23, 3, 2, mid);
+            }
+            else if (frameIndex == 1)
+            {
+                canvas.FillCircle(14, 6, 4, shadow);
+                canvas.FillCircle(14, 7, 3, mid);
+                canvas.FillCircle(8, 4, 3, mid);
+                canvas.FillCircle(20, 5, 2, light);
+            }
+            else
+            {
+                canvas.FillCircle(9, 8, 2, mid);
+                canvas.FillCircle(4, 5, 2, shadow);
+                canvas.FillCircle(15, 7, 1, light);
+            }
+
+            return canvas.EncodeToPng();
+        }
+
+        private static byte[] BuildKnifePng(PaletteLookup pal)
+        {
+            var canvas = new PixelCanvas(16, 8);
+            var ink = pal.Hex("09070c");
+            var bladeLight = pal.Hex("fff9ec");
+            var bladeMid = pal.Hex("e6e0d0");
+            var gold = pal.Hex("ffd84d");
+            var grip = pal.Hex("6e4228");
+
+            // Wrapped grip on left, gold guard, pointed blade facing right (+X)
+            canvas.FillRect(1, 3, 4, 2, grip);
+            canvas.FillRect(5, 2, 2, 4, gold);
+            canvas.FillRect(7, 3, 6, 2, bladeMid);
+            canvas.FillRect(7, 4, 7, 1, bladeLight);
+            canvas.SetPixel(14, 3, bladeLight);
+            canvas.ApplyOutline(ink);
+            return canvas.EncodeToPng();
         }
 
         /// <summary>

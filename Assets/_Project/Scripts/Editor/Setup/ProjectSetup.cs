@@ -145,6 +145,7 @@ namespace WhereAreU.Editor
             EnsurePlayerCombatConfig(ref counters);
             EnsurePlayerArt(ref counters);
             EnsureCombatArt(ref counters);
+            EnsureCombatFxPrefabs(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
             EnsureTrainingDummyPrefab(ref counters);
@@ -1892,8 +1893,9 @@ namespace WhereAreU.Editor
         private static void EnsureCombatArt(ref SetupCounters counters)
         {
             var projectRoot = PlayerArtLayout.GetProjectRoot();
-            var expectedCount = PlayerArtLayout.DummySprites.Count;
+            var expectedCount = PlayerArtLayout.DummySprites.Count + PlayerArtLayout.VfxSprites.Count;
             var createdPngs = PlayerPlaceholderGenerator.GenerateMissingDummySprites(projectRoot);
+            createdPngs += PlayerPlaceholderGenerator.GenerateMissingCombatFx(projectRoot);
             if (createdPngs > 0)
             {
                 counters.Created += createdPngs;
@@ -1901,6 +1903,84 @@ namespace WhereAreU.Editor
             }
 
             counters.Unchanged += expectedCount - createdPngs;
+        }
+
+        private static void EnsureCombatFxPrefabs(ref SetupCounters counters)
+        {
+            EnsureOneShotFxPrefab(
+                PlayerArtLayout.HitSparkPrefabAssetPath,
+                "PF_HitSpark",
+                PlayerArtLayout.GetHitSparkAssetPaths(),
+                fps: 24f,
+                sortingLayer: SortingLayers.Effects,
+                sortingOrder: 0,
+                ref counters);
+
+            EnsureOneShotFxPrefab(
+                PlayerArtLayout.DashDustPrefabAssetPath,
+                "PF_DashDust",
+                PlayerArtLayout.GetDashDustAssetPaths(),
+                fps: 18f,
+                sortingLayer: SortingLayers.Characters,
+                sortingOrder: -1,
+                ref counters);
+        }
+
+        private static void EnsureOneShotFxPrefab(
+            string prefabPath,
+            string objectName,
+            string[] frameAssetPaths,
+            float fps,
+            string sortingLayer,
+            int sortingOrder,
+            ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var frames = LoadSpritesAtPaths(frameAssetPaths);
+            var root = new GameObject(objectName);
+            try
+            {
+                var sr = root.AddComponent<SpriteRenderer>();
+                sr.sprite = frames.Length > 0 ? frames[0] : null;
+                sr.sortingLayerName = sortingLayer;
+                sr.sortingOrder = sortingOrder;
+                sr.color = Color.white;
+
+                var fx = root.AddComponent<OneShotSpriteFx>();
+                var serialized = new SerializedObject(fx);
+                var framesProp = serialized.FindProperty("_frames");
+                framesProp.arraySize = frames.Length;
+                for (var i = 0; i < frames.Length; i++)
+                {
+                    framesProp.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                }
+
+                serialized.FindProperty("_fps").floatValue = fps;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                counters.Created++;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        private static Sprite[] LoadSpritesAtPaths(string[] assetPaths)
+        {
+            var sprites = new Sprite[assetPaths.Length];
+            for (var i = 0; i < assetPaths.Length; i++)
+            {
+                sprites[i] = AssetDatabase.LoadAssetAtPath<Sprite>(assetPaths[i]);
+            }
+
+            return sprites;
         }
 
         private static void EnsureTrainingDummyPrefab(ref SetupCounters counters)
@@ -2228,7 +2308,139 @@ namespace WhereAreU.Editor
                 modified |= EnsurePlayerAnimatorWired(playerAnimator, targetSr);
             }
 
+            // Ensure Visual/SlashFx child on Effects sorting layer.
+            var slashTransform = visualTransform.Find(PlayerArtLayout.SlashFxChildName);
+            SpriteRenderer slashSr;
+            if (slashTransform == null)
+            {
+                var slashGo = new GameObject(PlayerArtLayout.SlashFxChildName);
+                slashGo.layer = root.layer;
+                slashGo.transform.SetParent(visualTransform, false);
+                slashGo.transform.localPosition = Vector3.zero;
+                slashSr = slashGo.AddComponent<SpriteRenderer>();
+                slashSr.sortingLayerName = SortingLayers.Effects;
+                slashSr.sortingOrder = 0;
+                slashSr.color = Color.white;
+                slashSr.enabled = false;
+                modified = true;
+            }
+            else if (!slashTransform.TryGetComponent(out slashSr))
+            {
+                slashSr = slashTransform.gameObject.AddComponent<SpriteRenderer>();
+                slashSr.sortingLayerName = SortingLayers.Effects;
+                slashSr.sortingOrder = 0;
+                slashSr.color = Color.white;
+                slashSr.enabled = false;
+                modified = true;
+            }
+
+            // Ensure PlayerActions wired to PlayerCombatConfig_Default.
+            if (!root.TryGetComponent<PlayerActions>(out var playerActions))
+            {
+                playerActions = root.AddComponent<PlayerActions>();
+                modified = true;
+            }
+
+            var combatConfig = AssetDatabase.LoadAssetAtPath<PlayerCombatConfig>(PlayerArtLayout.CombatConfigAssetPath);
+            if (combatConfig != null)
+            {
+                var serializedActions = new SerializedObject(playerActions);
+                var cfgProp = serializedActions.FindProperty("_config");
+                if (cfgProp.objectReferenceValue == null)
+                {
+                    cfgProp.objectReferenceValue = combatConfig;
+                    serializedActions.ApplyModifiedPropertiesWithoutUndo();
+                    modified = true;
+                }
+            }
+
+            // Ensure PlayerFx wired to SlashFx, slash sprite arrays, and pooled FX prefabs.
+            if (!root.TryGetComponent<PlayerFx>(out var playerFx))
+            {
+                playerFx = root.AddComponent<PlayerFx>();
+                modified = true;
+            }
+
+            modified |= EnsurePlayerFxWired(playerFx, slashSr);
+
             return modified;
+        }
+
+        private static bool EnsurePlayerFxWired(PlayerFx playerFx, SpriteRenderer slashSr)
+        {
+            var serialized = new SerializedObject(playerFx);
+            var changed = false;
+
+            var slashProp = serialized.FindProperty("_slashRenderer");
+            if (slashProp.objectReferenceValue == null && slashSr != null)
+            {
+                slashProp.objectReferenceValue = slashSr;
+                changed = true;
+            }
+
+            changed |= EnsureSpriteArrayFilled(serialized.FindProperty("_slash1Frames"), PlayerArtLayout.GetSlashFxAssetPaths("Slash1"));
+            changed |= EnsureSpriteArrayFilled(serialized.FindProperty("_slash2Frames"), PlayerArtLayout.GetSlashFxAssetPaths("Slash2"));
+            changed |= EnsureSpriteArrayFilled(serialized.FindProperty("_slash3Frames"), PlayerArtLayout.GetSlashFxAssetPaths("Slash3"));
+            changed |= EnsureSpriteArrayFilled(serialized.FindProperty("_slashAirFrames"), PlayerArtLayout.GetSlashFxAssetPaths("SlashAir"));
+
+            var sparkProp = serialized.FindProperty("_hitSparkPrefab");
+            if (sparkProp.objectReferenceValue == null)
+            {
+                var sparkGo = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.HitSparkPrefabAssetPath);
+                if (sparkGo != null && sparkGo.TryGetComponent<OneShotSpriteFx>(out var sparkFx))
+                {
+                    sparkProp.objectReferenceValue = sparkFx;
+                    changed = true;
+                }
+            }
+
+            var dustProp = serialized.FindProperty("_dashDustPrefab");
+            if (dustProp.objectReferenceValue == null)
+            {
+                var dustGo = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.DashDustPrefabAssetPath);
+                if (dustGo != null && dustGo.TryGetComponent<OneShotSpriteFx>(out var dustFx))
+                {
+                    dustProp.objectReferenceValue = dustFx;
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            return changed;
+        }
+
+        private static bool EnsureSpriteArrayFilled(SerializedProperty arrayProp, string[] assetPaths)
+        {
+            var needsFill = arrayProp.arraySize == 0;
+            if (!needsFill)
+            {
+                for (var i = 0; i < arrayProp.arraySize; i++)
+                {
+                    if (arrayProp.GetArrayElementAtIndex(i).objectReferenceValue == null)
+                    {
+                        needsFill = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!needsFill)
+            {
+                return false;
+            }
+
+            var sprites = LoadSpritesAtPaths(assetPaths);
+            arrayProp.arraySize = sprites.Length;
+            for (var i = 0; i < sprites.Length; i++)
+            {
+                arrayProp.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];
+            }
+
+            return true;
         }
 
         private static bool EnsurePlayerAnimatorWired(PlayerAnimator animator, SpriteRenderer targetRenderer)

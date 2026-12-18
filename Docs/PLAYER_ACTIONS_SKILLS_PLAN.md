@@ -606,7 +606,7 @@ Commit:          <hash> <message>
 ## 12. Progress
 
 - [x] Phase A: Hit model, dummy, input, action logic
-- [ ] Phase B: Attacks and dodge in game
+- [x] Phase B: Attacks and dodge in game
 - [ ] Phase C: Skills and HUD
 - [ ] Phase D: Action and skill art (D1 / D2 / D3)
 - [ ] Phase E: Tune, performance, docs

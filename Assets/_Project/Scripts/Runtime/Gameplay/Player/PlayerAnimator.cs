@@ -54,6 +54,7 @@ namespace WhereAreU.Gameplay.Player
 
         private PlayerMotor2D _motor;
         private PlayerController _controller;
+        private PlayerActions _actions;
         private int[] _clipLookup = Array.Empty<int>();
 
         private PlayerClip _currentClip;
@@ -104,6 +105,7 @@ namespace WhereAreU.Gameplay.Player
         {
             _motor = GetComponent<PlayerMotor2D>();
             TryGetComponent(out _controller);
+            TryGetComponent(out _actions);
 
             if (_animator == null)
             {
@@ -139,7 +141,10 @@ namespace WhereAreU.Gameplay.Player
         {
             if (_spriteRenderer != null)
             {
-                var desiredFlipX = _motor.FacingDirection < 0;
+                var facing = _actions != null && _actions.CurrentAction != PlayerAction.None
+                    ? _actions.Facing
+                    : _motor.FacingDirection;
+                var desiredFlipX = facing < 0;
                 if (!_hasAppliedFlip || _lastAppliedFlipX != desiredFlipX)
                 {
                     if (_spriteRenderer.flipX != desiredFlipX)
@@ -204,14 +209,15 @@ namespace WhereAreU.Gameplay.Player
 
         private void UpdateSpriteClip(float deltaTime)
         {
-            var desiredClip = ResolveDesiredClip();
+            var isActionActive = _actions != null && _actions.CurrentAction != PlayerAction.None;
+            var desiredClip = isActionActive ? ResolveActionClip() : ResolveLocomotionClip();
             if (!_hasAppliedClip || desiredClip != _currentClip)
             {
                 _currentClip = desiredClip;
                 _stateTime = 0f;
                 _hasAppliedClip = true;
             }
-            else
+            else if (!isActionActive)
             {
                 _stateTime += deltaTime;
             }
@@ -235,9 +241,21 @@ namespace WhereAreU.Gameplay.Player
                 return;
             }
 
-            var frameIndex = entry.Loop
-                ? ParallaxMath.FlipbookFrame(_stateTime, entry.Fps, frames.Length, 0)
-                : ParallaxMath.OneShotFrame(_stateTime, entry.Fps, frames.Length);
+            int frameIndex;
+            if (isActionActive)
+            {
+                frameIndex = PlayerAnimMath.PhasedFrame(
+                    _actions.Phase,
+                    _actions.TimeInPhase,
+                    _actions.CurrentPhaseDuration,
+                    frames.Length);
+            }
+            else
+            {
+                frameIndex = entry.Loop
+                    ? ParallaxMath.FlipbookFrame(_stateTime, entry.Fps, frames.Length, 0)
+                    : ParallaxMath.OneShotFrame(_stateTime, entry.Fps, frames.Length);
+            }
 
             _currentFrameIndex = frameIndex;
             var targetSprite = frames[frameIndex];
@@ -252,7 +270,24 @@ namespace WhereAreU.Gameplay.Player
             }
         }
 
-        private PlayerClip ResolveDesiredClip()
+        private PlayerClip ResolveActionClip()
+        {
+            return _actions.CurrentAction switch
+            {
+                PlayerAction.Attack => _actions.CurrentStep switch
+                {
+                    2 => PlayerClip.Attack2,
+                    3 => PlayerClip.Attack3,
+                    _ => PlayerClip.Attack1,
+                },
+                PlayerAction.AirAttack => PlayerClip.AirAttack,
+                PlayerAction.Dodge => PlayerClip.Dodge,
+                PlayerAction.Skill => _actions.GetActiveSkillClip(),
+                _ => PlayerClip.Idle,
+            };
+        }
+
+        private PlayerClip ResolveLocomotionClip()
         {
             if (_controller != null && _controller.isActiveAndEnabled)
             {

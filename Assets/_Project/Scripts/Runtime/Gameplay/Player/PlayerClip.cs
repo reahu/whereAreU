@@ -2,7 +2,7 @@ namespace WhereAreU.Gameplay.Player
 {
     /// <summary>
     /// Animation clip identifiers played by <see cref="PlayerAnimator"/>.
-    /// Locomotion clips come first; future action and skill clips append to this enum.
+    /// Locomotion clips come first; action and skill clips append cleanly without restructuring.
     /// </summary>
     public enum PlayerClip
     {
@@ -10,5 +10,12 @@ namespace WhereAreU.Gameplay.Player
         Run = 1,
         Jump = 2,
         Fall = 3,
+        Attack1 = 4,
+        Attack2 = 5,
+        Attack3 = 6,
+        AirAttack = 7,
+        Dodge = 8,
+        SkillLunge = 9,
+        SkillThrow = 10,
     }
 }
