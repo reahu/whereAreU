@@ -59,6 +59,51 @@
             "figureHeight": 54,
             "alignFeet": false,
             "alignAnchor": true
+        },
+        {
+            "source": "src_anim_player_khmer_attack1.png",
+            "target": "Assets/_Project/Art/Sprites/Player/SPR_Player_Khmer_Attack1_{NN}.png",
+            "width": 96,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "gaps",
+            "figureHeight": 62,
+            "alignFeet": true,
+            "alignAnchor": true
+        },
+        {
+            "source": "src_anim_player_khmer_attack2.png",
+            "target": "Assets/_Project/Art/Sprites/Player/SPR_Player_Khmer_Attack2_{NN}.png",
+            "width": 96,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "gaps",
+            "figureHeight": 62,
+            "alignFeet": true,
+            "alignAnchor": true
+        },
+        {
+            "source": "src_anim_player_khmer_attack3.png",
+            "target": "Assets/_Project/Art/Sprites/Player/SPR_Player_Khmer_Attack3_{NN}.png",
+            "width": 96,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "components",
+            "figureHeight": 54,
+            "alignFeet": true,
+            "alignAnchor": true
         }
     ]
 }

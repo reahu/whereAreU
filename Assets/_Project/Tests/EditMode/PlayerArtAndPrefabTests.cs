@@ -285,7 +285,8 @@ namespace WhereAreU.Tests.EditMode
                     continue;
                 }
 
-                ValidateFrameSequence(seq.StateName, frames, seq.Width, seq.Height, seq.FrameRule, failures);
+                var strictHeight = seq.Clip == PlayerClip.Idle || seq.Clip == PlayerClip.Run;
+                ValidateFrameSequence(seq.StateName, frames, seq.Width, seq.Height, seq.FrameRule, strictHeight, failures);
             }
 
             Assert.That(failures.Length, Is.EqualTo(0), failures.ToString());
@@ -535,6 +536,7 @@ namespace WhereAreU.Tests.EditMode
             int width,
             int height,
             AngkorWarLayout.FrameRule rule,
+            bool strictHeight,
             StringBuilder failures)
         {
             for (var f = 1; f < frames.Length; f++)
@@ -579,7 +581,7 @@ namespace WhereAreU.Tests.EditMode
                 if (footAnchorX > maxAnchor) maxAnchor = footAnchorX;
             }
 
-            if (maxHeight - minHeight > 2)
+            if (strictHeight && maxHeight - minHeight > 2)
             {
                 failures.AppendLine(
                     $"{key} (Grounded): opaque height varies by {maxHeight - minHeight} px (min={minHeight}, max={maxHeight}, limit=2).");

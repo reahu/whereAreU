@@ -258,8 +258,22 @@ namespace WhereAreU.Editor.Art
                 ApplyChromaKey(buffer, width, height, keyColor);
             }
 
-            var spans = SliceStrip(buffer, width, height, frameCount, entry.slice);
+            var useComponents = string.Equals(entry.slice, "components", StringComparison.OrdinalIgnoreCase);
             var cellBuffers = new FloatPixel[frameCount][];
+            CellSpan[] spans;
+            if (useComponents)
+            {
+                ExtractConnectedComponents(buffer, width, height, frameCount, out spans, out cellBuffers);
+            }
+            else
+            {
+                spans = SliceStrip(buffer, width, height, frameCount, entry.slice);
+                for (var f = 0; f < frameCount; f++)
+                {
+                    cellBuffers[f] = ExtractCell(buffer, width, height, spans[f].StartX, spans[f].Width);
+                }
+            }
+
             var maxOpaqueHeight = 0;
             var maxOpaqueWidth = 0;
             var maxCellWidth = 0;
@@ -267,8 +281,7 @@ namespace WhereAreU.Editor.Art
             for (var f = 0; f < frameCount; f++)
             {
                 var span = spans[f];
-                var cell = ExtractCell(buffer, width, height, span.StartX, span.Width);
-                cellBuffers[f] = cell;
+                var cell = cellBuffers[f];
                 if (span.Width > maxCellWidth)
                 {
                     maxCellWidth = span.Width;
@@ -470,6 +483,115 @@ namespace WhereAreU.Editor.Art
             }
 
             return found.ToArray();
+        }
+
+        private static void ExtractConnectedComponents(
+            FloatPixel[] pixels,
+            int width,
+            int height,
+            int frameCount,
+            out CellSpan[] spans,
+            out FloatPixel[][] cellBuffers)
+        {
+            var labels = new int[width * height];
+            var components = new System.Collections.Generic.List<(int Id, int Count, int MinX, int MaxX, double SumX)>();
+            var queue = new int[width * height];
+            var nextId = 0;
+
+            for (var y = 0; y < height; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    var startIdx = row + x;
+                    if (labels[startIdx] != 0 || pixels[startIdx].A <= 0.01f)
+                    {
+                        continue;
+                    }
+
+                    nextId++;
+                    var head = 0;
+                    var tail = 0;
+                    queue[tail++] = startIdx;
+                    labels[startIdx] = nextId;
+
+                    var count = 0;
+                    var minX = x;
+                    var maxX = x;
+                    double sumX = 0;
+
+                    while (head < tail)
+                    {
+                        var idx = queue[head++];
+                        var cx = idx % width;
+                        var cy = idx / width;
+                        count++;
+                        sumX += cx;
+                        if (cx < minX) minX = cx;
+                        if (cx > maxX) maxX = cx;
+
+                        if (cx > 0)
+                        {
+                            var n = idx - 1;
+                            if (labels[n] == 0 && pixels[n].A > 0.01f) { labels[n] = nextId; queue[tail++] = n; }
+                        }
+                        if (cx + 1 < width)
+                        {
+                            var n = idx + 1;
+                            if (labels[n] == 0 && pixels[n].A > 0.01f) { labels[n] = nextId; queue[tail++] = n; }
+                        }
+                        if (cy > 0)
+                        {
+                            var n = idx - width;
+                            if (labels[n] == 0 && pixels[n].A > 0.01f) { labels[n] = nextId; queue[tail++] = n; }
+                        }
+                        if (cy + 1 < height)
+                        {
+                            var n = idx + width;
+                            if (labels[n] == 0 && pixels[n].A > 0.01f) { labels[n] = nextId; queue[tail++] = n; }
+                        }
+                    }
+
+                    components.Add((nextId, count, minX, maxX, sumX));
+                }
+            }
+
+            if (components.Count < frameCount)
+            {
+                throw new InvalidOperationException(
+                    $"Sprite strip slice='components' found {components.Count} component(s), fewer than frames={frameCount}.");
+            }
+
+            // Pick the largest frameCount components (ignoring any tiny stray dust specks), then order left-to-right.
+            components.Sort((a, b) => b.Count.CompareTo(a.Count));
+            var selected = components.GetRange(0, frameCount);
+            selected.Sort((a, b) => (a.SumX / a.Count).CompareTo(b.SumX / b.Count));
+
+            spans = new CellSpan[frameCount];
+            cellBuffers = new FloatPixel[frameCount][];
+
+            for (var f = 0; f < frameCount; f++)
+            {
+                var comp = selected[f];
+                var cellW = Math.Max(1, comp.MaxX - comp.MinX + 1);
+                spans[f] = new CellSpan(comp.MinX, cellW);
+                var cell = new FloatPixel[cellW * height];
+
+                for (var y = 0; y < height; y++)
+                {
+                    var srcRow = y * width;
+                    var dstRow = y * cellW;
+                    for (var x = comp.MinX; x <= comp.MaxX; x++)
+                    {
+                        if (labels[srcRow + x] == comp.Id)
+                        {
+                            cell[dstRow + (x - comp.MinX)] = pixels[srcRow + x];
+                        }
+                    }
+                }
+
+                cellBuffers[f] = cell;
+            }
         }
 
         private static FloatPixel[] ExtractCell(FloatPixel[] strip, int stripWidth, int height, int startX, int cellWidth)
