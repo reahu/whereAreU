@@ -130,10 +130,10 @@ namespace WhereAreU.Editor.Player
 
         private static readonly SequenceSpec[] s_sequences =
         {
-            new(PlayerClip.Idle, "Idle", 4, 5f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
-            new(PlayerClip.Run, "Run", 6, 10f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
-            new(PlayerClip.Jump, "Jump", 2, 10f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
-            new(PlayerClip.Fall, "Fall", 2, 8f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.Idle, "Idle", 4, 5f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Grounded),
+            new(PlayerClip.Run, "Run", 6, 10f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Grounded),
+            new(PlayerClip.Jump, "Jump", 2, 10f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Free),
+            new(PlayerClip.Fall, "Fall", 2, 8f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Free),
             new(PlayerClip.Attack1, "Attack1", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.Attack2, "Attack2", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.Attack3, "Attack3", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),

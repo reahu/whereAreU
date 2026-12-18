@@ -49,6 +49,7 @@ namespace WhereAreU.Editor.Art
             public string slice;
             public int figureHeight;
             public bool alignFeet;
+            public bool alignAnchor;
         }
 
         private readonly struct CellSpan
@@ -336,6 +337,10 @@ namespace WhereAreU.Editor.Art
                 var sh = scaledHeights[f];
 
                 var placeX = Mathf.RoundToInt(targetAnchorColumn - anchorOffsetFromCellCenter - sw * 0.5f);
+                if (entry.alignAnchor && TryComputeFootMetrics(qPixels, sw, sh, out _, out var frameAnchorX))
+                {
+                    placeX = Mathf.RoundToInt(targetAnchorColumn - frameAnchorX);
+                }
                 int placeY;
                 if (entry.alignFeet)
                 {

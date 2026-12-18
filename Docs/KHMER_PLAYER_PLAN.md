@@ -178,5 +178,5 @@ Commit:          <hash> <message>
 
 - [x] Phase A: Decisions, layout, placeholders, runtime wiring
 - [x] Phase B: Identity still & hero palette
-- [ ] Phase C: Animation strips (Idle, Run, Jump, Fall)
+- [x] Phase C: Animation strips (Idle, Run, Jump, Fall)
 - [ ] Phase D: Polish & docs
