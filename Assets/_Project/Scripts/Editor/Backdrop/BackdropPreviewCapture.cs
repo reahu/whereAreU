@@ -40,6 +40,7 @@ namespace WhereAreU.Editor.Backdrop
             var success = false;
             try
             {
+                UnitContactSheet.Write();
                 CaptureAll();
                 success = true;
             }

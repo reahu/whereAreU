@@ -30,11 +30,11 @@ namespace WhereAreU.Editor.Art
         [Serializable]
         private sealed class ManifestFile
         {
-            public ManifestEntry[] entries;
+            public Entry[] entries;
         }
 
         [Serializable]
-        private sealed class ManifestEntry
+        public sealed class Entry
         {
             public string source;
             public string target;
@@ -44,6 +44,22 @@ namespace WhereAreU.Editor.Art
             public float alphaThreshold = 0.5f;
             public bool seamless;
             public bool dither;
+            public int frames;
+            public string slice;
+            public int figureHeight;
+            public bool alignFeet;
+        }
+
+        private readonly struct CellSpan
+        {
+            public int StartX { get; }
+            public int Width { get; }
+
+            public CellSpan(int startX, int width)
+            {
+                StartX = startX;
+                Width = width;
+            }
         }
 
         private struct FloatPixel
@@ -120,21 +136,461 @@ namespace WhereAreU.Editor.Art
                         sourceFullPath);
                 }
 
-                var targetFullPath = Path.Combine(projectRoot, entry.target);
-                var targetDir = Path.GetDirectoryName(targetFullPath);
-                if (!string.IsNullOrEmpty(targetDir) && !Directory.Exists(targetDir))
+                if (entry.frames > 1)
                 {
-                    Directory.CreateDirectory(targetDir);
-                }
+                    if (!entry.target.Contains("{NN}", StringComparison.Ordinal))
+                    {
+                        throw new InvalidOperationException(
+                            $"Manifest strip entry {i} ('{entry.target}') has frames={entry.frames} but target does not contain '{{NN}}'.");
+                    }
 
-                var pngBytes = ProcessEntry(sourceFullPath, entry, palette);
-                // Overwrite PNG bytes in place so .meta GUIDs never change (Rule 6).
-                File.WriteAllBytes(targetFullPath, pngBytes);
-                convertedCount++;
+                    var framePngs = ProcessStripEntry(sourceFullPath, entry, palette);
+                    for (var f = 0; f < framePngs.Length; f++)
+                    {
+                        var frameTarget = entry.target.Replace("{NN}", (f + 1).ToString("D2", CultureInfo.InvariantCulture));
+                        var targetFullPath = Path.Combine(projectRoot, frameTarget);
+                        var targetDir = Path.GetDirectoryName(targetFullPath);
+                        if (!string.IsNullOrEmpty(targetDir) && !Directory.Exists(targetDir))
+                        {
+                            Directory.CreateDirectory(targetDir);
+                        }
+
+                        // Overwrite PNG bytes in place so .meta GUIDs never change (Rule 6).
+                        File.WriteAllBytes(targetFullPath, framePngs[f]);
+                        convertedCount++;
+                    }
+                }
+                else
+                {
+                    var targetFullPath = Path.Combine(projectRoot, entry.target);
+                    var targetDir = Path.GetDirectoryName(targetFullPath);
+                    if (!string.IsNullOrEmpty(targetDir) && !Directory.Exists(targetDir))
+                    {
+                        Directory.CreateDirectory(targetDir);
+                    }
+
+                    var pngBytes = ProcessEntry(sourceFullPath, entry, palette);
+                    // Overwrite PNG bytes in place so .meta GUIDs never change (Rule 6).
+                    File.WriteAllBytes(targetFullPath, pngBytes);
+                    convertedCount++;
+                }
             }
 
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             Log.Info($"[PixelArtConverter] Converted {convertedCount} asset(s) from '{ManifestRelativePath}'.");
+        }
+
+        /// <summary>
+        /// Pure sprite-strip conversion entry point: chroma-keys, slices horizontal poses, applies
+        /// one uniform scale and one horizontal anchor offset across the whole strip, optionally
+        /// aligns feet to row 0, thresholds alpha to 0/255, and quantises to the locked palette.
+        /// </summary>
+        public static Color32[][] ConvertStrip(
+            Color32[] pixels,
+            int width,
+            int height,
+            Entry entry,
+            Color32[] palette)
+        {
+            if (pixels == null) throw new ArgumentNullException(nameof(pixels));
+            if (entry == null) throw new ArgumentNullException(nameof(entry));
+            if (palette == null || palette.Length == 0) throw new ArgumentException("Palette cannot be empty.", nameof(palette));
+            if (width <= 0 || height <= 0 || pixels.Length != width * height)
+            {
+                throw new ArgumentException("Pixel buffer dimensions do not match width x height.", nameof(pixels));
+            }
+
+            var frameCount = entry.frames > 0 ? entry.frames : 1;
+            if (entry.width <= 0 || entry.height <= 0)
+            {
+                throw new ArgumentException("Entry target width and height must be positive.", nameof(entry));
+            }
+
+            var buffer = ToFloatPixels(pixels);
+            if (TryParseHexColor(entry.keyColor, out var keyColor))
+            {
+                ApplyChromaKey(buffer, width, height, keyColor);
+            }
+
+            var spans = SliceStrip(buffer, width, height, frameCount, entry.slice);
+            var cellBuffers = new FloatPixel[frameCount][];
+            var maxOpaqueHeight = 0;
+            var maxOpaqueWidth = 0;
+            var maxCellWidth = 0;
+
+            for (var f = 0; f < frameCount; f++)
+            {
+                var span = spans[f];
+                var cell = ExtractCell(buffer, width, height, span.StartX, span.Width);
+                cellBuffers[f] = cell;
+                if (span.Width > maxCellWidth)
+                {
+                    maxCellWidth = span.Width;
+                }
+
+                if (TryFindOpaqueBounds(cell, span.Width, height, 0.01f, out var minX, out var maxX, out var minY, out var maxY))
+                {
+                    var h = maxY - minY + 1;
+                    var w = maxX - minX + 1;
+                    if (h > maxOpaqueHeight) maxOpaqueHeight = h;
+                    if (w > maxOpaqueWidth) maxOpaqueWidth = w;
+                }
+            }
+
+            // Compute ONE uniform scale for the entire strip so the figure never pulses between frames.
+            float scale;
+            if (entry.figureHeight > 0 && maxOpaqueHeight > 0)
+            {
+                scale = entry.figureHeight / (float)maxOpaqueHeight;
+                if (maxOpaqueWidth * scale > entry.width)
+                {
+                    scale = entry.width / (float)maxOpaqueWidth;
+                }
+            }
+            else if (maxOpaqueHeight > 0 && maxOpaqueWidth > 0)
+            {
+                scale = Math.Min(entry.width / (float)maxOpaqueWidth, entry.height / (float)maxOpaqueHeight);
+            }
+            else
+            {
+                scale = Math.Min(entry.width / (float)Math.Max(1, maxCellWidth), entry.height / (float)height);
+            }
+
+            var threshold = entry.alphaThreshold <= 0f ? 0.5f : entry.alphaThreshold;
+            var quantisedCells = new Color32[frameCount][];
+            var scaledWidths = new int[frameCount];
+            var scaledHeights = new int[frameCount];
+
+            for (var f = 0; f < frameCount; f++)
+            {
+                var cellW = spans[f].Width;
+                var scaledW = Math.Max(1, Mathf.RoundToInt(cellW * scale));
+                var scaledH = Math.Max(1, Mathf.RoundToInt(height * scale));
+                scaledWidths[f] = scaledW;
+                scaledHeights[f] = scaledH;
+
+                var resized = DownscaleAreaAverage(cellBuffers[f], cellW, height, scaledW, scaledH);
+                quantisedCells[f] = QuantiseToPalette(resized, scaledW, scaledH, threshold, entry.dither, palette);
+            }
+
+            // Compute ONE horizontal offset for the whole strip from frame 0's foot anchor -> column width / 2.
+            var targetAnchorColumn = entry.width / 2;
+            var anchorOffsetFromCellCenter = 0f;
+            var frame0MinY = 0;
+            if (TryComputeFootMetrics(quantisedCells[0], scaledWidths[0], scaledHeights[0], out var f0MinY, out var f0AnchorX))
+            {
+                frame0MinY = f0MinY;
+                anchorOffsetFromCellCenter = f0AnchorX - scaledWidths[0] * 0.5f;
+            }
+
+            var results = new Color32[frameCount][];
+            for (var f = 0; f < frameCount; f++)
+            {
+                var qPixels = quantisedCells[f];
+                var sw = scaledWidths[f];
+                var sh = scaledHeights[f];
+
+                var placeX = Mathf.RoundToInt(targetAnchorColumn - anchorOffsetFromCellCenter - sw * 0.5f);
+                int placeY;
+                if (entry.alignFeet)
+                {
+                    placeY = TryFindLowestOpaqueRow(qPixels, sw, sh, out var minY) ? -minY : 0;
+                }
+                else
+                {
+                    placeY = -frame0MinY;
+                    if (TryFindLowestOpaqueRow(qPixels, sw, sh, out var minY) && minY + placeY < 0)
+                    {
+                        placeY = -minY;
+                    }
+                }
+
+                var frameOut = new Color32[entry.width * entry.height];
+                for (var sy = 0; sy < sh; sy++)
+                {
+                    var dy = sy + placeY;
+                    if (dy < 0 || dy >= entry.height)
+                    {
+                        continue;
+                    }
+
+                    var srcRow = sy * sw;
+                    var dstRow = dy * entry.width;
+                    for (var sx = 0; sx < sw; sx++)
+                    {
+                        var dx = sx + placeX;
+                        if (dx < 0 || dx >= entry.width)
+                        {
+                            continue;
+                        }
+
+                        var c = qPixels[srcRow + sx];
+                        if (c.a == 255)
+                        {
+                            frameOut[dstRow + dx] = c;
+                        }
+                    }
+                }
+
+                results[f] = frameOut;
+            }
+
+            return results;
+        }
+
+        private static byte[][] ProcessStripEntry(string sourceFullPath, Entry entry, Color32[] palette)
+        {
+            var srcBytes = File.ReadAllBytes(sourceFullPath);
+            var srcTex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
+            try
+            {
+                if (!srcTex.LoadImage(srcBytes, markNonReadable: false))
+                {
+                    throw new InvalidOperationException($"Failed to decode source image '{sourceFullPath}'.");
+                }
+
+                var frames = ConvertStrip(srcTex.GetPixels32(), srcTex.width, srcTex.height, entry, palette);
+                var encoded = new byte[frames.Length][];
+                for (var f = 0; f < frames.Length; f++)
+                {
+                    encoded[f] = EncodePixelsToPng(frames[f], entry.width, entry.height);
+                }
+
+                return encoded;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(srcTex);
+            }
+        }
+
+        private static CellSpan[] SliceStrip(FloatPixel[] pixels, int width, int height, int frameCount, string sliceMode)
+        {
+            var useGaps = string.Equals(sliceMode, "gaps", StringComparison.OrdinalIgnoreCase);
+            if (!useGaps)
+            {
+                var spans = new CellSpan[frameCount];
+                for (var i = 0; i < frameCount; i++)
+                {
+                    var x0 = (int)Math.Round(i * (width / (double)frameCount));
+                    var x1 = (int)Math.Round((i + 1) * (width / (double)frameCount));
+                    spans[i] = new CellSpan(x0, Math.Max(1, x1 - x0));
+                }
+
+                return spans;
+            }
+
+            var found = new System.Collections.Generic.List<CellSpan>(frameCount + 2);
+            var inRun = false;
+            var runStart = 0;
+
+            for (var x = 0; x < width; x++)
+            {
+                var hasOpaque = false;
+                for (var y = 0; y < height; y++)
+                {
+                    if (pixels[y * width + x].A > 0.01f)
+                    {
+                        hasOpaque = true;
+                        break;
+                    }
+                }
+
+                if (hasOpaque && !inRun)
+                {
+                    inRun = true;
+                    runStart = x;
+                }
+                else if (!hasOpaque && inRun)
+                {
+                    inRun = false;
+                    found.Add(new CellSpan(runStart, x - runStart));
+                }
+            }
+
+            if (inRun)
+            {
+                found.Add(new CellSpan(runStart, width - runStart));
+            }
+
+            if (found.Count != frameCount)
+            {
+                throw new InvalidOperationException(
+                    $"Sprite strip slice='gaps' found {found.Count} pose region(s), but entry specifies frames={frameCount}.");
+            }
+
+            return found.ToArray();
+        }
+
+        private static FloatPixel[] ExtractCell(FloatPixel[] strip, int stripWidth, int height, int startX, int cellWidth)
+        {
+            var cell = new FloatPixel[cellWidth * height];
+            for (var y = 0; y < height; y++)
+            {
+                var srcRow = y * stripWidth + startX;
+                var dstRow = y * cellWidth;
+                Array.Copy(strip, srcRow, cell, dstRow, cellWidth);
+            }
+
+            return cell;
+        }
+
+        private static bool TryFindOpaqueBounds(
+            FloatPixel[] pixels,
+            int width,
+            int height,
+            float alphaThreshold,
+            out int minX,
+            out int maxX,
+            out int minY,
+            out int maxY)
+        {
+            minX = int.MaxValue;
+            maxX = int.MinValue;
+            minY = int.MaxValue;
+            maxY = int.MinValue;
+
+            for (var y = 0; y < height; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    if (pixels[row + x].A >= alphaThreshold)
+                    {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            return minX <= maxX;
+        }
+
+        private static bool TryFindLowestOpaqueRow(Color32[] pixels, int width, int height, out int minY)
+        {
+            for (var y = 0; y < height; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    if (pixels[row + x].a == 255)
+                    {
+                        minY = y;
+                        return true;
+                    }
+                }
+            }
+
+            minY = 0;
+            return false;
+        }
+
+        private static bool TryComputeFootMetrics(
+            Color32[] pixels,
+            int width,
+            int height,
+            out int minY,
+            out float footAnchorX)
+        {
+            if (!TryFindLowestOpaqueRow(pixels, width, height, out minY))
+            {
+                footAnchorX = width * 0.5f;
+                return false;
+            }
+
+            var endY = Math.Min(height - 1, minY + 3);
+            var sumX = 0L;
+            var count = 0;
+            for (var y = minY; y <= endY; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    if (pixels[row + x].a == 255)
+                    {
+                        sumX += x;
+                        count++;
+                    }
+                }
+            }
+
+            footAnchorX = count > 0 ? sumX / (float)count : width * 0.5f;
+            return true;
+        }
+
+        private static FloatPixel[] ToFloatPixels(Color32[] rawPixels)
+        {
+            var buffer = new FloatPixel[rawPixels.Length];
+            for (var i = 0; i < rawPixels.Length; i++)
+            {
+                var p = rawPixels[i];
+                buffer[i] = new FloatPixel
+                {
+                    R = p.r,
+                    G = p.g,
+                    B = p.b,
+                    A = p.a / 255f,
+                };
+            }
+
+            return buffer;
+        }
+
+        private static Color32[] QuantiseToPalette(
+            FloatPixel[] resized,
+            int width,
+            int height,
+            float threshold,
+            bool dither,
+            Color32[] palette)
+        {
+            var outPixels = new Color32[width * height];
+            for (var y = 0; y < height; y++)
+            {
+                var row = y * width;
+                for (var x = 0; x < width; x++)
+                {
+                    var fp = resized[row + x];
+                    if (fp.A < threshold)
+                    {
+                        outPixels[row + x] = new Color32(0, 0, 0, 0);
+                        continue;
+                    }
+
+                    var r = fp.R;
+                    var g = fp.G;
+                    var b = fp.B;
+
+                    if (dither)
+                    {
+                        var bayer = s_bayer4x4[(y & 3) * 4 + (x & 3)] * BayerDitherSpread;
+                        r = Mathf.Clamp(r + bayer, 0f, 255f);
+                        g = Mathf.Clamp(g + bayer, 0f, 255f);
+                        b = Mathf.Clamp(b + bayer, 0f, 255f);
+                    }
+
+                    outPixels[row + x] = FindNearestPaletteColor(r, g, b, palette);
+                }
+            }
+
+            return outPixels;
+        }
+
+        private static byte[] EncodePixelsToPng(Color32[] pixels, int width, int height)
+        {
+            var outTex = new Texture2D(width, height, TextureFormat.RGBA32, mipChain: false);
+            try
+            {
+                outTex.SetPixels32(pixels);
+                outTex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
+                return outTex.EncodeToPNG();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(outTex);
+            }
         }
 
         private static string ResolveSourcePath(string projectRoot, string sourcePath)
@@ -153,7 +609,7 @@ namespace WhereAreU.Editor.Art
             return Path.Combine(projectRoot, sourcePath);
         }
 
-        private static byte[] ProcessEntry(string sourceFullPath, ManifestEntry entry, Color32[] palette)
+        private static byte[] ProcessEntry(string sourceFullPath, Entry entry, Color32[] palette)
         {
             var srcBytes = File.ReadAllBytes(sourceFullPath);
             var srcTex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
@@ -166,20 +622,7 @@ namespace WhereAreU.Editor.Art
 
                 var srcW = srcTex.width;
                 var srcH = srcTex.height;
-                var rawPixels = srcTex.GetPixels32();
-                var buffer = new FloatPixel[srcW * srcH];
-
-                for (var i = 0; i < rawPixels.Length; i++)
-                {
-                    var p = rawPixels[i];
-                    buffer[i] = new FloatPixel
-                    {
-                        R = p.r,
-                        G = p.g,
-                        B = p.b,
-                        A = p.a / 255f,
-                    };
-                }
+                var buffer = ToFloatPixels(srcTex.GetPixels32());
 
                 // Step 1: Key colour removal (flat #FF00FF chroma key + magenta fringe cleanup).
                 if (TryParseHexColor(entry.keyColor, out var keyColor))
@@ -200,47 +643,8 @@ namespace WhereAreU.Editor.Art
 
                 // Step 4 & 5: Binary alpha threshold (0 or 255) + redmean palette quantisation (+ optional Bayer dither).
                 var threshold = entry.alphaThreshold <= 0f ? 0.5f : entry.alphaThreshold;
-                var outPixels = new Color32[entry.width * entry.height];
-
-                for (var y = 0; y < entry.height; y++)
-                {
-                    var row = y * entry.width;
-                    for (var x = 0; x < entry.width; x++)
-                    {
-                        var fp = resized[row + x];
-                        if (fp.A < threshold)
-                        {
-                            outPixels[row + x] = new Color32(0, 0, 0, 0);
-                            continue;
-                        }
-
-                        var r = fp.R;
-                        var g = fp.G;
-                        var b = fp.B;
-
-                        if (entry.dither)
-                        {
-                            var bayer = s_bayer4x4[(y & 3) * 4 + (x & 3)] * BayerDitherSpread;
-                            r = Mathf.Clamp(r + bayer, 0f, 255f);
-                            g = Mathf.Clamp(g + bayer, 0f, 255f);
-                            b = Mathf.Clamp(b + bayer, 0f, 255f);
-                        }
-
-                        outPixels[row + x] = FindNearestPaletteColor(r, g, b, palette);
-                    }
-                }
-
-                var outTex = new Texture2D(entry.width, entry.height, TextureFormat.RGBA32, mipChain: false);
-                try
-                {
-                    outTex.SetPixels32(outPixels);
-                    outTex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
-                    return outTex.EncodeToPNG();
-                }
-                finally
-                {
-                    UnityEngine.Object.DestroyImmediate(outTex);
-                }
+                var outPixels = QuantiseToPalette(resized, entry.width, entry.height, threshold, entry.dither, palette);
+                return EncodePixelsToPng(outPixels, entry.width, entry.height);
             }
             finally
             {
