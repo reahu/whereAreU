@@ -509,6 +509,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 509447481116636656, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: field of view
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 509447481116636656, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: far clip plane
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 509447481116636656, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: near clip plane
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 509447481116636656, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: orthographic size
+      value: 4.5234375
+      objectReference: {fileID: 0}
     - target: {fileID: 2367755168698929702, guid: 319ab3b650f11d5468410730c616547b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -548,6 +564,14 @@ PrefabInstance:
     - target: {fileID: 2367755168698929702, guid: 319ab3b650f11d5468410730c616547b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5460935964528802606, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5460935964528802606, guid: 319ab3b650f11d5468410730c616547b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.6250024
       objectReference: {fileID: 0}
     - target: {fileID: 6534091396717093329, guid: 319ab3b650f11d5468410730c616547b, type: 3}
       propertyPath: BoundingShape2D
@@ -1554,7 +1578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8453022723375993061, guid: 9db13e592f51cfa4ba58b001338480df, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 3.62
       objectReference: {fileID: 0}
     - target: {fileID: 8453022723375993061, guid: 9db13e592f51cfa4ba58b001338480df, type: 3}
       propertyPath: m_LocalPosition.z
