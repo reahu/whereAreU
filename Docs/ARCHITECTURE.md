@@ -237,3 +237,71 @@ Archers use `VolleyArcher`, which reads the burst time and loop duration from `A
 #### Deterministic Seed
 
 `BattleLineDirector._seed` (default `1431`) seeds an instance-owned `BattleRandom` (xorshift32) inside `BattleSim` — `UnityEngine.Random` is never used. The same seed replays identical attack timings, kill outcomes, and reinforcement spawn jitter across PlayMode runs, `BackdropPreviewCapture` strips, and `BattleSimTests`. Change `_seed` on the prefab Inspector to vary the battle choreography while staying repeatable.
+
+---
+
+## 8. Khmer Player Character & Art Pipeline
+
+`Assets/_Project/Prefabs/Characters/PF_Player.prefab` separates physics (root `Rigidbody2D` + `0.8 × 1.0` `CapsuleCollider2D`, layer `Player`) from visuals (`Visual` child at local `(0, -0.5, 0)` sitting flush on the capsule's bottom contact point, plus `Visual/SlashFx` on sorting layer `Effects`).
+
+- **Palette & Import Rules:** All player sprites under `Assets/_Project/Art/Sprites/Player/`, props under `Art/Sprites/Props/`, and combat VFX under `Art/VFX/Player/` use `64 PPU`, `Point` filter, uncompressed, no mipmaps, `FullRect` mesh, binary alpha (`0` or `255`), and strictly the 40-colour palette in `ArtSource/Player/palette.hex` (the 32 Angkor War colours plus 8 bright Khmer hero accents). `SpriteImportDefaults` applies `BottomCenter` pivot for player/prop/slash/dust sprites and `Center` pivot for hit sparks and thrown knives on first import.
+- **Zero-GC Sprite-Clip Driver (`PlayerAnimator`):** Stores every sequence in a single serialized `ClipEntry[]` table indexed by `PlayerClip` (`Idle`, `Run`, `Jump`, `Fall`, `Attack1`, `Attack2`, `Attack3`, `AirAttack`, `Dodge`, `SkillLunge`, `SkillThrow`), built into an O(1) array in `Awake()`. Updates `SpriteRenderer.sprite` and `flipX` only when they change (0 B GC/frame). Optional Unity `Animator` parameter forwarding remains supported.
+- **Conversion & Audit:** Raw horizontal strips live in `ArtSource/Player/` (referencing `src_player_khmer_idle.png`) and are described in `ArtSource/Player/manifest.json` (`slice`: `"grid"`, `"gaps"`, or `"components"`, optional `alignFeet` and `alignAnchor`). Run **Tools ▸ Where Are U ▸ Convert Khmer Player Pixel Art** (`PixelArtConverter.RunBatchPlayer`) to overwrite target PNGs in place without touching `.meta` GUIDs. `PlayerArtAndPrefabTests` verifies dimensions, binary alpha, palette lock, import defaults, `FrameRule` (`Grounded` / `Free`), and prefab wiring. `PlayerContactSheet.Write()` (also invoked by `Tools/verify.ps1 -Preview`) writes 4× + 40% onion-skin sheets to `Logs/preview/player/<State>.png`, adding 1 px red hitbox outlines on attack hit frames and a 50% slash-FX row.
+
+---
+
+## 9. Player Actions and Skills
+
+Combat and movement actions live under `WhereAreU.Gameplay.Player` (`PlayerActionLogic`, `PlayerActions`, `PlayerCombatConfig`, `PlayerFx`, `PlayerSkills`) and `WhereAreU.Gameplay.Combat` (`HitInfo`, `IDamageable`, `Health`, `TrainingDummy`, `OneShotSpriteFx`, `ThrownKnife`).
+
+### Action Table, Three Phases & Cancel Rules
+
+`PlayerActionLogic` is the single deterministic, plain-C# arbiter (no `UnityEngine.Object`, stepped at fixed `dt`). Every action runs through three timed phases — **Startup → Active → Recovery** — configured in `PlayerCombatConfig_Default.asset` and the skill `ScriptableObject` assets (logic never depends on art frame counts).
+
+| Action | Trigger | Startup / Active / Recovery (s) | Movement & Defence | Notes |
+|---|---|---|---|---|
+| `Attack` step 1 (Rising Slash) | `J` / LMB / Enter / West (grounded) | `0.07 / 0.07 / 0.14` | Stop; `2 u/s` forward during Active | `1 dmg`, `2 u/s` kb, `0.05 s` hitstop |
+| `Attack` step 2 (Back-Slash) | Chained from step 1 | `0.07 / 0.07 / 0.14` | Stop; `2 u/s` forward during Active | `1 dmg`, `2 u/s` kb, `0.05 s` hitstop |
+| `Attack` step 3 (Overhead Finisher) | Chained from step 2 | `0.10 / 0.10 / 0.20` | Stop; `3 u/s` forward during Active | `2 dmg`, `6 u/s` kb, `0.08 s` hitstop |
+| `AirAttack` | Attack while airborne | `0.06 / 0.06 / 0.12` | Normal air control & gravity | `1 dmg`, `2 u/s` kb, `0.04 s` hitstop; landing cancels immediately |
+| `Dodge` (Dash) | `K` / RB | `0.03 / 0.12 / 0.03` | `14 u/s` horizontal, gravity off, invulnerable all 3 phases | `0.35 s` cooldown after end; 1 air dash per jump; end clamps X to `MaxSpeed` |
+| `Skill` slot 0 (`Lunge Strike`) | `U` / RMB / RT | `0.08 / 0.20 / 0.12` | Coil, then `15 u/s` thrust, gravity off, invulnerable during Active | Swept `OverlapBox` (`2 dmg`, `6 u/s` kb), `3.0 s` cooldown, once per airtime |
+| `Skill` slot 1 (`Throwing Knife`) | `I` / LT | `0.10 / 0.04 / 0.16` | Still on ground; air control kept airborne | Pooled raycast knife (`16 u/s`, `10 u`, `1 dmg`), `1.2 s` cooldown |
+
+- **Input buffer:** A single newest press that cannot start immediately is buffered for `0.15 s` (`_inputBufferSeconds`) and fires the moment an allowed window opens. Refusals while idle (cooldown or airtime limit) are not buffered.
+- **Cancels & chaining:**
+  - A buffered Attack during Attack 1 or 2 skips recovery and chains immediately on the step Active ends. Combo resets to step 1 after Attack 3 or `0.30 s` idle after recovery.
+  - Attack recovery can be cancelled into the next attack (steps 1–2 only), `Dodge`, a `Skill`, or `Jump`.
+  - `Dodge` and `Skill` cannot be cancelled. Nothing cancels Startup or Active.
+  - Facing turns to held move input when an action starts and stays locked until the action ends.
+- **Motor constraints & pause:** `PlayerActions` (`[DefaultExecutionOrder(-10)]`, wrapped in `ProfilerMarker("Player.Actions")`) applies `MotorConstraints` to `PlayerMotor2D` each `FixedUpdate`. When idle (`MotorConstraints.None`), `PlayerMotor2D` runs unchanged. Because actions tick in `FixedUpdate` without touching `Time.timeScale`, `GameFlow` pausing freezes actions cleanly.
+
+### Hit Model & Pooling
+
+- `HitInfo` (readonly struct: `Damage`, `Knockback`, `HitStopSeconds`, `SwingId`) is delivered through `IDamageable.ReceiveHit(in HitInfo)` (implemented by `Health`).
+- **One hit per target per swing:** Each swing increments an instance-owned `SwingId` and tracks hit `IDamageable` targets in a fixed `IDamageable[8]` array. Queries use reused `List<Collider2D>` / `List<RaycastHit2D>` buffers on `Layers.Enemy` (index 10, triggers included).
+- **Local hitstop:** Landing a hit freezes only `PlayerActionLogic`'s own timeline for `HitStopSeconds` (never `Time.timeScale`), holding the strike pose while spawning a pooled hit spark (`PlayerFx`, 4 sparks + 2 dash dust) at `Collider2D.ClosestPoint` and playing an optional `SoundDefinition` via `IAudioService`.
+- **Zero runtime allocation:** Hit sparks, dash dust, and the 3 `PF_ThrownKnife` projectiles (`PlayerSkills`) are instantiated at scene root in `Awake()` and destroyed in `OnDestroy()`.
+- **Skill HUD decoupling:** `PlayerSkills` implements `WhereAreU.Core.Player.IPlayerSkillReadout` and registers with `Services` in `OnEnable` / `OnDisable`. `HudScreen` polls via a single `schedule.Execute(...).Every(50)` item (paused when hidden) and updates cooldown overlay heights only when changed by `> 0.01`.
+
+### How Art Maps to Phases (`PlayerAnimMath.PhasedFrame`)
+
+Whenever `PlayerActions.CurrentAction != PlayerAction.None`, `PlayerAnimator` ignores fps timers and selects the clip frame purely from phase progress:
+
+- **Startup** → frame `0` (wind-up)
+- **Active** → frame `1` (strike / release frame; local hitstop holds this frame automatically)
+- **Recovery** → remaining frames (`2 .. frameCount - 1`) split evenly across `phaseDuration` and clamped at the last frame.
+
+Retiming any window in `PlayerCombatConfig` or a skill asset never desyncs art, and changing art frame counts never alters gameplay timing.
+
+### Add an Attack Step
+
+1. Add an `AttackSpec` field to `PlayerCombatConfig` (clamped in `OnValidate()`), expose it in `GetAttackSpec(int step)`, and add its `ActionTiming` to `PlayerActionLogic.Config` and `PlayerActionLogic` chain limit.
+2. Append a new `PlayerClip` enum value, add its `SequenceSpec` (`96 × 64` px) to `PlayerArtLayout.s_sequences`, and map the step in `PlayerAnimator.ResolveActionClip()` and `PlayerFx.GetSlashFrames()`.
+3. Add its derived fallback shift in `PlayerPlaceholderGenerator` and optional slash FX, then run **Tools ▸ Where Are U ▸ Run Project Setup** (or `Tools/verify.ps1 -Preview`).
+
+### Add a Skill
+
+1. Create a subclass of `PlayerSkillDefinition` under `Assets/_Project/Scripts/Runtime/Gameplay/Player/Skills/` with `[CreateAssetMenu]`, default timings, and a nested `ISkillRunner` (`Begin`, `FixedTick`, `End`) returned by `CreateRunner(SkillContext)` (called once in `Awake()`). Never manage cooldowns or phase durations inside the runner — `PlayerActionLogic` owns them.
+2. Append its `PlayerClip` value and `SequenceSpec` in `PlayerArtLayout` (or reuse an existing clip).
+3. Create its `.asset` under `Assets/_Project/Data/Config/Skills/` (or ensure it in `ProjectSetup.EnsureSkillAssets`) and assign it to a slot on `PF_Player`'s `PlayerSkills` component. `IPlayerSkillReadout` and `HudScreen` pick up the new name and cooldown automatically.

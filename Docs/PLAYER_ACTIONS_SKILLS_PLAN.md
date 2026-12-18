@@ -609,4 +609,4 @@ Commit:          <hash> <message>
 - [x] Phase B: Attacks and dodge in game
 - [x] Phase C: Skills and HUD
 - [x] Phase D: Action and skill art (D1 / D2 / D3)
-- [ ] Phase E: Tune, performance, docs
+- [x] Phase E: Tune, performance, docs
