@@ -177,6 +177,6 @@ Commit:          <hash> <message>
 ## 8. Progress
 
 - [x] Phase A: Decisions, layout, placeholders, runtime wiring
-- [ ] Phase B: Identity still & hero palette
+- [x] Phase B: Identity still & hero palette
 - [ ] Phase C: Animation strips (Idle, Run, Jump, Fall)
 - [ ] Phase D: Polish & docs
