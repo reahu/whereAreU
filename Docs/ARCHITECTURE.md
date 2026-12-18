@@ -92,6 +92,7 @@ stateDiagram-v2
 ## 4. Gameplay & Art Defaults
 
 - **Camera view (D1):** Side-view platformer. `PlayerConfig` derives `Gravity`, `JumpVelocity`, and `GravityScale` from `JumpHeight` and `TimeToApex`. `PlayerMotor2D` processes all physics in `FixedUpdate` via `Rigidbody2D.linearVelocity`, with coyote time (`0.1 s`), jump buffer (`0.1 s`), jump cut on release, and `IsTouching(ContactFilter2D)` ground checks filtered to layer `World` (`45°–135°`).
+- **Main character:** The playable protagonist (`Assets/_Project/Prefabs/Characters/PF_Player.prefab`, sorting layer `Characters`) is **Khmer** (set during the 15th-century Angkor War). Visual design keeps the player unmistakably readable and higher-contrast than the compressed dawn backdrop and distant armies (see `Docs/KHMER_PLAYER_PLAN.md`).
 - **Art style (D2):** Pixel art at **64 PPU**, reference resolution **1280×720** (`PF_CameraRig` uses URP `PixelPerfectCamera` + `CinemachinePixelPerfect` + `CinemachinePositionComposer` + `CinemachineConfiner2D`).
 - **Sprite import defaults:** `SpriteImportDefaults` (`AssetPostprocessor`) configures textures placed under `Assets/_Project/Art/` **on first import only** (`Sprite`, `64 PPU`, mipmaps off, `Point` filter, uncompressed).
 - **Interaction:** `Interactor2D` queries `Physics2D.OverlapCircle` on `Layers.Interactable` in `FixedUpdate` using a reused `List<Collider2D>` and raises `InteractionTargetChanged` only when the closest `IInteractable` changes.
