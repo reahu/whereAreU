@@ -465,7 +465,7 @@ Commit:          <hash> <message>
 ## 10. Progress
 
 - [x] Phase A: Spec, layout, derived frames
-- [ ] Phase B: Combat runtime
+- [x] Phase B: Combat runtime
 - [ ] Phase C: Frame pipeline
 - [ ] Phase D: Real frames (D1 / D2 / D3 / D4 if K5)
 - [ ] Phase E: Tune, performance, docs

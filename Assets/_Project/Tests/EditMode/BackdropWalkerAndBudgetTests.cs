@@ -110,5 +110,52 @@ namespace WhereAreU.Tests.EditMode
                 }
             }
         }
+
+        [Test]
+        public void BackdropPrefab_EnforcesRule9SingleDriverAndCompleteCombatWiring()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AngkorWarLayout.PrefabAssetPath);
+            Assert.That(prefab != null, Is.True, $"Missing backdrop prefab at {AngkorWarLayout.PrefabAssetPath}.");
+
+            var battleLine = prefab.transform.Find("BattleLine");
+            Assert.That(battleLine != null, Is.True, "PF_Backdrop_AngkorWar must contain a BattleLine child.");
+            Assert.That(
+                battleLine.GetComponent<BattleLineDirector>() != null,
+                Is.True,
+                "BattleLine must have a BattleLineDirector component.");
+
+            var soldiers = prefab.GetComponentsInChildren<BattleSoldier>(includeInactive: true);
+            Assert.That(soldiers.Length, Is.EqualTo(8), "Expected 8 melee soldiers (4 per side) for K2 default.");
+            for (var i = 0; i < soldiers.Length; i++)
+            {
+                var s = soldiers[i];
+                Assert.That(s.GetComponent<SpriteFlipbook>() == null, Is.True, $"Rule 9: '{s.name}' has both BattleSoldier and SpriteFlipbook.");
+                Assert.That(s.GetComponent<BackdropWalker>() == null, Is.True, $"Rule 9: '{s.name}' has both BattleSoldier and BackdropWalker.");
+                AssertClipComplete(s.name, "Ready", s.ReadyFrames);
+                AssertClipComplete(s.name, "Walk", s.WalkFrames);
+                AssertClipComplete(s.name, "Attack", s.AttackFrames);
+                AssertClipComplete(s.name, "Die", s.DieFrames);
+            }
+
+            var archers = prefab.GetComponentsInChildren<VolleyArcher>(includeInactive: true);
+            Assert.That(archers.Length, Is.EqualTo(6), "Expected 6 VolleyArcher components (3 per side).");
+            for (var i = 0; i < archers.Length; i++)
+            {
+                var a = archers[i];
+                Assert.That(a.GetComponent<SpriteFlipbook>() == null, Is.True, $"Rule 9: '{a.name}' has both VolleyArcher and SpriteFlipbook.");
+                Assert.That(a.GetComponent<BackdropWalker>() == null, Is.True, $"Rule 9: '{a.name}' has both VolleyArcher and BackdropWalker.");
+                Assert.That(a.Volley != null, Is.True, $"VolleyArcher '{a.name}' is missing its arrow volley ParticleSystem.");
+                AssertClipComplete(a.name, "Shoot", a.Frames);
+            }
+        }
+
+        private static void AssertClipComplete(string objectName, string clipName, Sprite[] frames)
+        {
+            Assert.That(frames != null && frames.Length > 0, Is.True, $"'{objectName}' clip '{clipName}' is missing or empty.");
+            for (var i = 0; i < frames.Length; i++)
+            {
+                Assert.That(frames[i] != null, Is.True, $"'{objectName}' clip '{clipName}' has a null sprite at index {i}.");
+            }
+        }
     }
 }

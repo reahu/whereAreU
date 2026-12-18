@@ -81,5 +81,46 @@ namespace WhereAreU.Gameplay.Backdrop
 
             return Mathf.FloorToInt(scaled);
         }
+
+        /// <summary>
+        /// Computes the 0-based shoot frame index for an archer synced to a looping arrow volley:
+        /// 0 = nock/ready, 1 = full draw (burst - 0.35 s to burst), 2 = release (burst to burst + 0.2 s),
+        /// 3 = lower bow (burst + 0.2 s to burst + 0.5 s). Wraps cleanly around the loop boundary.
+        /// </summary>
+        public static int VolleyShootFrame(float loopTime, float burstTime, float loopDuration, float offset)
+        {
+            if (loopDuration <= 0f)
+            {
+                return 0;
+            }
+
+            var halfLoop = loopDuration * 0.5f;
+            var delta = (loopTime - (burstTime + offset)) % loopDuration;
+            if (delta < -halfLoop)
+            {
+                delta += loopDuration;
+            }
+            else if (delta >= halfLoop)
+            {
+                delta -= loopDuration;
+            }
+
+            if (delta >= -0.35f && delta < 0f)
+            {
+                return 1;
+            }
+
+            if (delta >= 0f && delta < 0.2f)
+            {
+                return 2;
+            }
+
+            if (delta >= 0.2f && delta < 0.5f)
+            {
+                return 3;
+            }
+
+            return 0;
+        }
     }
 }

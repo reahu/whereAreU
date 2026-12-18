@@ -144,7 +144,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4828746835728608855}
   - component: {fileID: 6288549718261388660}
-  - component: {fileID: 6322514127009685039}
+  - component: {fileID: 4339183281523694522}
   m_Layer: 0
   m_Name: SiamArcher_02
   m_TagString: Untagged
@@ -227,7 +227,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &6322514127009685039
+--- !u!114 &4339183281523694522
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -236,16 +236,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 253106660942520522}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 3712270017379905573}
   _frames:
   - {fileID: 21300000, guid: 4bfbbfcd9a03b5e459dc6701e9428fcf, type: 3}
   - {fileID: 21300000, guid: 06fc924a382b0e14396ff2ac5cfff4e6, type: 3}
   - {fileID: 21300000, guid: 16e102d9d3cc95a499fc522baafc8ae7, type: 3}
   - {fileID: 21300000, guid: c14991c2fff775b4fb9c34662106bfc7, type: 3}
-  _fps: 6
-  _randomStart: 1
 --- !u!1 &537611520317651134
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,7 +389,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5498564114437445909}
   - component: {fileID: 3098149713380721522}
-  - component: {fileID: 6767288203562229725}
+  - component: {fileID: 3270026640726307182}
   m_Layer: 0
   m_Name: KhmerArcher_03
   m_TagString: Untagged
@@ -473,7 +472,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &6767288203562229725
+--- !u!114 &3270026640726307182
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -482,16 +481,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 736893219445107256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 179512596988925894}
   _frames:
   - {fileID: 21300000, guid: da5a7e6673cff454d8678f62a6433f40, type: 3}
   - {fileID: 21300000, guid: 5f84408c6a3460b409800dffaf95da7a, type: 3}
   - {fileID: 21300000, guid: 0199bc87f020aee4e9efa4d9d4bcb1e3, type: 3}
   - {fileID: 21300000, guid: f01ad74de50081c4eb139a4f58597add, type: 3}
-  _fps: 6
-  _randomStart: 1
 --- !u!1 &786962347052149187
 GameObject:
   m_ObjectHideFlags: 0
@@ -931,8 +929,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8776936316713282346}
   - component: {fileID: 8574662563483593719}
-  - component: {fileID: 6022613586782116998}
-  - component: {fileID: 8031225272786526943}
+  - component: {fileID: 443380498703641001}
   m_Layer: 0
   m_Name: SiamSpear_05
   m_TagString: Untagged
@@ -949,7 +946,7 @@ Transform:
   m_GameObject: {fileID: 1518227473314874623}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.6, y: 0.25, z: 0}
+  m_LocalPosition: {x: -0.675, y: 0.3125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1015,7 +1012,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &6022613586782116998
+--- !u!114 &443380498703641001
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1024,36 +1021,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 1518227473314874623}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 0
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   - {fileID: 21300000, guid: addbef79f10c86048a297d54cb5f49be, type: 3}
   - {fileID: 21300000, guid: 8b87a3b3cdbd3a24aaa3ee68d7c7fe1c, type: 3}
   - {fileID: 21300000, guid: c5d329a5dedd7ef409df69708e776fad, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &8031225272786526943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1518227473314874623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: -2.4
-  _maxX: -0.8
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 1
+  _walk:
+  - {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
+  - {fileID: 21300000, guid: aa4046a958153f8459e478349d622086, type: 3}
+  - {fileID: 21300000, guid: 9ac56fece880e4845b215e4b45a5a3f9, type: 3}
+  - {fileID: 21300000, guid: 72c6c595147b9e4478b1e97b1848d43c, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 9c857dc6323ed70498394f221352a2c2, type: 3}
+  - {fileID: 21300000, guid: 5512d1855e601ee4baa9c013c3394878, type: 3}
+  - {fileID: 21300000, guid: 5f6f2594172d9db4590a58973cd5670c, type: 3}
+  - {fileID: 21300000, guid: da1c4383efa26184b981ca4ed3534e89, type: 3}
+  _die:
+  - {fileID: 21300000, guid: 95596d9a1a5c4c94f95d586dc471dd4d, type: 3}
+  - {fileID: 21300000, guid: 3563e84ede773374fa45e69608e1fba4, type: 3}
+  - {fileID: 21300000, guid: d646f85aa4301594e8f2016d6df44576, type: 3}
+  - {fileID: 21300000, guid: 7f0ee7b695531b4479ffaf245ace6b84, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 1
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &1844659265316471514
 GameObject:
@@ -7077,8 +7074,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5594732957807624396}
   - component: {fileID: 8573139060746576162}
-  - component: {fileID: 5424213844361922884}
-  - component: {fileID: 826096173127456810}
+  - component: {fileID: 608759076195014376}
   m_Layer: 0
   m_Name: SiamSpear_02
   m_TagString: Untagged
@@ -7095,7 +7091,7 @@ Transform:
   m_GameObject: {fileID: 3746083889753169566}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14, y: 0.25, z: 0}
+  m_LocalPosition: {x: -2.6, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7148,7 +7144,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -49
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7161,7 +7157,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &5424213844361922884
+--- !u!114 &608759076195014376
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7170,36 +7166,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 3746083889753169566}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 0
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   - {fileID: 21300000, guid: addbef79f10c86048a297d54cb5f49be, type: 3}
   - {fileID: 21300000, guid: 8b87a3b3cdbd3a24aaa3ee68d7c7fe1c, type: 3}
   - {fileID: 21300000, guid: c5d329a5dedd7ef409df69708e776fad, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &826096173127456810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3746083889753169566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: -15.2
-  _maxX: -12.8
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 1
+  _walk:
+  - {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
+  - {fileID: 21300000, guid: aa4046a958153f8459e478349d622086, type: 3}
+  - {fileID: 21300000, guid: 9ac56fece880e4845b215e4b45a5a3f9, type: 3}
+  - {fileID: 21300000, guid: 72c6c595147b9e4478b1e97b1848d43c, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 9c857dc6323ed70498394f221352a2c2, type: 3}
+  - {fileID: 21300000, guid: 5512d1855e601ee4baa9c013c3394878, type: 3}
+  - {fileID: 21300000, guid: 5f6f2594172d9db4590a58973cd5670c, type: 3}
+  - {fileID: 21300000, guid: da1c4383efa26184b981ca4ed3534e89, type: 3}
+  _die:
+  - {fileID: 21300000, guid: 95596d9a1a5c4c94f95d586dc471dd4d, type: 3}
+  - {fileID: 21300000, guid: 3563e84ede773374fa45e69608e1fba4, type: 3}
+  - {fileID: 21300000, guid: d646f85aa4301594e8f2016d6df44576, type: 3}
+  - {fileID: 21300000, guid: 7f0ee7b695531b4479ffaf245ace6b84, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 1
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &4018523017692057974
 GameObject:
@@ -7345,8 +7341,7 @@ GameObject:
   m_Component:
   - component: {fileID: 747884493630044796}
   - component: {fileID: 3847427666434573762}
-  - component: {fileID: 9084737092875708772}
-  - component: {fileID: 5847003228236913734}
+  - component: {fileID: 2013847691655392611}
   m_Layer: 0
   m_Name: KhmerSpear_04
   m_TagString: Untagged
@@ -7363,7 +7358,7 @@ Transform:
   m_GameObject: {fileID: 4026424917729623707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14, y: 0.25, z: 0}
+  m_LocalPosition: {x: 2.6, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7416,7 +7411,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -49
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7429,7 +7424,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &9084737092875708772
+--- !u!114 &2013847691655392611
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7438,36 +7433,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 4026424917729623707}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 1
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   - {fileID: 21300000, guid: d4fbb9747db74e44da64e62646b94ef0, type: 3}
   - {fileID: 21300000, guid: 9743c4b16095b9f4cb51e32faa251d56, type: 3}
   - {fileID: 21300000, guid: 0ded4aa5d0243fb4a956987e659fef18, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &5847003228236913734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4026424917729623707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: 12.8
-  _maxX: 15.2
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 0
+  _walk:
+  - {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
+  - {fileID: 21300000, guid: 3d6bf16810bdc294499ea65e2b9c8310, type: 3}
+  - {fileID: 21300000, guid: 6239b7af8caef42459e8f912e54dea89, type: 3}
+  - {fileID: 21300000, guid: 59501c1ba32f2904697afa59e65eaebe, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 1984c1c4278739445abc50382fb5f3dc, type: 3}
+  - {fileID: 21300000, guid: 13a9e35bf68b47645a79a4281703b7b0, type: 3}
+  - {fileID: 21300000, guid: fde00460598f19648b85206388c4b863, type: 3}
+  - {fileID: 21300000, guid: b2364da16115f5a4a87ad7a44eec00e6, type: 3}
+  _die:
+  - {fileID: 21300000, guid: f63427ad229079445991efcceb0a12f5, type: 3}
+  - {fileID: 21300000, guid: c29eb194963288346931e23a1f7a7460, type: 3}
+  - {fileID: 21300000, guid: 8d96c16577ed06045b0f07023429dbd3, type: 3}
+  - {fileID: 21300000, guid: b8d0fac1837009a4f9cc72acf23ba2dd, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 0
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &4186681828839982159
 GameObject:
@@ -7755,7 +7750,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: -50
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7779,10 +7774,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
   _frames:
-  - {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
-  - {fileID: 21300000, guid: addbef79f10c86048a297d54cb5f49be, type: 3}
-  - {fileID: 21300000, guid: 8b87a3b3cdbd3a24aaa3ee68d7c7fe1c, type: 3}
-  - {fileID: 21300000, guid: c5d329a5dedd7ef409df69708e776fad, type: 3}
+  - {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
+  - {fileID: 21300000, guid: aa4046a958153f8459e478349d622086, type: 3}
+  - {fileID: 21300000, guid: 9ac56fece880e4845b215e4b45a5a3f9, type: 3}
+  - {fileID: 21300000, guid: 72c6c595147b9e4478b1e97b1848d43c, type: 3}
   _fps: 7
   _randomStart: 1
 --- !u!114 &7021944878101209888
@@ -7800,7 +7795,7 @@ MonoBehaviour:
   _minX: -23.2
   _maxX: -20.8
   _speed: 0.45
-  _pauseSeconds: 0.8
+  _pauseSeconds: 0
   _startMovingRight: 1
   _spriteFacesRight: 1
   _enableBob: 1
@@ -7928,8 +7923,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3924232406718428459}
   - component: {fileID: 5740943633336182805}
-  - component: {fileID: 5692891971267095987}
-  - component: {fileID: 8960422209480791192}
+  - component: {fileID: 3674596287203673361}
   m_Layer: 0
   m_Name: KhmerSpear_03
   m_TagString: Untagged
@@ -7946,7 +7940,7 @@ Transform:
   m_GameObject: {fileID: 4534388738586957654}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.5, y: 0.25, z: 0}
+  m_LocalPosition: {x: 0.675, y: 0.1875, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7999,7 +7993,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -48
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8012,7 +8006,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &5692891971267095987
+--- !u!114 &3674596287203673361
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8021,36 +8015,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 4534388738586957654}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 1
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   - {fileID: 21300000, guid: d4fbb9747db74e44da64e62646b94ef0, type: 3}
   - {fileID: 21300000, guid: 9743c4b16095b9f4cb51e32faa251d56, type: 3}
   - {fileID: 21300000, guid: 0ded4aa5d0243fb4a956987e659fef18, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &8960422209480791192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4534388738586957654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: 6.3
-  _maxX: 8.7
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 0
+  _walk:
+  - {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
+  - {fileID: 21300000, guid: 3d6bf16810bdc294499ea65e2b9c8310, type: 3}
+  - {fileID: 21300000, guid: 6239b7af8caef42459e8f912e54dea89, type: 3}
+  - {fileID: 21300000, guid: 59501c1ba32f2904697afa59e65eaebe, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 1984c1c4278739445abc50382fb5f3dc, type: 3}
+  - {fileID: 21300000, guid: 13a9e35bf68b47645a79a4281703b7b0, type: 3}
+  - {fileID: 21300000, guid: fde00460598f19648b85206388c4b863, type: 3}
+  - {fileID: 21300000, guid: b2364da16115f5a4a87ad7a44eec00e6, type: 3}
+  _die:
+  - {fileID: 21300000, guid: f63427ad229079445991efcceb0a12f5, type: 3}
+  - {fileID: 21300000, guid: c29eb194963288346931e23a1f7a7460, type: 3}
+  - {fileID: 21300000, guid: 8d96c16577ed06045b0f07023429dbd3, type: 3}
+  - {fileID: 21300000, guid: b8d0fac1837009a4f9cc72acf23ba2dd, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 0
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &4628593827223143677
 GameObject:
@@ -8771,8 +8765,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5981521955612189636}
   - component: {fileID: 1801446294245000287}
-  - component: {fileID: 8411112248731366294}
-  - component: {fileID: 3361425152243552234}
+  - component: {fileID: 7619929633657067986}
   m_Layer: 0
   m_Name: SiamSpear_03
   m_TagString: Untagged
@@ -8789,7 +8782,7 @@ Transform:
   m_GameObject: {fileID: 5459712905422865184}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.5, y: 0.25, z: 0}
+  m_LocalPosition: {x: 0.125, y: 0.1875, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8842,7 +8835,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -48
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8855,7 +8848,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &8411112248731366294
+--- !u!114 &7619929633657067986
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8864,36 +8857,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 5459712905422865184}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 0
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   - {fileID: 21300000, guid: addbef79f10c86048a297d54cb5f49be, type: 3}
   - {fileID: 21300000, guid: 8b87a3b3cdbd3a24aaa3ee68d7c7fe1c, type: 3}
   - {fileID: 21300000, guid: c5d329a5dedd7ef409df69708e776fad, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &3361425152243552234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5459712905422865184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: -8.7
-  _maxX: -6.3
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 1
+  _walk:
+  - {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
+  - {fileID: 21300000, guid: aa4046a958153f8459e478349d622086, type: 3}
+  - {fileID: 21300000, guid: 9ac56fece880e4845b215e4b45a5a3f9, type: 3}
+  - {fileID: 21300000, guid: 72c6c595147b9e4478b1e97b1848d43c, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 9c857dc6323ed70498394f221352a2c2, type: 3}
+  - {fileID: 21300000, guid: 5512d1855e601ee4baa9c013c3394878, type: 3}
+  - {fileID: 21300000, guid: 5f6f2594172d9db4590a58973cd5670c, type: 3}
+  - {fileID: 21300000, guid: da1c4383efa26184b981ca4ed3534e89, type: 3}
+  _die:
+  - {fileID: 21300000, guid: 95596d9a1a5c4c94f95d586dc471dd4d, type: 3}
+  - {fileID: 21300000, guid: 3563e84ede773374fa45e69608e1fba4, type: 3}
+  - {fileID: 21300000, guid: d646f85aa4301594e8f2016d6df44576, type: 3}
+  - {fileID: 21300000, guid: 7f0ee7b695531b4479ffaf245ace6b84, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 1
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &5662931054919971286
 GameObject:
@@ -8905,7 +8898,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5661215346537658376}
   - component: {fileID: 548817641501138264}
-  - component: {fileID: 8292601691465324191}
+  - component: {fileID: 5512120605222922149}
   m_Layer: 0
   m_Name: KhmerArcher_02
   m_TagString: Untagged
@@ -8988,7 +8981,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &8292601691465324191
+--- !u!114 &5512120605222922149
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8997,16 +8990,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 5662931054919971286}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 179512596988925894}
   _frames:
   - {fileID: 21300000, guid: da5a7e6673cff454d8678f62a6433f40, type: 3}
   - {fileID: 21300000, guid: 5f84408c6a3460b409800dffaf95da7a, type: 3}
   - {fileID: 21300000, guid: 0199bc87f020aee4e9efa4d9d4bcb1e3, type: 3}
   - {fileID: 21300000, guid: f01ad74de50081c4eb139a4f58597add, type: 3}
-  _fps: 6
-  _randomStart: 1
 --- !u!1 &5737940700575522783
 GameObject:
   m_ObjectHideFlags: 0
@@ -9017,7 +9009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4016795367853644452}
   - component: {fileID: 2965727659066340042}
-  - component: {fileID: 35732891536229553}
+  - component: {fileID: 2481193777897881464}
   m_Layer: 0
   m_Name: SiamArcher_03
   m_TagString: Untagged
@@ -9100,7 +9092,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &35732891536229553
+--- !u!114 &2481193777897881464
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9109,16 +9101,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 5737940700575522783}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 3712270017379905573}
   _frames:
   - {fileID: 21300000, guid: 4bfbbfcd9a03b5e459dc6701e9428fcf, type: 3}
   - {fileID: 21300000, guid: 06fc924a382b0e14396ff2ac5cfff4e6, type: 3}
   - {fileID: 21300000, guid: 16e102d9d3cc95a499fc522baafc8ae7, type: 3}
   - {fileID: 21300000, guid: c14991c2fff775b4fb9c34662106bfc7, type: 3}
-  _fps: 6
-  _randomStart: 1
 --- !u!1 &5788520184951246554
 GameObject:
   m_ObjectHideFlags: 0
@@ -9129,8 +9120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3885449614561048807}
   - component: {fileID: 6023124085732638599}
-  - component: {fileID: 6498358929660859750}
-  - component: {fileID: 2981759937943161137}
+  - component: {fileID: 1911440237636179987}
   m_Layer: 0
   m_Name: KhmerSpear_02
   m_TagString: Untagged
@@ -9147,7 +9137,7 @@ Transform:
   m_GameObject: {fileID: 5788520184951246554}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.5, y: 0.25, z: 0}
+  m_LocalPosition: {x: 0.275, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9200,7 +9190,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -49
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9213,7 +9203,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &6498358929660859750
+--- !u!114 &1911440237636179987
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9222,36 +9212,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 5788520184951246554}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 1
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   - {fileID: 21300000, guid: d4fbb9747db74e44da64e62646b94ef0, type: 3}
   - {fileID: 21300000, guid: 9743c4b16095b9f4cb51e32faa251d56, type: 3}
   - {fileID: 21300000, guid: 0ded4aa5d0243fb4a956987e659fef18, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &2981759937943161137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5788520184951246554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: 2.4
-  _maxX: 4.5
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 0
+  _walk:
+  - {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
+  - {fileID: 21300000, guid: 3d6bf16810bdc294499ea65e2b9c8310, type: 3}
+  - {fileID: 21300000, guid: 6239b7af8caef42459e8f912e54dea89, type: 3}
+  - {fileID: 21300000, guid: 59501c1ba32f2904697afa59e65eaebe, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 1984c1c4278739445abc50382fb5f3dc, type: 3}
+  - {fileID: 21300000, guid: 13a9e35bf68b47645a79a4281703b7b0, type: 3}
+  - {fileID: 21300000, guid: fde00460598f19648b85206388c4b863, type: 3}
+  - {fileID: 21300000, guid: b2364da16115f5a4a87ad7a44eec00e6, type: 3}
+  _die:
+  - {fileID: 21300000, guid: f63427ad229079445991efcceb0a12f5, type: 3}
+  - {fileID: 21300000, guid: c29eb194963288346931e23a1f7a7460, type: 3}
+  - {fileID: 21300000, guid: 8d96c16577ed06045b0f07023429dbd3, type: 3}
+  - {fileID: 21300000, guid: b8d0fac1837009a4f9cc72acf23ba2dd, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 0
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &6129975372270000521
 GameObject:
@@ -12057,6 +12047,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4532802074447881303}
   - component: {fileID: 3269131287949604064}
+  - component: {fileID: 35035755798136530}
   m_Layer: 0
   m_Name: BattleLine
   m_TagString: Untagged
@@ -12121,6 +12112,44 @@ MonoBehaviour:
   _pixelSnap: 1
   _pixelsPerUnit: 64
   _referenceViewWidth: 20
+--- !u!114 &35035755798136530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6813943814227080378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877d5a8d21cd96a4ab6a210d25939220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleLineDirector
+  _zoneCenters:
+  - 0
+  _laneXOffsets:
+  - -0.4
+  - 0
+  - 0.4
+  _laneYOffsetsPixels: 0400000000000000fcffffffi
+  _laneSortingOrders: ceffffffcfffffffd0ffffffi
+  _baseY: 0.25
+  _pixelsPerUnit: 64
+  _duelGap: 0.55
+  _reserveOffsetX: 2.6
+  _reserveLaneIndex: 1
+  _rearSpawnOffsetX: 6
+  _rearSpawnJitter: 0.5
+  _fallenSortingOrder: -53
+  _walkSpeed: 0.9
+  _downSeconds: 2
+  _fadeSeconds: 1
+  _respawnFadeSeconds: 0.6
+  _attackTimerMin: 0.6
+  _attackTimerMax: 1.6
+  _killChance: 0.22
+  _siamKillBias: 1
+  _khmerKillBias: 1
+  _seed: 1431
 --- !u!1 &6884965255422681879
 GameObject:
   m_ObjectHideFlags: 0
@@ -14600,7 +14629,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9201312160549005275}
   - component: {fileID: 6794163095626062611}
-  - component: {fileID: 6204372317131489639}
+  - component: {fileID: 3119580574169096951}
   m_Layer: 0
   m_Name: SiamArcher_01
   m_TagString: Untagged
@@ -14683,7 +14712,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &6204372317131489639
+--- !u!114 &3119580574169096951
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -14692,16 +14721,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6921587046778271956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 3712270017379905573}
   _frames:
   - {fileID: 21300000, guid: 4bfbbfcd9a03b5e459dc6701e9428fcf, type: 3}
   - {fileID: 21300000, guid: 06fc924a382b0e14396ff2ac5cfff4e6, type: 3}
   - {fileID: 21300000, guid: 16e102d9d3cc95a499fc522baafc8ae7, type: 3}
   - {fileID: 21300000, guid: c14991c2fff775b4fb9c34662106bfc7, type: 3}
-  _fps: 6
-  _randomStart: 1
 --- !u!1 &7017743212953259963
 GameObject:
   m_ObjectHideFlags: 0
@@ -17392,8 +17420,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5429354899281613341}
   - component: {fileID: 764638053909691810}
-  - component: {fileID: 5571032907684646564}
-  - component: {fileID: 6390129228713152375}
+  - component: {fileID: 3354076717850788206}
   m_Layer: 0
   m_Name: SiamSpear_04
   m_TagString: Untagged
@@ -17410,7 +17437,7 @@ Transform:
   m_GameObject: {fileID: 7793103997624383898}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.5, y: 0.25, z: 0}
+  m_LocalPosition: {x: -0.275, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17463,7 +17490,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1157887299
   m_SortingLayer: -1
-  m_SortingOrder: -50
+  m_SortingOrder: -49
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -17476,7 +17503,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &5571032907684646564
+--- !u!114 &3354076717850788206
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -17485,36 +17512,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 7793103997624383898}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 0
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 8be30c9097171f14689797bfa922dba5, type: 3}
   - {fileID: 21300000, guid: addbef79f10c86048a297d54cb5f49be, type: 3}
   - {fileID: 21300000, guid: 8b87a3b3cdbd3a24aaa3ee68d7c7fe1c, type: 3}
   - {fileID: 21300000, guid: c5d329a5dedd7ef409df69708e776fad, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &6390129228713152375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7793103997624383898}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: -4.5
-  _maxX: -2.4
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 1
+  _walk:
+  - {fileID: 21300000, guid: 9ac9e62adfddc8740b4393b563f67d5e, type: 3}
+  - {fileID: 21300000, guid: aa4046a958153f8459e478349d622086, type: 3}
+  - {fileID: 21300000, guid: 9ac56fece880e4845b215e4b45a5a3f9, type: 3}
+  - {fileID: 21300000, guid: 72c6c595147b9e4478b1e97b1848d43c, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 9c857dc6323ed70498394f221352a2c2, type: 3}
+  - {fileID: 21300000, guid: 5512d1855e601ee4baa9c013c3394878, type: 3}
+  - {fileID: 21300000, guid: 5f6f2594172d9db4590a58973cd5670c, type: 3}
+  - {fileID: 21300000, guid: da1c4383efa26184b981ca4ed3534e89, type: 3}
+  _die:
+  - {fileID: 21300000, guid: 95596d9a1a5c4c94f95d586dc471dd4d, type: 3}
+  - {fileID: 21300000, guid: 3563e84ede773374fa45e69608e1fba4, type: 3}
+  - {fileID: 21300000, guid: d646f85aa4301594e8f2016d6df44576, type: 3}
+  - {fileID: 21300000, guid: 7f0ee7b695531b4479ffaf245ace6b84, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 1
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &7904611377100293526
 GameObject:
@@ -20549,7 +20576,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: -50
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20573,10 +20600,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
   _frames:
-  - {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
-  - {fileID: 21300000, guid: d4fbb9747db74e44da64e62646b94ef0, type: 3}
-  - {fileID: 21300000, guid: 9743c4b16095b9f4cb51e32faa251d56, type: 3}
-  - {fileID: 21300000, guid: 0ded4aa5d0243fb4a956987e659fef18, type: 3}
+  - {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
+  - {fileID: 21300000, guid: 3d6bf16810bdc294499ea65e2b9c8310, type: 3}
+  - {fileID: 21300000, guid: 6239b7af8caef42459e8f912e54dea89, type: 3}
+  - {fileID: 21300000, guid: 59501c1ba32f2904697afa59e65eaebe, type: 3}
   _fps: 7
   _randomStart: 1
 --- !u!114 &8768654904238117269
@@ -20594,7 +20621,7 @@ MonoBehaviour:
   _minX: 20.8
   _maxX: 23.2
   _speed: 0.45
-  _pauseSeconds: 0.8
+  _pauseSeconds: 0
   _startMovingRight: 0
   _spriteFacesRight: 0
   _enableBob: 1
@@ -20610,8 +20637,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6769171455983538815}
   - component: {fileID: 3713364883454787194}
-  - component: {fileID: 3854389049515948433}
-  - component: {fileID: 4422509073017276909}
+  - component: {fileID: 6140169757618947979}
   m_Layer: 0
   m_Name: KhmerSpear_01
   m_TagString: Untagged
@@ -20628,7 +20654,7 @@ Transform:
   m_GameObject: {fileID: 8874943987660268214}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.6, y: 0.25, z: 0}
+  m_LocalPosition: {x: -0.125, y: 0.3125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20694,7 +20720,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &3854389049515948433
+--- !u!114 &6140169757618947979
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20703,36 +20729,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 8874943987660268214}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: bf64d4ade7573f749b4798c67e830fcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
-  _frames:
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BattleSoldier
+  _side: 1
+  _zone: 0
+  _ready:
   - {fileID: 21300000, guid: 758c1f2f238aba346b77318776e4763b, type: 3}
   - {fileID: 21300000, guid: d4fbb9747db74e44da64e62646b94ef0, type: 3}
   - {fileID: 21300000, guid: 9743c4b16095b9f4cb51e32faa251d56, type: 3}
   - {fileID: 21300000, guid: 0ded4aa5d0243fb4a956987e659fef18, type: 3}
-  _fps: 7
-  _randomStart: 1
---- !u!114 &4422509073017276909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8874943987660268214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82753c9a98a00bb49b98746bd30bf7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.BackdropWalker
-  _minX: 0.8
-  _maxX: 2.4
-  _speed: 0.45
-  _pauseSeconds: 0.8
-  _startMovingRight: 0
+  _walk:
+  - {fileID: 21300000, guid: 2fc5278cb01b48d49b5f80aed324308a, type: 3}
+  - {fileID: 21300000, guid: 3d6bf16810bdc294499ea65e2b9c8310, type: 3}
+  - {fileID: 21300000, guid: 6239b7af8caef42459e8f912e54dea89, type: 3}
+  - {fileID: 21300000, guid: 59501c1ba32f2904697afa59e65eaebe, type: 3}
+  _attack:
+  - {fileID: 21300000, guid: 1984c1c4278739445abc50382fb5f3dc, type: 3}
+  - {fileID: 21300000, guid: 13a9e35bf68b47645a79a4281703b7b0, type: 3}
+  - {fileID: 21300000, guid: fde00460598f19648b85206388c4b863, type: 3}
+  - {fileID: 21300000, guid: b2364da16115f5a4a87ad7a44eec00e6, type: 3}
+  _die:
+  - {fileID: 21300000, guid: f63427ad229079445991efcceb0a12f5, type: 3}
+  - {fileID: 21300000, guid: c29eb194963288346931e23a1f7a7460, type: 3}
+  - {fileID: 21300000, guid: 8d96c16577ed06045b0f07023429dbd3, type: 3}
+  - {fileID: 21300000, guid: b8d0fac1837009a4f9cc72acf23ba2dd, type: 3}
+  _readyFps: 4
+  _walkFps: 7
+  _attackFps: 10
+  _dieFps: 8
   _spriteFacesRight: 0
-  _enableBob: 1
-  _bobFrequency: 6
   _pixelsPerUnit: 64
 --- !u!1 &8920344725687052982
 GameObject:
@@ -20878,7 +20904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 776395113806623434}
   - component: {fileID: 7172697439284427087}
-  - component: {fileID: 4459101783955411110}
+  - component: {fileID: 11413185240045346}
   m_Layer: 0
   m_Name: KhmerArcher_01
   m_TagString: Untagged
@@ -20961,7 +20987,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &4459101783955411110
+--- !u!114 &11413185240045346
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20970,13 +20996,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 8998625436873405706}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac420418da9b5a4488ce137f996f3fa5, type: 3}
+  m_Script: {fileID: 11500000, guid: aa02f4ec37a566d49acc5813406b679f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.SpriteFlipbook
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Backdrop.VolleyArcher
+  _volley: {fileID: 179512596988925894}
   _frames:
   - {fileID: 21300000, guid: da5a7e6673cff454d8678f62a6433f40, type: 3}
   - {fileID: 21300000, guid: 5f84408c6a3460b409800dffaf95da7a, type: 3}
   - {fileID: 21300000, guid: 0199bc87f020aee4e9efa4d9d4bcb1e3, type: 3}
   - {fileID: 21300000, guid: f01ad74de50081c4eb139a4f58597add, type: 3}
-  _fps: 6
-  _randomStart: 1

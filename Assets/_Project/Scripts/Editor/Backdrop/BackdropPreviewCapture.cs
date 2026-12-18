@@ -18,6 +18,9 @@ namespace WhereAreU.Editor.Backdrop
     {
         private const int UpscaleFactor = 2;
         private const float ParticleSimulateSeconds = 3f;
+        private const float BattleWarmupSeconds = 12f;
+        private const int BattleStripFrames = 6;
+        private const float BattleStripStepSeconds = 0.5f;
 
         private const float BaseCameraY = 4.625f;
 
@@ -63,10 +66,22 @@ namespace WhereAreU.Editor.Backdrop
             EditorSceneManager.OpenScene(AngkorWarLayout.SandboxSceneAssetPath, OpenSceneMode.Single);
 
             var particleSystems = UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsInactive.Exclude);
+            var directors = UnityEngine.Object.FindObjectsByType<BattleLineDirector>(FindObjectsInactive.Exclude);
+            var archers = UnityEngine.Object.FindObjectsByType<VolleyArcher>(FindObjectsInactive.Exclude);
 
             for (var i = 0; i < particleSystems.Length; i++)
             {
                 particleSystems[i].Simulate(ParticleSimulateSeconds, withChildren: true, restart: true);
+            }
+
+            for (var i = 0; i < directors.Length; i++)
+            {
+                directors[i].Simulate(BattleWarmupSeconds);
+            }
+
+            for (var i = 0; i < archers.Length; i++)
+            {
+                archers[i].ApplyCurrentVolleyTime();
             }
 
             var camera = UnityEngine.Camera.main;
@@ -128,7 +143,44 @@ namespace WhereAreU.Editor.Backdrop
                     SaveRenderTextureAndUpscaled(rt, rawPath, upscaledPath, UpscaleFactor);
                 }
 
-                Log.Info($"[BackdropPreviewCapture] Wrote {s_shotPositions.Length} preview shot(s) to '{outputDir}'.");
+                // Battle strip: camera at the primary melee zone, 6 frames stepped 0.5 s apart.
+                var zoneCenterX = AngkorWarLayout.BattleZones.Zones.Count > 0
+                    ? AngkorWarLayout.BattleZones.Zones[0].CenterX
+                    : 0f;
+                var battleCamPos = new Vector3(zoneCenterX, BaseCameraY, originalPosition.z);
+                camera.transform.position = battleCamPos;
+                for (var r = 0; r < rigs.Length; r++)
+                {
+                    rigs[r].ApplyFor(battleCamPos);
+                }
+
+                for (var frame = 0; frame < BattleStripFrames; frame++)
+                {
+                    for (var i = 0; i < directors.Length; i++)
+                    {
+                        directors[i].Simulate(BattleStripStepSeconds);
+                    }
+
+                    for (var i = 0; i < particleSystems.Length; i++)
+                    {
+                        particleSystems[i].Simulate(BattleStripStepSeconds, withChildren: true, restart: false);
+                    }
+
+                    for (var i = 0; i < archers.Length; i++)
+                    {
+                        archers[i].ApplyCurrentVolleyTime();
+                    }
+
+                    RenderCameraToTarget(camera, rt);
+
+                    var baseName = $"battle_{frame + 1}";
+                    var rawPath = Path.Combine(outputDir, $"{baseName}.png");
+                    var upscaledPath = Path.Combine(outputDir, $"{baseName}_{UpscaleFactor}x.png");
+                    SaveRenderTextureAndUpscaled(rt, rawPath, upscaledPath, UpscaleFactor);
+                }
+
+                Log.Info(
+                    $"[BackdropPreviewCapture] Wrote {s_shotPositions.Length} panorama shot(s) and {BattleStripFrames} battle-strip frame(s) to '{outputDir}'.");
             }
             finally
             {

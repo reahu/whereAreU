@@ -989,6 +989,7 @@ namespace WhereAreU.Editor
             modified |= EnsureAngkorWarBattleAmbience(root);
             modified |= EnsureAngkorWarFiresAndSmoke(root);
             modified |= EnsureAngkorWarArmiesAndArrows(root);
+            modified |= EnsureAngkorWarBattleCombat(root);
             modified |= EnsureAngkorWarEmbers(root);
 
             return modified;
@@ -1213,6 +1214,278 @@ namespace WhereAreU.Editor
             }
 
             return modified;
+        }
+
+        private static bool EnsureAngkorWarBattleCombat(GameObject root)
+        {
+            var battleLine = root.transform.Find("BattleLine");
+            if (battleLine == null)
+            {
+                return false;
+            }
+
+            var modified = false;
+
+            // Step g: Fighters and patrolling spearmen migration (one-time per child).
+            var siamReady = LoadSequenceSprites("SiamSpear_Fight", isUnit: true);
+            var siamWalk = LoadSequenceSprites("SiamSpear_Walk", isUnit: true);
+            var siamAttack = LoadSequenceSprites("SiamSpear_Attack", isUnit: true);
+            var siamDie = LoadSequenceSprites("SiamSpear_Die", isUnit: true);
+
+            var khmerReady = LoadSequenceSprites("KhmerSpear_Fight", isUnit: true);
+            var khmerWalk = LoadSequenceSprites("KhmerSpear_Walk", isUnit: true);
+            var khmerAttack = LoadSequenceSprites("KhmerSpear_Attack", isUnit: true);
+            var khmerDie = LoadSequenceSprites("KhmerSpear_Die", isUnit: true);
+
+            var zones = AngkorWarLayout.BattleZones.Zones;
+            for (var z = 0; z < zones.Count; z++)
+            {
+                var zone = zones[z];
+                modified |= EnsureZoneSideFighters(
+                    battleLine,
+                    z,
+                    BattleSide.Siam,
+                    zone.SiamFighters,
+                    siamReady,
+                    siamWalk,
+                    siamAttack,
+                    siamDie);
+                modified |= EnsureZoneSideFighters(
+                    battleLine,
+                    z,
+                    BattleSide.Khmer,
+                    zone.KhmerFighters,
+                    khmerReady,
+                    khmerWalk,
+                    khmerAttack,
+                    khmerDie);
+            }
+
+            var patrolSpearmen = AngkorWarLayout.BattleZones.PatrolSpearmen;
+            for (var i = 0; i < patrolSpearmen.Count; i++)
+            {
+                var patrolName = patrolSpearmen[i];
+                var patrol = battleLine.Find(patrolName);
+                if (patrol == null || !patrol.TryGetComponent<SpriteFlipbook>(out var flipbook))
+                {
+                    continue;
+                }
+
+                var serializedFlipbook = new SerializedObject(flipbook);
+                var framesProp = serializedFlipbook.FindProperty("_frames");
+                var usesFightFrames = false;
+                if (framesProp != null && framesProp.arraySize > 0)
+                {
+                    var firstSprite = framesProp.GetArrayElementAtIndex(0).objectReferenceValue as Sprite;
+                    if (firstSprite != null)
+                    {
+                        var path = AssetDatabase.GetAssetPath(firstSprite);
+                        usesFightFrames = path.IndexOf("Spear_Fight", StringComparison.Ordinal) >= 0;
+                    }
+                }
+
+                if (!usesFightFrames)
+                {
+                    continue;
+                }
+
+                var isSiam = patrolName.StartsWith("Siam", StringComparison.Ordinal);
+                var walkFrames = isSiam ? siamWalk : khmerWalk;
+                ConfigureFlipbook(flipbook, walkFrames, 7f, randomStart: true);
+                if (walkFrames.Length > 0 && patrol.TryGetComponent<SpriteRenderer>(out var sr))
+                {
+                    sr.sprite = walkFrames[0];
+                }
+
+                if (patrol.TryGetComponent<BackdropWalker>(out var walker))
+                {
+                    var serializedWalker = new SerializedObject(walker);
+                    serializedWalker.FindProperty("_pauseSeconds").floatValue = 0f;
+                    serializedWalker.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                modified = true;
+            }
+
+            // Step h: BattleLineDirector on BattleLine.
+            if (!battleLine.TryGetComponent<BattleLineDirector>(out _))
+            {
+                var director = battleLine.gameObject.AddComponent<BattleLineDirector>();
+                ConfigureBattleLineDirector(director);
+                modified = true;
+            }
+
+            // Step i: VolleyArcher migration on all BattleLine archers.
+            var siamVolley = battleLine.Find("ArrowVolleys_Siam")?.GetComponent<ParticleSystem>();
+            var khmerVolley = battleLine.Find("ArrowVolleys_Khmer")?.GetComponent<ParticleSystem>();
+            var siamArcherFrames = LoadSequenceSprites("SiamArcher_Shoot", isUnit: true);
+            var khmerArcherFrames = LoadSequenceSprites("KhmerArcher_Shoot", isUnit: true);
+
+            for (var i = 0; i < battleLine.childCount; i++)
+            {
+                var child = battleLine.GetChild(i);
+                var isSiamArcher = child.name.StartsWith("SiamArcher_", StringComparison.Ordinal);
+                var isKhmerArcher = !isSiamArcher && child.name.StartsWith("KhmerArcher_", StringComparison.Ordinal);
+                if (!isSiamArcher && !isKhmerArcher)
+                {
+                    continue;
+                }
+
+                if (child.TryGetComponent<VolleyArcher>(out _))
+                {
+                    continue;
+                }
+
+                if (child.TryGetComponent<SpriteFlipbook>(out var oldFlipbook))
+                {
+                    UnityEngine.Object.DestroyImmediate(oldFlipbook);
+                }
+
+                var archer = child.gameObject.AddComponent<VolleyArcher>();
+                var serializedArcher = new SerializedObject(archer);
+                serializedArcher.FindProperty("_volley").objectReferenceValue = isSiamArcher ? siamVolley : khmerVolley;
+                WriteSpriteArrayProperty(
+                    serializedArcher.FindProperty("_frames"),
+                    isSiamArcher ? siamArcherFrames : khmerArcherFrames);
+                serializedArcher.ApplyModifiedPropertiesWithoutUndo();
+                modified = true;
+            }
+
+            return modified;
+        }
+
+        private static bool EnsureZoneSideFighters(
+            Transform battleLine,
+            int zoneIndex,
+            BattleSide side,
+            IReadOnlyList<string> fighterNames,
+            Sprite[] readyFrames,
+            Sprite[] walkFrames,
+            Sprite[] attackFrames,
+            Sprite[] dieFrames)
+        {
+            var modified = false;
+            var isSiam = side == BattleSide.Siam;
+            var lanes = AngkorWarLayout.BattleZones.Lanes;
+
+            for (var i = 0; i < fighterNames.Count; i++)
+            {
+                var childName = fighterNames[i];
+                var child = battleLine.Find(childName);
+                if (child == null)
+                {
+                    var go = new GameObject(childName);
+                    go.transform.SetParent(battleLine, false);
+                    var createdSr = go.AddComponent<SpriteRenderer>();
+                    createdSr.sprite = readyFrames.Length > 0 ? readyFrames[0] : null;
+                    createdSr.sortingLayerName = SortingLayers.Background;
+                    child = go.transform;
+                    modified = true;
+                }
+
+                if (child.TryGetComponent<BattleSoldier>(out _))
+                {
+                    continue;
+                }
+
+                if (child.TryGetComponent<BackdropWalker>(out var oldWalker))
+                {
+                    UnityEngine.Object.DestroyImmediate(oldWalker);
+                }
+
+                if (child.TryGetComponent<SpriteFlipbook>(out var oldFlipbook))
+                {
+                    UnityEngine.Object.DestroyImmediate(oldFlipbook);
+                }
+
+                var soldier = child.gameObject.AddComponent<BattleSoldier>();
+                var serialized = new SerializedObject(soldier);
+                serialized.FindProperty("_side").enumValueIndex = (int)side;
+                serialized.FindProperty("_zone").intValue = zoneIndex;
+                WriteSpriteArrayProperty(serialized.FindProperty("_ready"), readyFrames);
+                WriteSpriteArrayProperty(serialized.FindProperty("_walk"), walkFrames);
+                WriteSpriteArrayProperty(serialized.FindProperty("_attack"), attackFrames);
+                WriteSpriteArrayProperty(serialized.FindProperty("_die"), dieFrames);
+                serialized.FindProperty("_readyFps").floatValue = 4f;
+                serialized.FindProperty("_walkFps").floatValue = 7f;
+                serialized.FindProperty("_attackFps").floatValue = 10f;
+                serialized.FindProperty("_dieFps").floatValue = 8f;
+                serialized.FindProperty("_spriteFacesRight").boolValue = isSiam;
+                serialized.FindProperty("_pixelsPerUnit").intValue = AngkorWarLayout.PixelsPerUnit;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                var isLaneDuellist = i < lanes.Count;
+                var startPos = isLaneDuellist
+                    ? AngkorWarLayout.BattleZones.GetStandPoint(zoneIndex, i, isSiam)
+                    : AngkorWarLayout.BattleZones.GetReservePoint(zoneIndex, isSiam);
+                var startOrder = isLaneDuellist
+                    ? lanes[i].SortingOrder
+                    : lanes[AngkorWarLayout.BattleZones.ReserveLaneIndex].SortingOrder;
+
+                child.localPosition = new Vector3(startPos.x, startPos.y, 0f);
+                if (child.TryGetComponent<SpriteRenderer>(out var sr))
+                {
+                    sr.sprite = readyFrames.Length > 0 ? readyFrames[0] : sr.sprite;
+                    sr.sortingLayerName = SortingLayers.Background;
+                    sr.sortingOrder = startOrder;
+                }
+
+                modified = true;
+            }
+
+            return modified;
+        }
+
+        private static void ConfigureBattleLineDirector(BattleLineDirector director)
+        {
+            var zones = AngkorWarLayout.BattleZones.Zones;
+            var lanes = AngkorWarLayout.BattleZones.Lanes;
+            var serialized = new SerializedObject(director);
+
+            var zoneCentersProp = serialized.FindProperty("_zoneCenters");
+            zoneCentersProp.arraySize = zones.Count;
+            for (var i = 0; i < zones.Count; i++)
+            {
+                zoneCentersProp.GetArrayElementAtIndex(i).floatValue = zones[i].CenterX;
+            }
+
+            var laneXProp = serialized.FindProperty("_laneXOffsets");
+            var laneYProp = serialized.FindProperty("_laneYOffsetsPixels");
+            var laneOrderProp = serialized.FindProperty("_laneSortingOrders");
+            laneXProp.arraySize = lanes.Count;
+            laneYProp.arraySize = lanes.Count;
+            laneOrderProp.arraySize = lanes.Count;
+            for (var i = 0; i < lanes.Count; i++)
+            {
+                laneXProp.GetArrayElementAtIndex(i).floatValue = lanes[i].XOffset;
+                laneYProp.GetArrayElementAtIndex(i).intValue = lanes[i].YOffsetPixels;
+                laneOrderProp.GetArrayElementAtIndex(i).intValue = lanes[i].SortingOrder;
+            }
+
+            serialized.FindProperty("_baseY").floatValue = AngkorWarLayout.BattleZones.BaseY;
+            serialized.FindProperty("_pixelsPerUnit").intValue = AngkorWarLayout.PixelsPerUnit;
+            serialized.FindProperty("_duelGap").floatValue = AngkorWarLayout.BattleZones.DuelGap;
+            serialized.FindProperty("_reserveOffsetX").floatValue = AngkorWarLayout.BattleZones.ReserveOffsetX;
+            serialized.FindProperty("_reserveLaneIndex").intValue = AngkorWarLayout.BattleZones.ReserveLaneIndex;
+            serialized.FindProperty("_rearSpawnOffsetX").floatValue = AngkorWarLayout.BattleZones.RearSpawnOffsetX;
+            serialized.FindProperty("_rearSpawnJitter").floatValue = AngkorWarLayout.BattleZones.RearSpawnJitter;
+            serialized.FindProperty("_fallenSortingOrder").intValue = AngkorWarLayout.BattleZones.FallenSortingOrder;
+            serialized.FindProperty("_downSeconds").floatValue = 2f;
+            serialized.FindProperty("_fadeSeconds").floatValue = 1f;
+            serialized.FindProperty("_killChance").floatValue = 0.22f;
+            serialized.FindProperty("_siamKillBias").floatValue = 1f;
+            serialized.FindProperty("_khmerKillBias").floatValue = 1f;
+            serialized.FindProperty("_seed").intValue = 1431;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void WriteSpriteArrayProperty(SerializedProperty prop, Sprite[] frames)
+        {
+            prop.arraySize = frames.Length;
+            for (var i = 0; i < frames.Length; i++)
+            {
+                prop.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            }
         }
 
         private static bool EnsureArrowVolley(
