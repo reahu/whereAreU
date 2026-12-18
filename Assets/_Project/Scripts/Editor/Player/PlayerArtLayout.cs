@@ -137,8 +137,8 @@ namespace WhereAreU.Editor.Player
             new(PlayerClip.Attack1, "Attack1", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
             new(PlayerClip.Attack2, "Attack2", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
             new(PlayerClip.Attack3, "Attack3", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
-            new(PlayerClip.AirAttack, "AirAttack", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
-            new(PlayerClip.Dodge, "Dodge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
+            new(PlayerClip.AirAttack, "AirAttack", 4, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Free),
+            new(PlayerClip.Dodge, "Dodge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
             new(PlayerClip.SkillLunge, "SkillLunge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.SkillThrow, "SkillThrow", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.None),
         };

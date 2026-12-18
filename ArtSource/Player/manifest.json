@@ -104,6 +104,36 @@
             "figureHeight": 54,
             "alignFeet": true,
             "alignAnchor": true
+        },
+        {
+            "source": "src_anim_player_khmer_airattack.png",
+            "target": "Assets/_Project/Art/Sprites/Player/SPR_Player_Khmer_AirAttack_{NN}.png",
+            "width": 96,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "components",
+            "figureHeight": 60,
+            "alignFeet": false,
+            "alignAnchor": true
+        },
+        {
+            "source": "src_anim_player_khmer_dodge.png",
+            "target": "Assets/_Project/Art/Sprites/Player/SPR_Player_Khmer_Dodge_{NN}.png",
+            "width": 96,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 3,
+            "slice": "components",
+            "figureHeight": 50,
+            "alignFeet": true,
+            "alignAnchor": true
         }
     ]
 }
