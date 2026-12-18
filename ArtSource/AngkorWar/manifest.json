@@ -1,684 +1,686 @@
 {
-    "entries":  [
-                    {
-                        "source":  "src_sky.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Sky.png",
-                        "width":  1280,
-                        "height":  720,
-                        "keyColor":  "",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  true
-                    },
-                    {
-                        "source":  "src_farsmoke.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_FarSmoke.png",
-                        "width":  2560,
-                        "height":  360,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  true,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_temple.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Temple.png",
-                        "width":  2048,
-                        "height":  576,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_moat.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Moat.png",
-                        "width":  1280,
-                        "height":  256,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  true,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_groundhaze.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_GroundHaze.png",
-                        "width":  1280,
-                        "height":  192,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  true,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_nearsmoke.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_NearSmoke.png",
-                        "width":  1280,
-                        "height":  360,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  true,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_01.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_01.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_02.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_02.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_03.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_03.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_04.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_04.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_05.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_05.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_fire_06.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_06.png",
-                        "width":  48,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_01.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_02.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_03.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_04.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Fight_01.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Fight_02.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Fight_03.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_spear.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Fight_04.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_01.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_02.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_03.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_04.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_01.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_02.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_03.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_archer.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_04.png",
-                        "width":  48,
-                        "height":  48,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_01.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_02.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_03.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_04.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_05.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_06.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_01.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_02.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_03.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_04.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_05.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_06.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_ballista.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_01.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_ballista.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_02.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_ballista.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_03.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_ballista.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_04.png",
-                        "width":  112,
-                        "height":  112,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_01.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_02.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_03.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_04.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_01.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_02.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_03.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_elephant.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_04.png",
-                        "width":  56,
-                        "height":  56,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_01.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_02.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_03.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_04.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_01.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_02.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_03.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_row.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_04.png",
-                        "width":  192,
-                        "height":  32,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_01.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_02.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_03.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_khmer_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_04.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_01.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_02.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_03.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    },
-                    {
-                        "source":  "src_unit_siam_banner.png",
-                        "target":  "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_04.png",
-                        "width":  32,
-                        "height":  64,
-                        "keyColor":  "#FF00FF",
-                        "alphaThreshold":  0.5,
-                        "seamless":  false,
-                        "dither":  false
-                    }
-                ]
+    "entries": [
+        {
+            "source": "src_sky.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Sky.png",
+            "width": 1280,
+            "height": 720,
+            "keyColor": "",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": true
+        },
+        {
+            "source": "src_farsmoke.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_FarSmoke.png",
+            "width": 2560,
+            "height": 360,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": true,
+            "dither": false
+        },
+        {
+            "source": "src_temple.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Temple.png",
+            "width": 2048,
+            "height": 576,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_moat.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_Moat.png",
+            "width": 1280,
+            "height": 256,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": true,
+            "dither": false
+        },
+        {
+            "source": "src_groundhaze.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_GroundHaze.png",
+            "width": 1280,
+            "height": 192,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": true,
+            "dither": false
+        },
+        {
+            "source": "src_nearsmoke.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Layers/SPR_AngkorWar_NearSmoke.png",
+            "width": 1280,
+            "height": 360,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": true,
+            "dither": false
+        },
+        {
+            "source": "src_fire_01.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_01.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_fire_02.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_02.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_fire_03.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_03.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_fire_04.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_04.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_fire_05.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_05.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_fire_06.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/FX/SPR_AngkorWar_Fire_Wall_06.png",
+            "width": 48,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_spear.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_01.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_spear.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_02.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_spear.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_03.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_spear.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Fight_04.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_01.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_02.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_03.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerArcher_Shoot_04.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_01.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_02.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_03.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_archer.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamArcher_Shoot_04.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_01.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_02.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_03.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_04.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_05.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephant_Walk_06.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_01.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_02.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_03.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_04.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_05.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephant_Walk_06.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_ballista.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_01.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_ballista.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_02.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_ballista.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_03.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_ballista.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBallista_Idle_04.png",
+            "width": 112,
+            "height": 112,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_01.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_02.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_03.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerElephantFar_Walk_04.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_01.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_02.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_03.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_elephant.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamElephantFar_Walk_04.png",
+            "width": 56,
+            "height": 56,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_01.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_02.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_03.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerRow_March_04.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_01.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_02.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_03.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_row.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamRow_March_04.png",
+            "width": 192,
+            "height": 32,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_01.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_02.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_03.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_khmer_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerBanner_Wave_04.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_01.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_02.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_03.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_unit_siam_banner.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamBanner_Wave_04.png",
+            "width": 32,
+            "height": 64,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        },
+        {
+            "source": "src_anim_siam_spear_fight.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Fight_{NN}.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "grid",
+            "figureHeight": 44,
+            "alignFeet": true
+        },
+        {
+            "source": "src_anim_siam_spear_walk.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_SiamSpear_Walk_{NN}.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "grid",
+            "figureHeight": 44,
+            "alignFeet": true
+        },
+        {
+            "source": "src_anim_khmer_spear_walk.png",
+            "target": "Assets/_Project/Art/Backgrounds/AngkorWar/Units/SPR_AngkorWar_KhmerSpear_Walk_{NN}.png",
+            "width": 48,
+            "height": 48,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false,
+            "frames": 4,
+            "slice": "grid",
+            "figureHeight": 44,
+            "alignFeet": true
+        }
+    ]
 }

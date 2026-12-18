@@ -301,9 +301,9 @@ namespace WhereAreU.Editor.Backdrop
         private static readonly SpriteSequenceSpec[] s_units =
         {
             new("KhmerSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
-            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
-            new("KhmerSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
-            new("SiamSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
+            new("SiamSpear_Fight", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.Grounded),
+            new("KhmerSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.Grounded),
+            new("SiamSpear_Walk", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.Grounded),
             new("KhmerSpear_Attack", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
             new("SiamSpear_Attack", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
             new("KhmerSpear_Die", UnitsFolderAssetPath, 4, 48, 48, true, FrameRule.None),
