@@ -292,6 +292,128 @@ namespace WhereAreU.Editor.Player
             return created;
         }
 
+        /// <summary>
+        /// Generates missing training dummy sprites (<c>Idle</c>, <c>Hit</c>, <c>Burst</c>) at 32x48 px.
+        /// Never overwrites existing PNGs.
+        /// </summary>
+        public static int GenerateMissingDummySprites(string projectRoot)
+        {
+            var palette = PlayerArtLayout.LoadPalette(projectRoot);
+            var pal = new PaletteLookup(palette);
+            var created = 0;
+
+            created += WriteIfMissing(projectRoot, PlayerArtLayout.DummyIdleSpriteAssetPath, () => BuildDummyPng(pal, mode: 0));
+            created += WriteIfMissing(projectRoot, PlayerArtLayout.DummyHitSpriteAssetPath, () => BuildDummyPng(pal, mode: 1));
+            created += WriteIfMissing(projectRoot, PlayerArtLayout.DummyBurstSpriteAssetPath, () => BuildDummyPng(pal, mode: 2));
+
+            return created;
+        }
+
+        private static int WriteIfMissing(string projectRoot, string assetPath, Func<byte[]> buildPng)
+        {
+            var fullPath = Path.Combine(projectRoot, assetPath);
+            if (File.Exists(fullPath))
+            {
+                return 0;
+            }
+
+            var dir = Path.GetDirectoryName(fullPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            File.WriteAllBytes(fullPath, buildPng());
+            return 1;
+        }
+
+        private static byte[] BuildDummyPng(PaletteLookup pal, int mode)
+        {
+            var canvas = new PixelCanvas(PlayerArtLayout.DummyWidth, PlayerArtLayout.DummyHeight);
+            var ink = pal.Hex("09070c");
+            var bambooDark = pal.Hex("5a4a45");
+            var bambooMid = pal.Hex("86715d");
+            var bambooLight = pal.Hex("b09a7a");
+            var strawDark = pal.Hex("c8942e");
+            var strawMid = pal.Hex("eda54f");
+            var strawLight = pal.Hex("f8dc96");
+            var rope = pal.Hex("6e4228");
+            var redMark = pal.Hex("a81420");
+
+            const int cx = 16;
+            var tilt = mode == 1 ? 2 : 0;
+
+            // Grounded wooden base stake
+            canvas.FillRect(cx - 5, 1, 10, 3, bambooDark);
+            canvas.FillRect(cx - 3, 2, 6, 2, bambooMid);
+
+            // Central bamboo post (rises from base y=3 to top y=45)
+            for (var y = 3; y <= 44; y++)
+            {
+                var t = (y - 3) / 41f;
+                var xOff = Mathf.RoundToInt(tilt * t);
+                canvas.FillRect(cx - 2 + xOff, y, 4, 1, bambooDark);
+                canvas.FillRect(cx - 1 + xOff, y, 2, 1, bambooMid);
+                if (y % 9 == 0)
+                {
+                    canvas.FillRect(cx - 2 + xOff, y, 4, 1, bambooLight);
+                }
+            }
+
+            // Crossbar arms at shoulder height (y=32..34)
+            var armTilt = Mathf.RoundToInt(tilt * 0.75f);
+            canvas.FillRect(cx - 11 + armTilt, 32, 22, 3, bambooDark);
+            canvas.FillRect(cx - 10 + armTilt, 33, 20, 1, bambooMid);
+
+            if (mode != 2)
+            {
+                // Wrapped straw torso cylinder (y=14..38)
+                for (var y = 14; y <= 38; y++)
+                {
+                    var t = (y - 3) / 41f;
+                    var xOff = Mathf.RoundToInt(tilt * t);
+                    var halfW = y < 17 || y > 35 ? 5 : 6;
+                    canvas.FillRect(cx - halfW + xOff, y, halfW * 2, 1, strawDark);
+                    canvas.FillRect(cx - halfW + 1 + xOff, y, halfW * 2 - 2, 1, strawMid);
+                    canvas.FillRect(cx - 1 + xOff, y, 4, 1, strawLight);
+                }
+
+                // Straw head bundle (y=39..45)
+                var headOff = tilt;
+                canvas.FillRect(cx - 4 + headOff, 39, 8, 6, strawDark);
+                canvas.FillRect(cx - 3 + headOff, 40, 6, 4, strawMid);
+                canvas.FillRect(cx - 1 + headOff, 41, 3, 2, strawLight);
+
+                // Horizontal rope bindings + painted red target band
+                var ropeOffMid = Mathf.RoundToInt(tilt * 0.55f);
+                canvas.FillRect(cx - 6 + ropeOffMid, 18, 12, 2, rope);
+                canvas.FillRect(cx - 6 + ropeOffMid, 26, 12, 3, redMark);
+                canvas.FillRect(cx - 6 + armTilt, 34, 12, 2, rope);
+                canvas.FillRect(cx - 4 + headOff, 39, 8, 1, rope);
+            }
+            else
+            {
+                // Burst state: ragged core + flying straw tufts outward
+                canvas.FillRect(cx - 4, 16, 8, 18, strawDark);
+                canvas.FillRect(cx - 3, 18, 6, 14, strawMid);
+                canvas.FillRect(cx - 4, 24, 8, 2, rope);
+
+                // Bursting straw shards radiating out
+                canvas.DrawThickLine(cx - 5, 28, 3, 35, 2, strawLight);
+                canvas.DrawThickLine(cx + 5, 29, 28, 36, 2, strawLight);
+                canvas.DrawThickLine(cx - 6, 22, 2, 20, 2, strawMid);
+                canvas.DrawThickLine(cx + 6, 23, 29, 21, 2, strawMid);
+                canvas.DrawThickLine(cx - 3, 36, 6, 44, 2, strawLight);
+                canvas.DrawThickLine(cx + 3, 36, 26, 44, 2, strawLight);
+                canvas.DrawThickLine(cx - 5, 16, 4, 11, 2, strawDark);
+                canvas.DrawThickLine(cx + 5, 16, 27, 11, 2, strawDark);
+                canvas.FillRect(cx - 2, 26, 4, 3, redMark);
+            }
+
+            canvas.ApplyOutline(ink);
+            return canvas.EncodeToPng();
+        }
+
         private static PoseSpec BuildPose(PlayerClip clip, int frame)
         {
             const int cx = 32;

@@ -42,6 +42,9 @@ namespace WhereAreU.Core.Input
         public event Action JumpPressed;
         public event Action JumpReleased;
         public event Action AttackPressed;
+        public event Action DodgePressed;
+        public event Action Skill1Pressed;
+        public event Action Skill2Pressed;
         public event Action InteractPressed;
         public event Action<bool> SprintChanged;
         public event Action<bool> CrouchChanged;
@@ -195,6 +198,30 @@ namespace WhereAreU.Core.Input
             if (context.performed)
             {
                 PausePressed?.Invoke();
+            }
+        }
+
+        public void OnDodge(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                DodgePressed?.Invoke();
+            }
+        }
+
+        public void OnSkill1(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                Skill1Pressed?.Invoke();
+            }
+        }
+
+        public void OnSkill2(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                Skill2Pressed?.Invoke();
             }
         }
 

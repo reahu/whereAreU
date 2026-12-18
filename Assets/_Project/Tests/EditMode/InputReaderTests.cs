@@ -1,4 +1,7 @@
+using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
+using UnityEngine.InputSystem;
 using WhereAreU.Core.Input;
 
 namespace WhereAreU.Tests.EditMode
@@ -53,6 +56,31 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(_reader.IsGameplayEnabled, Is.False);
             Assert.That(_reader.IsUIEnabled, Is.False);
             Assert.DoesNotThrow(() => _reader.Dispose());
+        }
+
+        [Test]
+        public void GameInputAsset_PlayerMapHasCombatActionsAndExpectedBindings()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Project/Settings/Input/GameInput.inputactions");
+            Assert.That(asset != null, Is.True, "GameInput.inputactions must exist.");
+
+            var playerMap = asset.FindActionMap("Player", throwIfNotFound: true);
+
+            var attack = playerMap.FindAction("Attack", throwIfNotFound: true);
+            Assert.That(attack.bindings.Any(b => b.path == "<Keyboard>/j"), Is.True, "Attack must bind <Keyboard>/j.");
+
+            var dodge = playerMap.FindAction("Dodge", throwIfNotFound: true);
+            Assert.That(dodge.bindings.Any(b => b.path == "<Keyboard>/k"), Is.True, "Dodge must bind <Keyboard>/k.");
+            Assert.That(dodge.bindings.Any(b => b.path == "<Gamepad>/rightShoulder"), Is.True, "Dodge must bind <Gamepad>/rightShoulder.");
+
+            var skill1 = playerMap.FindAction("Skill1", throwIfNotFound: true);
+            Assert.That(skill1.bindings.Any(b => b.path == "<Keyboard>/u"), Is.True, "Skill1 must bind <Keyboard>/u.");
+            Assert.That(skill1.bindings.Any(b => b.path == "<Mouse>/rightButton"), Is.True, "Skill1 must bind <Mouse>/rightButton.");
+            Assert.That(skill1.bindings.Any(b => b.path == "<Gamepad>/rightTrigger"), Is.True, "Skill1 must bind <Gamepad>/rightTrigger.");
+
+            var skill2 = playerMap.FindAction("Skill2", throwIfNotFound: true);
+            Assert.That(skill2.bindings.Any(b => b.path == "<Keyboard>/i"), Is.True, "Skill2 must bind <Keyboard>/i.");
+            Assert.That(skill2.bindings.Any(b => b.path == "<Gamepad>/leftTrigger"), Is.True, "Skill2 must bind <Gamepad>/leftTrigger.");
         }
     }
 }

@@ -20,11 +20,21 @@ namespace WhereAreU.Editor.Player
         public const int StandingFigureHeight = 54;
 
         public const string SpritesFolderAssetPath = "Assets/_Project/Art/Sprites/Player";
+        public const string PropsFolderAssetPath = "Assets/_Project/Art/Sprites/Props";
+        public const string PlayerVfxFolderAssetPath = "Assets/_Project/Art/VFX/Player";
         public const string PaletteRelativePath = "ArtSource/Player/palette.hex";
         public const string ManifestRelativePath = "ArtSource/Player/manifest.json";
         public const string SourceRootRelativePath = "ArtSource/Player";
         public const string PlayerPrefabAssetPath = "Assets/_Project/Prefabs/Characters/PF_Player.prefab";
+        public const string CombatConfigAssetPath = "Assets/_Project/Data/Config/PlayerCombatConfig_Default.asset";
+        public const string TrainingDummyPrefabAssetPath = "Assets/_Project/Prefabs/Combat/PF_TrainingDummy.prefab";
         public const string VisualChildName = "Visual";
+
+        public const string DummyIdleSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Idle_01.png";
+        public const string DummyHitSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Hit_01.png";
+        public const string DummyBurstSpriteAssetPath = "Assets/_Project/Art/Sprites/Props/SPR_TrainingDummy_Burst_01.png";
+        public const int DummyWidth = 32;
+        public const int DummyHeight = 48;
 
         public static readonly Vector3 VisualLocalPosition = new(0f, -0.5f, 0f);
 
@@ -115,6 +125,37 @@ namespace WhereAreU.Editor.Player
             new(PlayerClip.Jump, "Jump", 2, 10f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
             new(PlayerClip.Fall, "Fall", 2, 8f, true, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.None),
         };
+
+        /// <summary>
+        /// Specification for a non-player combat sprite (props and FX).
+        /// </summary>
+        public readonly struct CombatSpriteSpec
+        {
+            public string AssetPath { get; }
+            public int Width { get; }
+            public int Height { get; }
+            public bool CenterPivot { get; }
+
+            public CombatSpriteSpec(string assetPath, int width, int height, bool centerPivot)
+            {
+                AssetPath = assetPath;
+                Width = width;
+                Height = height;
+                CenterPivot = centerPivot;
+            }
+        }
+
+        private static readonly CombatSpriteSpec[] s_dummySprites =
+        {
+            new(DummyIdleSpriteAssetPath, DummyWidth, DummyHeight, centerPivot: false),
+            new(DummyHitSpriteAssetPath, DummyWidth, DummyHeight, centerPivot: false),
+            new(DummyBurstSpriteAssetPath, DummyWidth, DummyHeight, centerPivot: false),
+        };
+
+        /// <summary>
+        /// Expected training dummy sprites under <see cref="PropsFolderAssetPath"/>.
+        /// </summary>
+        public static IReadOnlyList<CombatSpriteSpec> DummySprites => s_dummySprites;
 
         /// <summary>
         /// Ordered player sprite sequences.

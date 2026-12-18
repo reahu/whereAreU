@@ -11,11 +11,13 @@ namespace WhereAreU.Core.Common
         public const int World = 7;
         public const int Interactable = 8;
         public const int Trigger = 9;
+        public const int Enemy = 10;
 
         public const string PlayerName = "Player";
         public const string WorldName = "World";
         public const string InteractableName = "Interactable";
         public const string TriggerName = "Trigger";
+        public const string EnemyName = "Enemy";
 
         /// <summary>
         /// Builds a Unity layer bitmask from one or more layer indices.

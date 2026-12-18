@@ -8,6 +8,7 @@ using UnityEngine;
 using WhereAreU.Core.Common;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
+using WhereAreU.Gameplay.Combat;
 using WhereAreU.Gameplay.Player;
 
 namespace WhereAreU.Tests.EditMode
@@ -337,6 +338,72 @@ namespace WhereAreU.Tests.EditMode
                         $"Clip {seq.Clip} has a null sprite at frame index {f}.");
                 }
             }
+        }
+
+        [Test]
+        public void TrainingDummyPrefabAndSprites_MeetCombatAndArtSpecs()
+        {
+            var projectRoot = PlayerArtLayout.GetProjectRoot();
+            var palette = PlayerArtLayout.LoadPaletteRgbSet(projectRoot);
+            var dummySprites = PlayerArtLayout.DummySprites;
+
+            for (var i = 0; i < dummySprites.Count; i++)
+            {
+                var spec = dummySprites[i];
+                var fullPath = Path.Combine(projectRoot, spec.AssetPath);
+                Assert.That(File.Exists(fullPath), Is.True, $"Missing dummy sprite: {spec.AssetPath}");
+
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
+                try
+                {
+                    Assert.That(tex.LoadImage(File.ReadAllBytes(fullPath), markNonReadable: false), Is.True);
+                    Assert.That(tex.width, Is.EqualTo(spec.Width));
+                    Assert.That(tex.height, Is.EqualTo(spec.Height));
+
+                    var pixels = tex.GetPixels32();
+                    for (var p = 0; p < pixels.Length; p++)
+                    {
+                        var c = pixels[p];
+                        Assert.That(c.a == 0 || c.a == 255, Is.True, $"Non-binary alpha in {spec.AssetPath}");
+                        if (c.a == 255)
+                        {
+                            Assert.That(palette.Contains(AngkorWarLayout.PackRgb(c)), Is.True, $"Off-palette colour in {spec.AssetPath}");
+                        }
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(tex);
+                }
+
+                var importer = AssetImporter.GetAtPath(spec.AssetPath) as TextureImporter;
+                Assert.That(importer != null, Is.True);
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                Assert.That(importer.spritePixelsPerUnit, Is.EqualTo(PlayerArtLayout.PixelsPerUnit).Within(1e-3f));
+                Assert.That(importer.filterMode, Is.EqualTo(FilterMode.Point));
+                Assert.That(importer.textureCompression, Is.EqualTo(TextureImporterCompression.Uncompressed));
+                Assert.That(settings.spriteMeshType, Is.EqualTo(SpriteMeshType.FullRect));
+                Assert.That(settings.spriteAlignment, Is.EqualTo((int)SpriteAlignment.BottomCenter));
+            }
+
+            var combatConfig = AssetDatabase.LoadAssetAtPath<PlayerCombatConfig>(PlayerArtLayout.CombatConfigAssetPath);
+            Assert.That(combatConfig != null, Is.True, $"Missing {PlayerArtLayout.CombatConfigAssetPath}.");
+
+            var dummyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.TrainingDummyPrefabAssetPath);
+            Assert.That(dummyPrefab != null, Is.True, $"Missing {PlayerArtLayout.TrainingDummyPrefabAssetPath}.");
+            Assert.That(dummyPrefab.layer, Is.EqualTo(Layers.Enemy));
+
+            var col = dummyPrefab.GetComponent<BoxCollider2D>();
+            Assert.That(col != null, Is.True);
+            Assert.That(col.isTrigger, Is.True);
+
+            var health = dummyPrefab.GetComponent<Health>();
+            Assert.That(health != null, Is.True);
+            Assert.That(health.Max, Is.GreaterThan(0));
+
+            var dummy = dummyPrefab.GetComponent<TrainingDummy>();
+            Assert.That(dummy != null, Is.True);
         }
 
         private static void ValidateFrameSequence(

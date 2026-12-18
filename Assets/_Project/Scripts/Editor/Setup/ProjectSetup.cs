@@ -23,6 +23,7 @@ using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
 using WhereAreU.Gameplay.Backdrop;
 using WhereAreU.Gameplay.Camera;
+using WhereAreU.Gameplay.Combat;
 using WhereAreU.Gameplay.Interaction;
 using WhereAreU.Gameplay.Player;
 using WhereAreU.UI;
@@ -65,16 +66,20 @@ namespace WhereAreU.Editor
         {
             "Assets/_Project/Art/Sprites",
             "Assets/_Project/Art/Sprites/Player",
+            "Assets/_Project/Art/Sprites/Props",
             "Assets/_Project/Art/Animations",
             "Assets/_Project/Art/Tilesets",
             "Assets/_Project/Art/Materials",
             "Assets/_Project/Art/VFX",
+            "Assets/_Project/Art/VFX/Player",
             "Assets/_Project/Art/Fonts",
             "Assets/_Project/Audio/Music",
             "Assets/_Project/Audio/SFX",
             "Assets/_Project/Audio/Mixers",
             "Assets/_Project/Data/Config",
+            "Assets/_Project/Data/Config/Skills",
             "Assets/_Project/Prefabs/Characters",
+            "Assets/_Project/Prefabs/Combat",
             "Assets/_Project/Prefabs/Environment",
             "Assets/_Project/Prefabs/Interactables",
             "Assets/_Project/Prefabs/Systems",
@@ -99,6 +104,7 @@ namespace WhereAreU.Editor
             (Layers.World, Layers.WorldName),
             (Layers.Interactable, Layers.InteractableName),
             (Layers.Trigger, Layers.TriggerName),
+            (Layers.Enemy, Layers.EnemyName),
         };
 
         private static readonly Dictionary<string, string> s_scenePathsByName = new()
@@ -136,9 +142,12 @@ namespace WhereAreU.Editor
             EnsureAngkorWarBackdropArt(ref counters);
             EnsureAngkorWarSpriteAtlas(ref counters);
             EnsurePlayerConfig(ref counters);
+            EnsurePlayerCombatConfig(ref counters);
             EnsurePlayerArt(ref counters);
+            EnsureCombatArt(ref counters);
             EnsureCameraRigPrefab(ref counters);
             EnsurePlayerPrefab(ref counters);
+            EnsureTrainingDummyPrefab(ref counters);
             EnsureAngkorWarBackdropPrefab(ref counters);
             EnsureSandboxMovementScene(ref counters);
             EnsureSandboxAngkorWarScene(ref counters);
@@ -1748,12 +1757,22 @@ namespace WhereAreU.Editor
             if (File.Exists(AngkorWarLayout.SandboxSceneAssetPath))
             {
                 var existingScene = EditorSceneManager.OpenScene(AngkorWarLayout.SandboxSceneAssetPath, OpenSceneMode.Single);
+                var updated = false;
+
                 var existingPlayer = GameObject.Find("PF_Player");
                 if (existingPlayer != null &&
                     Mathf.Approximately(existingPlayer.transform.position.x, 0f) &&
                     Mathf.Approximately(existingPlayer.transform.position.y, 1.5f))
                 {
                     existingPlayer.transform.position = new Vector3(0f, 0.5f, 0f);
+                    updated = true;
+                }
+
+                updated |= EnsureTrainingDummyInScene("TrainingDummy_01", new Vector3(4f, 0f, 0f));
+                updated |= EnsureTrainingDummyInScene("TrainingDummy_02", new Vector3(10f, 0f, 0f));
+
+                if (updated)
+                {
                     EditorSceneManager.SaveScene(existingScene, AngkorWarLayout.SandboxSceneAssetPath);
                     counters.Updated++;
                 }
@@ -1837,6 +1856,9 @@ namespace WhereAreU.Editor
                 playerInstance.transform.position = new Vector3(0f, 0.5f, 0f);
             }
 
+            EnsureTrainingDummyInScene("TrainingDummy_01", new Vector3(4f, 0f, 0f));
+            EnsureTrainingDummyInScene("TrainingDummy_02", new Vector3(10f, 0f, 0f));
+
             EditorSceneManager.SaveScene(scene, AngkorWarLayout.SandboxSceneAssetPath);
             counters.Created++;
         }
@@ -1852,6 +1874,107 @@ namespace WhereAreU.Editor
             var config = ScriptableObject.CreateInstance<PlayerConfig>();
             AssetDatabase.CreateAsset(config, PlayerConfigPath);
             counters.Created++;
+        }
+
+        private static void EnsurePlayerCombatConfig(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<PlayerCombatConfig>(PlayerArtLayout.CombatConfigAssetPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var config = ScriptableObject.CreateInstance<PlayerCombatConfig>();
+            AssetDatabase.CreateAsset(config, PlayerArtLayout.CombatConfigAssetPath);
+            counters.Created++;
+        }
+
+        private static void EnsureCombatArt(ref SetupCounters counters)
+        {
+            var projectRoot = PlayerArtLayout.GetProjectRoot();
+            var expectedCount = PlayerArtLayout.DummySprites.Count;
+            var createdPngs = PlayerPlaceholderGenerator.GenerateMissingDummySprites(projectRoot);
+            if (createdPngs > 0)
+            {
+                counters.Created += createdPngs;
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            counters.Unchanged += expectedCount - createdPngs;
+        }
+
+        private static void EnsureTrainingDummyPrefab(ref SetupCounters counters)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.TrainingDummyPrefabAssetPath) != null)
+            {
+                counters.Unchanged++;
+                return;
+            }
+
+            var idleSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlayerArtLayout.DummyIdleSpriteAssetPath);
+            var hitSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlayerArtLayout.DummyHitSpriteAssetPath);
+            var burstSprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlayerArtLayout.DummyBurstSpriteAssetPath);
+
+            var root = new GameObject("PF_TrainingDummy");
+            try
+            {
+                root.layer = Layers.Enemy;
+
+                var collider = root.AddComponent<BoxCollider2D>();
+                collider.isTrigger = true;
+                collider.size = new Vector2(0.5f, 0.75f);
+                collider.offset = new Vector2(0f, 0.375f);
+
+                var health = root.AddComponent<Health>();
+                var serializedHealth = new SerializedObject(health);
+                serializedHealth.FindProperty("_max").intValue = 6;
+                serializedHealth.ApplyModifiedPropertiesWithoutUndo();
+
+                var visualGo = new GameObject("Visual");
+                visualGo.layer = Layers.Enemy;
+                visualGo.transform.SetParent(root.transform, false);
+                visualGo.transform.localPosition = Vector3.zero;
+
+                var sr = visualGo.AddComponent<SpriteRenderer>();
+                sr.sprite = idleSprite;
+                sr.sortingLayerName = SortingLayers.Characters;
+                sr.sortingOrder = -1;
+                sr.color = Color.white;
+
+                var dummy = root.AddComponent<TrainingDummy>();
+                var serializedDummy = new SerializedObject(dummy);
+                serializedDummy.FindProperty("_spriteRenderer").objectReferenceValue = sr;
+                serializedDummy.FindProperty("_idleSprite").objectReferenceValue = idleSprite;
+                serializedDummy.FindProperty("_hitSprite").objectReferenceValue = hitSprite;
+                serializedDummy.FindProperty("_burstSprite").objectReferenceValue = burstSprite;
+                serializedDummy.ApplyModifiedPropertiesWithoutUndo();
+
+                PrefabUtility.SaveAsPrefabAsset(root, PlayerArtLayout.TrainingDummyPrefabAssetPath);
+                counters.Created++;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        private static bool EnsureTrainingDummyInScene(string instanceName, Vector3 position)
+        {
+            if (GameObject.Find(instanceName) != null)
+            {
+                return false;
+            }
+
+            var dummyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerArtLayout.TrainingDummyPrefabAssetPath);
+            if (dummyPrefab == null)
+            {
+                return false;
+            }
+
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(dummyPrefab);
+            instance.name = instanceName;
+            instance.transform.position = position;
+            return true;
         }
 
         private static void EnsureCameraRigPrefab(ref SetupCounters counters)
@@ -2226,7 +2349,21 @@ namespace WhereAreU.Editor
         {
             if (File.Exists(SandboxMovementScenePath))
             {
-                counters.Unchanged++;
+                var existingScene = EditorSceneManager.OpenScene(SandboxMovementScenePath, OpenSceneMode.Single);
+                var updated = false;
+                updated |= EnsureTrainingDummyInScene("TrainingDummy_01", new Vector3(-4f, 0f, 0f));
+                updated |= EnsureTrainingDummyInScene("TrainingDummy_02", new Vector3(-8f, 0f, 0f));
+
+                if (updated)
+                {
+                    EditorSceneManager.SaveScene(existingScene, SandboxMovementScenePath);
+                    counters.Updated++;
+                }
+                else
+                {
+                    counters.Unchanged++;
+                }
+
                 return;
             }
 
@@ -2284,6 +2421,9 @@ namespace WhereAreU.Editor
             var interactableCollider = interactableGo.AddComponent<BoxCollider2D>();
             interactableCollider.isTrigger = true;
             interactableGo.AddComponent<DebugInteractable>();
+
+            EnsureTrainingDummyInScene("TrainingDummy_01", new Vector3(-4f, 0f, 0f));
+            EnsureTrainingDummyInScene("TrainingDummy_02", new Vector3(-8f, 0f, 0f));
 
             EditorSceneManager.SaveScene(scene, SandboxMovementScenePath);
             counters.Created++;

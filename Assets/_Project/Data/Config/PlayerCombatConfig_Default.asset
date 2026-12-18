@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d243677e6f32ce3458400eec7ca8d5f5, type: 3}
+  m_Name: PlayerCombatConfig_Default
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Player.PlayerCombatConfig
+  _attack1:
+    StartupSeconds: 0.07
+    ActiveSeconds: 0.07
+    RecoverySeconds: 0.14
+    ForwardSpeedDuringActive: 2
+    HitboxOffset: {x: 0.65, y: 0.05}
+    HitboxSize: {x: 1, y: 0.8}
+    Damage: 1
+    Knockback: 2
+    HitStopSeconds: 0.05
+    HitSfx: {fileID: 0}
+  _attack2:
+    StartupSeconds: 0.07
+    ActiveSeconds: 0.07
+    RecoverySeconds: 0.14
+    ForwardSpeedDuringActive: 2
+    HitboxOffset: {x: 0.65, y: 0.05}
+    HitboxSize: {x: 1, y: 0.8}
+    Damage: 1
+    Knockback: 2
+    HitStopSeconds: 0.05
+    HitSfx: {fileID: 0}
+  _attack3:
+    StartupSeconds: 0.1
+    ActiveSeconds: 0.1
+    RecoverySeconds: 0.2
+    ForwardSpeedDuringActive: 3
+    HitboxOffset: {x: 0.75, y: 0.1}
+    HitboxSize: {x: 1.3, y: 1}
+    Damage: 2
+    Knockback: 6
+    HitStopSeconds: 0.08
+    HitSfx: {fileID: 0}
+  _airAttack:
+    StartupSeconds: 0.06
+    ActiveSeconds: 0.06
+    RecoverySeconds: 0.12
+    ForwardSpeedDuringActive: 0
+    HitboxOffset: {x: 0.55, y: -0.1}
+    HitboxSize: {x: 1.1, y: 1}
+    Damage: 1
+    Knockback: 2
+    HitStopSeconds: 0.04
+    HitSfx: {fileID: 0}
+  _inputBufferSeconds: 0.15
+  _comboResetSeconds: 0.3
+  _dodgeStartupSeconds: 0.03
+  _dodgeActiveSeconds: 0.12
+  _dodgeRecoverySeconds: 0.03
+  _dodgeSpeed: 14
+  _dodgeCooldownSeconds: 0.35
+  _dodgeAirUsesPerJump: 1
+  _dodgeSfx: {fileID: 0}

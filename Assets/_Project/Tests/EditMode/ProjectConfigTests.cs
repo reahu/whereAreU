@@ -20,6 +20,7 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(LayerMask.NameToLayer(Layers.WorldName), Is.EqualTo(Layers.World));
             Assert.That(LayerMask.NameToLayer(Layers.InteractableName), Is.EqualTo(Layers.Interactable));
             Assert.That(LayerMask.NameToLayer(Layers.TriggerName), Is.EqualTo(Layers.Trigger));
+            Assert.That(LayerMask.NameToLayer(Layers.EnemyName), Is.EqualTo(Layers.Enemy));
         }
 
         [Test]
