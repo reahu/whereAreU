@@ -3,8 +3,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 using WhereAreU.Core;
 using WhereAreU.Core.Common;
+using WhereAreU.Core.Events;
 using WhereAreU.Core.Game;
 using WhereAreU.Core.Scenes;
 using WhereAreU.UI;
@@ -12,7 +14,8 @@ using WhereAreU.UI;
 namespace WhereAreU.Tests.PlayMode
 {
     /// <summary>
-    /// PlayMode tests verifying UI Toolkit screen transitions across MainMenu, Playing HUD, Pause, and Settings.
+    /// PlayMode tests verifying UI Toolkit screen transitions across MainMenu, the opening cutscene,
+    /// Playing HUD, Pause, and Settings.
     /// </summary>
     public sealed class UIFlowTests
     {
@@ -27,7 +30,7 @@ namespace WhereAreU.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator MainMenu_StartNewGame_PauseAndResume_DisplaysExpectedScreens()
+        public IEnumerator MainMenu_StartNewGame_CutscenePauseAndResume_DisplaysExpectedScreens()
         {
             yield return null;
 
@@ -53,11 +56,39 @@ namespace WhereAreU.Tests.PlayMode
             Assert.That(router.Settings.IsVisible, Is.False);
             Assert.That(router.MainMenu.IsVisible, Is.True);
 
-            // 2. StartNewGame loads Level_01 and displays HUD.
+            // 2. StartNewGame loads Level_01 and plays the opening cutscene.
             flow.StartNewGame();
+            yield return WaitUntilState(flow, GameState.Cutscene);
+
+            Assert.That(flow.CurrentState, Is.EqualTo(GameState.Cutscene));
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(SceneNames.Level_01));
+            Assert.That(router.Cutscene.IsVisible, Is.True);
+            Assert.That(router.MainMenu.IsVisible, Is.False);
+            Assert.That(router.Hud.IsVisible, Is.False);
+
+            var root = router.GetComponent<UIDocument>().rootVisualElement;
+            Assert.That(root.focusController.focusedElement, Is.Null, "Enter must not press the hidden Start button.");
+
+            // Pausing is refused until the scene change has finished.
+            var loader = Services.Get<SceneLoader>();
+            while (loader.IsLoading)
+            {
+                yield return null;
+            }
+
+            yield return null;
+            flow.TogglePause();
+            Assert.That(router.Pause.IsVisible, Is.True);
+            Assert.That(router.Cutscene.IsVisible, Is.False);
+            flow.TogglePause();
+            Assert.That(flow.CurrentState, Is.EqualTo(GameState.Cutscene), "Resuming should continue the cutscene.");
+            Assert.That(router.Cutscene.IsVisible, Is.True);
+
+            // Skipping the cutscene displays the HUD.
+            EventBus<CutsceneSkipRequested>.Raise(new CutsceneSkipRequested());
             yield return WaitUntilState(flow, GameState.Playing);
 
-            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(SceneNames.Level_01));
+            Assert.That(router.Cutscene.IsVisible, Is.False);
             Assert.That(router.Hud.IsVisible, Is.True);
             Assert.That(router.MainMenu.IsVisible, Is.False);
             Assert.That(router.Pause.IsVisible, Is.False);

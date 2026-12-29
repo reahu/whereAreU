@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="cutscene-root" picking-mode="Ignore" class="cutscene-full">
+        <ui:VisualElement name="cutscene-picture" picking-mode="Ignore" class="cutscene-full" />
+        <ui:VisualElement name="cutscene-blackout" picking-mode="Ignore" class="cutscene-full cutscene-fade cutscene-blackout" />
+        <ui:VisualElement name="cutscene-bar-top" picking-mode="Ignore" class="cutscene-bar cutscene-bar--top" />
+        <ui:VisualElement name="cutscene-bar-bottom" picking-mode="Ignore" class="cutscene-bar cutscene-bar--bottom" />
+        <ui:VisualElement name="cutscene-title" picking-mode="Ignore" class="cutscene-full cutscene-fade cutscene-title">
+            <ui:Label name="cutscene-title-main" picking-mode="Ignore" class="cutscene-title__main" />
+            <ui:Label name="cutscene-title-sub" picking-mode="Ignore" class="cutscene-title__sub" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cutscene-subtitle" picking-mode="Ignore" class="cutscene-fade cutscene-subtitle">
+            <ui:Label name="cutscene-speaker" picking-mode="Ignore" class="cutscene-subtitle__speaker" />
+            <ui:Label name="cutscene-line" picking-mode="Ignore" class="cutscene-subtitle__line" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cutscene-skip" picking-mode="Ignore" class="cutscene-skip">
+            <ui:Label name="cutscene-skip-label" picking-mode="Ignore" class="cutscene-skip__label" />
+            <ui:VisualElement picking-mode="Ignore" class="cutscene-skip__track">
+                <ui:VisualElement name="cutscene-skip-fill" picking-mode="Ignore" class="cutscene-skip__fill" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

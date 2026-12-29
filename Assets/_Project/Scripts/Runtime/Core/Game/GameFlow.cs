@@ -10,7 +10,7 @@ using WhereAreU.Core.StateMachine;
 namespace WhereAreU.Core.Game
 {
     /// <summary>
-    /// Owns the application-level game state machine (Boot → MainMenu → Playing ⇄ Paused),
+    /// Owns the application-level game state machine (Boot → MainMenu → Cutscene → Playing ⇄ Paused),
     /// synchronizes <see cref="Time.timeScale"/> and active <see cref="InputReader"/> maps,
     /// and broadcasts <see cref="GameStateChanged"/> events.
     /// </summary>
@@ -22,10 +22,12 @@ namespace WhereAreU.Core.Game
         private MainMenuState _mainMenuState;
         private PlayingState _playingState;
         private PausedState _pausedState;
+        private CutsceneState _cutsceneState;
 
         private InputReader _inputReader;
         private bool _isSubscribedToInput;
         private bool _isTransitioningScene;
+        private bool _isCutsceneActive;
 
         /// <inheritdoc />
         public GameState CurrentState { get; private set; } = GameState.Boot;
@@ -35,12 +37,18 @@ namespace WhereAreU.Core.Game
         /// </summary>
         public Func<bool> CancelInterceptor { get; set; }
 
+        /// <summary>
+        /// The state a level runs in: Cutscene while one is active, otherwise Playing.
+        /// </summary>
+        private IState LevelState => _isCutsceneActive ? _cutsceneState : _playingState;
+
         private void Awake()
         {
             _bootState = new BootState(this);
             _mainMenuState = new MainMenuState(this);
             _playingState = new PlayingState(this);
             _pausedState = new PausedState(this);
+            _cutsceneState = new CutsceneState(this);
 
             Services.Register<IGameFlow>(this);
         }
@@ -86,7 +94,8 @@ namespace WhereAreU.Core.Game
                 return;
             }
 
-            _ = TransitionToSceneAsync(SceneNames.Level_01, _playingState);
+            _isCutsceneActive = false;
+            _ = TransitionToSceneAsync(SceneNames.Level_01, null);
         }
 
         /// <inheritdoc />
@@ -97,6 +106,7 @@ namespace WhereAreU.Core.Game
                 return;
             }
 
+            _isCutsceneActive = false;
             Time.timeScale = 1f;
             _ = TransitionToSceneAsync(SceneNames.MainMenu, _mainMenuState);
         }
@@ -109,11 +119,33 @@ namespace WhereAreU.Core.Game
                 return;
             }
 
-            if (CurrentState == GameState.Playing)
+            if (CurrentState is GameState.Playing or GameState.Cutscene)
             {
                 _stateMachine.ChangeState(_pausedState);
             }
             else if (CurrentState == GameState.Paused)
+            {
+                _stateMachine.ChangeState(LevelState);
+            }
+        }
+
+        /// <inheritdoc />
+        public void BeginCutscene()
+        {
+            _isCutsceneActive = true;
+
+            // Before the first Start, BootState picks the level state itself.
+            if (CurrentState != GameState.Boot)
+            {
+                _stateMachine.ChangeState(_cutsceneState);
+            }
+        }
+
+        /// <inheritdoc />
+        public void EndCutscene()
+        {
+            _isCutsceneActive = false;
+            if (CurrentState == GameState.Cutscene)
             {
                 _stateMachine.ChangeState(_playingState);
             }
@@ -129,6 +161,9 @@ namespace WhereAreU.Core.Game
 #endif
         }
 
+        /// <summary>
+        /// Loads a scene, then enters <paramref name="targetState"/>, or <see cref="LevelState"/> when it is null.
+        /// </summary>
         private async Awaitable TransitionToSceneAsync(string sceneName, IState targetState)
         {
             if (!Services.TryGet<SceneLoader>(out var loader))
@@ -152,7 +187,7 @@ namespace WhereAreU.Core.Game
 
                 await loader.LoadAsync(sceneName);
                 destroyCancellationToken.ThrowIfCancellationRequested();
-                _stateMachine.ChangeState(targetState);
+                _stateMachine.ChangeState(targetState ?? LevelState);
             }
             catch (OperationCanceledException)
             {
@@ -213,7 +248,7 @@ namespace WhereAreU.Core.Game
                 return;
             }
 
-            if (CurrentState == GameState.Paused)
+            if (CurrentState is GameState.Paused or GameState.Cutscene)
             {
                 TogglePause();
             }
@@ -267,7 +302,7 @@ namespace WhereAreU.Core.Game
                 }
                 else
                 {
-                    _owner._stateMachine.ChangeState(_owner._playingState);
+                    _owner._stateMachine.ChangeState(_owner.LevelState);
                 }
             }
 
@@ -325,6 +360,34 @@ namespace WhereAreU.Core.Game
             {
                 _owner.ApplyGameplayMode();
                 _owner.SetState(GameState.Playing);
+            }
+
+            public void Exit()
+            {
+            }
+
+            public void Tick(float deltaTime)
+            {
+            }
+
+            public void FixedTick(float fixedDeltaTime)
+            {
+            }
+        }
+
+        private sealed class CutsceneState : IState
+        {
+            private readonly GameFlow _owner;
+
+            public CutsceneState(GameFlow owner)
+            {
+                _owner = owner;
+            }
+
+            public void Enter()
+            {
+                _owner.ApplyUIMode(1f);
+                _owner.SetState(GameState.Cutscene);
             }
 
             public void Exit()

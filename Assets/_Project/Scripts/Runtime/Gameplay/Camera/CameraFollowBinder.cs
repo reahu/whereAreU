@@ -52,6 +52,9 @@ namespace WhereAreU.Gameplay.Camera
             if (_cinemachineCamera != null)
             {
                 _cinemachineCamera.Follow = evt.Player;
+
+                // Start on the player instead of gliding over from wherever the camera was.
+                _cinemachineCamera.PreviousStateIsValid = false;
             }
         }
 

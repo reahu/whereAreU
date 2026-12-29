@@ -20,6 +20,7 @@ namespace WhereAreU.UI
     {
         private const string MainMenuInstanceName = "main-menu-screen";
         private const string HudInstanceName = "hud-screen";
+        private const string CutsceneInstanceName = "cutscene-screen";
         private const string PauseInstanceName = "pause-screen";
         private const string SettingsInstanceName = "settings-screen";
         private const string LoadingFadeInstanceName = "loading-fade";
@@ -35,6 +36,7 @@ namespace WhereAreU.UI
 
         private MainMenuScreen _mainMenu;
         private HudScreen _hud;
+        private CutsceneScreen _cutscene;
         private PauseScreen _pause;
         private SettingsScreen _settings;
         private ScreenFader _fader;
@@ -49,6 +51,11 @@ namespace WhereAreU.UI
         /// Gameplay HUD screen controller.
         /// </summary>
         public HudScreen Hud => _hud;
+
+        /// <summary>
+        /// Cutscene subtitles, pictures and title screen controller.
+        /// </summary>
+        public CutsceneScreen Cutscene => _cutscene;
 
         /// <summary>
         /// Pause menu screen controller.
@@ -162,6 +169,7 @@ namespace WhereAreU.UI
 
             var mainMenuRoot = root.Q<VisualElement>(MainMenuInstanceName);
             var hudRoot = root.Q<VisualElement>(HudInstanceName);
+            var cutsceneRoot = root.Q<VisualElement>(CutsceneInstanceName);
             var pauseRoot = root.Q<VisualElement>(PauseInstanceName);
             var settingsRoot = root.Q<VisualElement>(SettingsInstanceName);
             var fadeSlot = root.Q<VisualElement>(LoadingFadeInstanceName);
@@ -177,6 +185,12 @@ namespace WhereAreU.UI
             {
                 _hud = new HudScreen(hudRoot);
                 _hud.Hide();
+            }
+
+            if (cutsceneRoot != null)
+            {
+                _cutscene = new CutsceneScreen(cutsceneRoot);
+                _cutscene.Hide();
             }
 
             if (pauseRoot != null)
@@ -205,11 +219,13 @@ namespace WhereAreU.UI
 
             _mainMenu?.Dispose();
             _hud?.Dispose();
+            _cutscene?.Dispose();
             _pause?.Dispose();
             _settings?.Dispose();
 
             _mainMenu = null;
             _hud = null;
+            _cutscene = null;
             _pause = null;
             _settings = null;
         }
@@ -247,6 +263,7 @@ namespace WhereAreU.UI
                 GameState.MainMenu => (UIScreen)_mainMenu,
                 GameState.Playing => _hud,
                 GameState.Paused => _pause,
+                GameState.Cutscene => _cutscene,
                 _ => null,
             };
 

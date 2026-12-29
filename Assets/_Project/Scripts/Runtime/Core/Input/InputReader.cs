@@ -38,6 +38,11 @@ namespace WhereAreU.Core.Input
         /// </summary>
         public bool IsUIEnabled => !_disposed && _input.UI.enabled;
 
+        /// <summary>
+        /// Whether the UI Submit button (Enter, gamepad A) is currently held.
+        /// </summary>
+        public bool IsSubmitHeld => IsUIEnabled && _input.UI.Submit.IsPressed();
+
         public event Action<Vector2> Move;
         public event Action JumpPressed;
         public event Action JumpReleased;

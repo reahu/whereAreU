@@ -124,6 +124,20 @@
     color: var(--color-text);
 }
 
+.hud-objective {
+    position: absolute;
+    left: 32px;
+    top: 32px;
+    max-width: 640px;
+    padding: 10px 20px;
+    background-color: var(--color-surface);
+    border-left-width: 4px;
+    border-left-color: #d91e2a;
+    font-size: var(--font-size-l);
+    color: var(--color-text);
+    white-space: normal;
+}
+
 .hud-skills {
     position: absolute;
     left: 32px;
@@ -175,6 +189,129 @@
     margin-bottom: var(--space-xs);
     font-size: var(--font-size-s);
     color: var(--color-text);
+}
+
+.cutscene-full {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.cutscene-fade {
+    opacity: 0;
+    transition-property: opacity;
+    transition-timing-function: linear;
+}
+
+.cutscene-fade--visible {
+    opacity: 1;
+}
+
+.cutscene-blackout {
+    background-color: #000000;
+}
+
+.cutscene-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 136px;
+    background-color: #000000;
+    transition-property: translate;
+    transition-timing-function: ease-in-out;
+}
+
+.cutscene-bar--top {
+    top: 0;
+    translate: 0 -100%;
+}
+
+.cutscene-bar--bottom {
+    bottom: 0;
+    translate: 0 100%;
+}
+
+.cutscene-bar--visible {
+    translate: 0 0;
+}
+
+.cutscene-title {
+    background-color: rgba(14, 6, 12, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.cutscene-title__main {
+    font-size: 132px;
+    color: var(--color-text);
+    -unity-font-style: bold;
+}
+
+.cutscene-title__sub {
+    font-size: 40px;
+    letter-spacing: 16px;
+    color: #ffb347;
+}
+
+.cutscene-subtitle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    align-items: center;
+    transition-duration: 150ms;
+}
+
+.cutscene-subtitle__speaker {
+    margin: 0;
+    padding: 0;
+    font-size: 28px;
+    color: #ffb347;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #000000;
+}
+
+.cutscene-subtitle__line {
+    margin: 0;
+    padding: 0;
+    max-width: 1560px;
+    font-size: 42px;
+    color: var(--color-text);
+    white-space: normal;
+    -unity-text-align: upper-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #000000;
+}
+
+.cutscene-skip {
+    position: absolute;
+    right: 32px;
+    top: 28px;
+    align-items: flex-end;
+    opacity: 0.75;
+}
+
+.cutscene-skip__label {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: var(--color-text);
+}
+
+.cutscene-skip__track {
+    width: 220px;
+    height: 6px;
+    margin-top: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cutscene-skip__fill {
+    width: 0;
+    height: 100%;
+    background-color: #ffb347;
 }
 
 .loading-fade {

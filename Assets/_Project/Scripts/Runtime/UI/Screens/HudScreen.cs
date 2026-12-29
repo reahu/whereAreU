@@ -3,17 +3,19 @@ using UnityEngine.UIElements;
 using WhereAreU.Core;
 using WhereAreU.Core.Events;
 using WhereAreU.Core.Player;
+using WhereAreU.Core.Text;
 
 namespace WhereAreU.UI.Screens
 {
     /// <summary>
-    /// Gameplay HUD displaying contextual interaction prompts from <see cref="InteractionTargetChanged"/>
-    /// and the bottom-left skill cooldown bar polled from <see cref="IPlayerSkillReadout"/>.
+    /// Gameplay HUD displaying the current goal from <see cref="ObjectiveChanged"/>, contextual interaction prompts
+    /// from <see cref="InteractionTargetChanged"/> and the bottom-left skill cooldown bar polled from <see cref="IPlayerSkillReadout"/>.
     /// </summary>
     public sealed class HudScreen : UIScreen
     {
         private const string PromptContainerName = "interaction-prompt-container";
         private const string PromptLabelName = "interaction-prompt-label";
+        private const string ObjectiveLabelName = "objective-label";
         private const string SkillBarName = "skill-bar";
         private const int SkillSlotCount = 2;
         private const long SkillPollIntervalMs = 50;
@@ -21,6 +23,7 @@ namespace WhereAreU.UI.Screens
 
         private readonly VisualElement _promptContainer;
         private readonly Label _promptLabel;
+        private readonly Label _objectiveLabel;
         private readonly VisualElement _skillBar;
         private readonly Label[] _skillNameLabels = new Label[SkillSlotCount];
         private readonly VisualElement[] _skillOverlays = new VisualElement[SkillSlotCount];
@@ -28,12 +31,14 @@ namespace WhereAreU.UI.Screens
         private readonly IVisualElementScheduledItem _skillPollItem;
 
         private IPlayerSkillReadout _boundReadout;
+        private string _objectiveKey = string.Empty;
         private bool _isSubscribed;
 
         public HudScreen(VisualElement root) : base(root)
         {
             _promptContainer = root.Q<VisualElement>(PromptContainerName);
             _promptLabel = root.Q<Label>(PromptLabelName);
+            _objectiveLabel = root.Q<Label>(ObjectiveLabelName);
             _skillBar = root.Q<VisualElement>(SkillBarName);
 
             for (var i = 0; i < SkillSlotCount; i++)
@@ -44,6 +49,10 @@ namespace WhereAreU.UI.Screens
 
             SetPrompt(false, string.Empty);
             SetSkillBarVisible(false);
+            ApplyObjective();
+
+            // Goals are set during cutscenes, while the HUD is hidden, so this stays subscribed.
+            EventBus<ObjectiveChanged>.Subscribe(OnObjectiveChanged);
 
             _skillPollItem = root.schedule.Execute(PollSkills).Every(SkillPollIntervalMs);
             _skillPollItem.Pause();
@@ -53,6 +62,7 @@ namespace WhereAreU.UI.Screens
         public override void Dispose()
         {
             _skillPollItem?.Pause();
+            EventBus<ObjectiveChanged>.Unsubscribe(OnObjectiveChanged);
             Unsubscribe();
         }
 
@@ -64,6 +74,7 @@ namespace WhereAreU.UI.Screens
                 _isSubscribed = true;
             }
 
+            ApplyObjective();
             PollSkills();
             _skillPollItem?.Resume();
         }
@@ -87,6 +98,24 @@ namespace WhereAreU.UI.Screens
         private void OnInteractionTargetChanged(InteractionTargetChanged evt)
         {
             SetPrompt(evt.HasTarget, evt.Prompt);
+        }
+
+        private void OnObjectiveChanged(ObjectiveChanged evt)
+        {
+            _objectiveKey = evt.TextKey;
+            ApplyObjective();
+        }
+
+        private void ApplyObjective()
+        {
+            if (_objectiveLabel == null)
+            {
+                return;
+            }
+
+            var text = Services.TryGet<ITextTable>(out var table) ? table.Get(_objectiveKey) : string.Empty;
+            _objectiveLabel.text = text;
+            _objectiveLabel.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private void SetPrompt(bool hasTarget, string prompt)

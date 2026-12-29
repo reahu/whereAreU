@@ -13,6 +13,15 @@ namespace WhereAreU.Tests.PlayMode
     {
         private const int FramesToWait = 10;
 
+        /// <summary>
+        /// Leaves the last level, so its opening cutscene does not run on into other tests.
+        /// </summary>
+        [UnityTearDown]
+        public IEnumerator ReturnToMainMenuScene()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneNames.MainMenu, LoadSceneMode.Single);
+        }
+
         [UnityTest]
         public IEnumerator AllBuildSettingsScenes_LoadAndRunTenFramesWithoutUnexpectedLogs()
         {

@@ -85,4 +85,92 @@ namespace WhereAreU.Core.Events
     public readonly struct SettingsChanged : IEvent
     {
     }
+
+    /// <summary>
+    /// Raised when a cutscene shows a line of text. An empty <see cref="TextKey"/> clears the subtitles.
+    /// </summary>
+    public readonly struct CutsceneLineChanged : IEvent
+    {
+        public string SpeakerKey { get; }
+        public string TextKey { get; }
+
+        public CutsceneLineChanged(string speakerKey, string textKey)
+        {
+            SpeakerKey = speakerKey;
+            TextKey = textKey;
+        }
+    }
+
+    /// <summary>
+    /// Raised when a cutscene shows a full-screen picture. A null <see cref="Picture"/> hides it.
+    /// </summary>
+    public readonly struct CutscenePictureChanged : IEvent
+    {
+        public Sprite Picture { get; }
+
+        public CutscenePictureChanged(Sprite picture)
+        {
+            Picture = picture;
+        }
+    }
+
+    /// <summary>
+    /// Raised when a cutscene fades one of its screen overlays in or out.
+    /// </summary>
+    public readonly struct CutsceneOverlayChanged : IEvent
+    {
+        public CutsceneOverlay Overlay { get; }
+        public bool Visible { get; }
+        public float Seconds { get; }
+
+        public CutsceneOverlayChanged(CutsceneOverlay overlay, bool visible, float seconds)
+        {
+            Overlay = overlay;
+            Visible = visible;
+            Seconds = seconds;
+        }
+    }
+
+    /// <summary>
+    /// Screen overlays a cutscene can fade.
+    /// </summary>
+    public enum CutsceneOverlay
+    {
+        Blackout,
+        Bars,
+        Title,
+    }
+
+    /// <summary>
+    /// Raised by the UI when the player has held the skip button long enough.
+    /// </summary>
+    public readonly struct CutsceneSkipRequested : IEvent
+    {
+    }
+
+    /// <summary>
+    /// Raised once when a cutscene has finished and the player has control.
+    /// </summary>
+    public readonly struct CutsceneEnded : IEvent
+    {
+        public bool WasSkipped { get; }
+
+        public CutsceneEnded(bool wasSkipped)
+        {
+            WasSkipped = wasSkipped;
+        }
+    }
+
+    /// <summary>
+    /// Raised when the player's current goal changes. An empty <see cref="TextKey"/> clears it.
+    /// </summary>
+    public readonly struct ObjectiveChanged : IEvent
+    {
+        public string TextKey { get; }
+
+        public ObjectiveChanged(string textKey)
+        {
+            TextKey = textKey;
+        }
+    }
 }

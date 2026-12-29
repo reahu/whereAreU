@@ -1,0 +1,3194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656b8dbc79630844baedefe529d6d319, type: 3}
+  m_Name: Cutscene_Opening
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Cutscene.CutsceneDefinition
+  _steps:
+  - Note: Start on black
+    Type: 8
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Black bars
+    Type: 9
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Library'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -60, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Golden afternoon
+    Type: 7
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 1, g: 0.9, b: 0.7, a: 1}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor at the far desk
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 3
+    EndClip: 0
+    Facing: 1
+    Position: {x: -67.2, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo reading
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 3
+    EndClip: 0
+    Facing: 1
+    Position: {x: -60, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_a
+    Clip: 3
+    EndClip: 0
+    Facing: -1
+    Position: {x: -62.3, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_b
+    Clip: 3
+    EndClip: 0
+    Facing: 1
+    Position: {x: -56, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_c
+    Clip: 3
+    EndClip: 0
+    Facing: -1
+    Position: {x: -54.4, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Page turning
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: 7e7d1c21c4b516a46964f496b8021464, type: 2}
+    Music: {fileID: 0}
+  - Note: Calm old music
+    Type: 11
+    Seconds: 2
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Notice: opening.notice'
+    Type: 1
+    Seconds: 3.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: opening.notice
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Fade in
+    Type: 8
+    Seconds: 2.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Door opens
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: door
+    Clip: 6
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich comes in
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 1
+    EndClip: 0
+    Facing: -1
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich walks to Keo's desk
+    Type: 4
+    Seconds: 4.4
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -58.4, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Door closes
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: door
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 3.7
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich sits
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 3
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Pich and Keo at the desk'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -59.2, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich: opening.01'
+    Type: 1
+    Seconds: 5.5
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.01
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.02'
+    Type: 1
+    Seconds: 3
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.02
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.03'
+    Type: 1
+    Seconds: 5.6
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.03
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich: opening.04'
+    Type: 1
+    Seconds: 6
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.04
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.05'
+    Type: 1
+    Seconds: 5.2
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.05
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Picture 1: the crooked flower'
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 21300000, guid: d69a3382a0e162a4a9deafd98bd6f187, type: 3}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.06'
+    Type: 1
+    Seconds: 4.6
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.06
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich: opening.07'
+    Type: 1
+    Seconds: 4.2
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.07
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich: opening.08'
+    Type: 1
+    Seconds: 4.2
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.08
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Picture off
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Music stops
+    Type: 11
+    Seconds: 0.3
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Marching
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: e5bdfb1603838fd4cae4d027db9fdf4c, type: 2}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 2.2
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: The whole library'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -60, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Door pushed open
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: aafc77b4bb25cb144a6c78b18c0f0de8, type: 2}
+    Music: {fileID: 0}
+  - Note: Door opens
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: door
+    Clip: 6
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Captain comes in
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: captain
+    Clip: 1
+    EndClip: 0
+    Facing: -1
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Captain walks to the professor
+    Type: 4
+    Seconds: 4.6
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: captain
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -65.4, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.7
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard comes in
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 1
+    EndClip: 0
+    Facing: -1
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard follows
+    Type: 4
+    Seconds: 4.2
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -64, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.3
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Captain and professor'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -65, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Captain: opening.09'
+    Type: 1
+    Seconds: 7
+    InBackground: 0
+    SpeakerKey: speaker.captain
+    TextKey: opening.09
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor stands up
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 0
+    EndClip: 0
+    Facing: 1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Follow the professor'
+    Type: 6
+    Seconds: 4.4
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -59.2, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor walks to Pich
+    Type: 4
+    Seconds: 4.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -57.6, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor stops
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 0
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Picture 2: the bundle'
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 21300000, guid: 66b8616e9b9f33b4c99f24d2e93c5699, type: 3}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Picture off
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.3
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor leaves
+    Type: 4
+    Seconds: 3
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Captain leaves
+    Type: 4
+    Seconds: 5
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: captain
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo stands up
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 0
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard goes last
+    Type: 4
+    Seconds: 1.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -61.4, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Professor is gone
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: professor
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.10'
+    Type: 1
+    Seconds: 3.4
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.10
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Captain is gone
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: captain
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Picture 3: the guard''s grip'
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 21300000, guid: 602726f7bad45524682d1569003851a5, type: 3}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 3
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Picture off
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: The guard walks away'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -60, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard leaves without a word
+    Type: 4
+    Seconds: 4.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 1
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard is gone
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Door closes
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: door
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: The bar drops
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: 92abc627ce65e4b49a167d21ee4c886b, type: 2}
+    Music: {fileID: 0}
+  - Note: Keo looks at the door
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 0
+    EndClip: 0
+    Facing: 1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Pich and Keo locked in'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -59.2, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Keo: opening.11'
+    Type: 1
+    Seconds: 4.8
+    InBackground: 0
+    SpeakerKey: speaker.friend
+    TextKey: opening.11
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich stands up
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 0
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: The light changes'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -60, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Late afternoon
+    Type: 7
+    Seconds: 3.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 1, g: 0.66, b: 0.42, a: 1}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Red sunset
+    Type: 7
+    Seconds: 3
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0.86, g: 0.4, b: 0.34, a: 1}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Pich looks at the sunset'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -59.2, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich: opening.12'
+    Type: 1
+    Seconds: 3.4
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.12
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Emergency gong
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: ffbb48acb0f076448a32d1267708ef09, type: 2}
+    Music: {fileID: 0}
+  - Note: Panic outside
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: c4a38dc66cb4c6046924a31372fbb248, type: 2}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 2.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: The door'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -55, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Door thrown open
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: aafc77b4bb25cb144a6c78b18c0f0de8, type: 2}
+    Music: {fileID: 0}
+  - Note: Door opens
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: door
+    Clip: 6
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Messenger runs in
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: messenger
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Messenger stops
+    Type: 4
+    Seconds: 1.2
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: messenger
+    Clip: 2
+    EndClip: 5
+    Facing: 0
+    Position: {x: -57.2, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich turns round
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 0
+    EndClip: 0
+    Facing: 1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Messenger: opening.13'
+    Type: 1
+    Seconds: 6.2
+    InBackground: 0
+    SpeakerKey: speaker.messenger
+    TextKey: opening.13
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: War drums
+    Type: 11
+    Seconds: 1.5
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Everyone runs'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -60, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student runs
+    Type: 4
+    Seconds: 0.6
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_c
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student runs
+    Type: 4
+    Seconds: 0.9
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_b
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Student runs
+    Type: 4
+    Seconds: 2
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_a
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Messenger runs
+    Type: 4
+    Seconds: 1.2
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: messenger
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo runs
+    Type: 4
+    Seconds: 1.9
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich runs
+    Type: 4
+    Seconds: 1.7
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Cut to black
+    Type: 8
+    Seconds: 0.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Left the library
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_a
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Left the library
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_b
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Left the library
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: student_c
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Left the library
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: messenger
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -51.5, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Courtyard'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -8, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Fire in the sky
+    Type: 7
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 1, g: 0.82, b: 0.74, a: 1}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Distant fire
+    Type: 10
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 11400000, guid: daa380ed3570f2247bf3fd052bb39f9d, type: 2}
+    Music: {fileID: 0}
+  - Note: Pich outside
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 2
+    EndClip: 0
+    Facing: 1
+    Position: {x: -17, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo outside
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 2
+    EndClip: 0
+    Facing: 1
+    Position: {x: -16, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_1
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: -1, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 4
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_1
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_2
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0.9, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 4.3454547
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_2
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_3
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 2.8, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 4.690909
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_3
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_4
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 4.7, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 5.0363636
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_4
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_5
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 6.6, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 5.3818183
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_5
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_6
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 8.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 5.7272725
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_6
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_7
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 10.4, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 6.072727
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_7
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_8
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 12.3, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 6.418182
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_8
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Fade in
+    Type: 8
+    Seconds: 0.5
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo runs beside Pich
+    Type: 4
+    Seconds: 1.7
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -7.5000005, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich runs out
+    Type: 4
+    Seconds: 1.7
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -8.6, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.3
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: The crowd carries Keo away
+    Type: 4
+    Seconds: 3
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich looks for Keo
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 0
+    EndClip: 0
+    Facing: -1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Pich calls'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -8.6, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich calls: opening.14'
+    Type: 1
+    Seconds: 3.4
+    InBackground: 0
+    SpeakerKey: speaker.hero
+    TextKey: opening.14
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Keo is gone
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: friend
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Pich is alone'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: -8, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.2
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich looks the other way
+    Type: 5
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 0
+    EndClip: 0
+    Facing: 1
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Picture 4: fire in the eye'
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 21300000, guid: b327780f5c16b334880d879421779739, type: 3}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Pich thinks: opening.15'
+    Type: 1
+    Seconds: 3.6
+    InBackground: 0
+    SpeakerKey: speaker.hero_thinking
+    TextKey: opening.15
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Guard resting by the gate
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: guard
+    Clip: 4
+    EndClip: 0
+    Facing: -1
+    Position: {x: 11.8, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Picture off
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_1
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 14, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 6.1666665
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_1
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_2
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 15.7, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 6.45
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_2
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_3
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 17.4, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 6.733333
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_3
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_4
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 19.1, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 7.016667
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_4
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_5
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 20.8, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 7.2999997
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_5
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_6
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 22.5, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 7.5833335
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_6
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_7
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 24.2, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 7.866667
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_7
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd
+    Type: 3
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_8
+    Clip: 2
+    EndClip: 0
+    Facing: -1
+    Position: {x: 25.9, y: 0}
+    Zoom: 0
+    Visible: 1
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Crowd runs past
+    Type: 4
+    Seconds: 8.15
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: crowd_8
+    Clip: 2
+    EndClip: 2
+    Facing: 0
+    Position: {x: -23, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Follow Pich to the gate'
+    Type: 6
+    Seconds: 4.4
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 10, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Pich runs against the crowd
+    Type: 4
+    Seconds: 4.4
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 2
+    EndClip: 0
+    Facing: 0
+    Position: {x: 10.2, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Close: Pich and the guard'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 11, y: 1.75}
+    Zoom: 2
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Guard: opening.16'
+    Type: 1
+    Seconds: 4.4
+    InBackground: 0
+    SpeakerKey: speaker.guard
+    TextKey: opening.16
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 0.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Guard: opening.17'
+    Type: 1
+    Seconds: 5
+    InBackground: 0
+    SpeakerKey: speaker.guard
+    TextKey: opening.17
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Picture 5: the sword'
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 21300000, guid: b76542f1e7f4dc243b6ad848c0cb4e05, type: 3}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Behind the picture: Pich becomes the playable character, with the sword'
+    Type: 13
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: hero
+    Clip: 0
+    EndClip: 0
+    Facing: 1
+    Position: {x: 10.2, y: 0.5}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Wide: Behind the picture: the view the game starts with'
+    Type: 6
+    Seconds: 0
+    InBackground: 1
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 10, y: 3.625}
+    Zoom: 1
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: 'Guard: opening.18'
+    Type: 1
+    Seconds: 5.4
+    InBackground: 0
+    SpeakerKey: speaker.guard
+    TextKey: opening.18
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Picture off
+    Type: 2
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Wait
+    Type: 0
+    Seconds: 1.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Game title
+    Type: 12
+    Seconds: 3.8
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: First goal
+    Type: 14
+    Seconds: 0
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: objective.home
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
+  - Note: Black bars slide away
+    Type: 9
+    Seconds: 0.6
+    InBackground: 0
+    SpeakerKey: 
+    TextKey: 
+    Actor: 
+    Clip: 0
+    EndClip: 0
+    Facing: 0
+    Position: {x: 0, y: 0}
+    Zoom: 0
+    Visible: 0
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Picture: {fileID: 0}
+    Sound: {fileID: 0}
+    Music: {fileID: 0}
