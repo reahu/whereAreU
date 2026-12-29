@@ -1,0 +1,53 @@
+.khmer-test {
+    flex-grow: 1;
+    padding: 40px 64px;
+    background-color: #12141c;
+}
+
+.khmer-test__heading {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: #ffd84d;
+}
+
+.khmer-test__title {
+    font-size: 44px;
+    -unity-font-style: bold;
+    color: var(--color-text);
+}
+
+.khmer-test__stacks {
+    font-size: 64px;
+    color: var(--color-text);
+}
+
+.khmer-test__row {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+.khmer-test__box {
+    margin-right: 32px;
+    padding: 10px 20px;
+    font-size: 34px;
+    white-space: normal;
+    color: var(--color-text);
+    background-color: rgba(0, 0, 0, 0.7);
+    border-width: 1px;
+    border-color: var(--color-border);
+}
+
+.khmer-test__box--wide {
+    width: 1080px;
+}
+
+.khmer-test__box--narrow {
+    width: 440px;
+}
+
+.khmer-test__small {
+    margin-right: 48px;
+    color: var(--color-text);
+}

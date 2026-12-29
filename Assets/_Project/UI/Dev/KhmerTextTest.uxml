@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="KhmerTextTest.uss" />
+    <ui:VisualElement name="khmer-text-test" class="khmer-test">
+        <ui:Label text="ឯង&#8203;នៅឯណា?  /  WHERE ARE U" class="khmer-test__title" />
+        <ui:Label text="1. Stacked letters: every small letter must sit under or over the right one" class="khmer-test__heading" />
+        <ui:Label text="ស្ត្រា  ក្រុង  ខ្ពស់  ញញឹម  ប៉ុណ្ណឹង  ម្ល៉េះ  ខ្ញុំ  ព្រះ" class="khmer-test__stacks" />
+        <ui:Label text="2. The three longest lines, in a wide and a narrow box: no line may end inside a word" class="khmer-test__heading" />
+        <ui:VisualElement class="khmer-test__row">
+            <ui:Label text="លោកគ្រូ&#8203;សាស្ត្រាចារ្យ! ព្រះមហាក្សត្រ&#8203;មាន&#8203;ព្រះរាជបញ្ជា សូម&#8203;លោកគ្រូ&#8203;ចូល&#8203;គាល់&#8203;ជាបន្ទាន់!" class="khmer-test__box khmer-test__box--wide" />
+            <ui:Label text="លោកគ្រូ&#8203;សាស្ត្រាចារ្យ! ព្រះមហាក្សត្រ&#8203;មាន&#8203;ព្រះរាជបញ្ជា សូម&#8203;លោកគ្រូ&#8203;ចូល&#8203;គាល់&#8203;ជាបន្ទាន់!" class="khmer-test__box khmer-test__box--narrow" />
+        </ui:VisualElement>
+        <ui:VisualElement class="khmer-test__row">
+            <ui:Label text="វា&#8203;ប៉ាក់&#8203;ពីរ។ មួយ&#8203;ឱ្យ&#8203;ខ្ញុំ មួយ&#8203;ទុក&#8203;ខ្លួនឯង។ ខ្ញុំ&#8203;សន្យា&#8203;ថា&#8203;នឹង&#8203;ទៅដល់&#8203;ផ្ទះ&#8203;មុន&#8203;ថ្ងៃលិច។" class="khmer-test__box khmer-test__box--wide" />
+            <ui:Label text="វា&#8203;ប៉ាក់&#8203;ពីរ។ មួយ&#8203;ឱ្យ&#8203;ខ្ញុំ មួយ&#8203;ទុក&#8203;ខ្លួនឯង។ ខ្ញុំ&#8203;សន្យា&#8203;ថា&#8203;នឹង&#8203;ទៅដល់&#8203;ផ្ទះ&#8203;មុន&#8203;ថ្ងៃលិច។" class="khmer-test__box khmer-test__box--narrow" />
+        </ui:VisualElement>
+        <ui:VisualElement class="khmer-test__row">
+            <ui:Label text="ប្រាំពីរ&#8203;ខែ&#8203;ហើយ គេ&#8203;នៅតែ&#8203;ចូល&#8203;មិនបាន។ កំពែង&#8203;ខ្ពស់&#8203;ប៉ុណ្ណឹង នរណា&#8203;ចូល&#8203;បាន?" class="khmer-test__box khmer-test__box--wide" />
+            <ui:Label text="ប្រាំពីរ&#8203;ខែ&#8203;ហើយ គេ&#8203;នៅតែ&#8203;ចូល&#8203;មិនបាន។ កំពែង&#8203;ខ្ពស់&#8203;ប៉ុណ្ណឹង នរណា&#8203;ចូល&#8203;បាន?" class="khmer-test__box khmer-test__box--narrow" />
+        </ui:VisualElement>
+        <ui:Label text="3. Small sizes: 28, 20 and 16" class="khmer-test__heading" />
+        <ui:VisualElement class="khmer-test__row">
+            <ui:Label text="ពេជ្រ · កែវ · មាលា · ទៅផ្ទះ&#8203;ឱ្យ&#8203;ទាន់" class="khmer-test__small" style="font-size: 28px;" />
+            <ui:Label text="ពេជ្រ · កែវ · មាលា · ទៅផ្ទះ&#8203;ឱ្យ&#8203;ទាន់" class="khmer-test__small" style="font-size: 20px;" />
+            <ui:Label text="ពេជ្រ · កែវ · មាលា · ទៅផ្ទះ&#8203;ឱ្យ&#8203;ទាន់" class="khmer-test__small" style="font-size: 16px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

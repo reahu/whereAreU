@@ -1,4 +1,8 @@
 :root {
+    /* Khmer needs a font that has its letters, and the generator that stacks them correctly. */
+    -unity-font-definition: url("../../Art/Fonts/FA_NotoSansKhmer_Regular.asset");
+    -unity-text-generator: advanced;
+
     --color-bg: rgba(16, 18, 26, 0.92);
     --color-surface: rgba(28, 32, 46, 0.96);
     --color-primary: #3b82f6;
@@ -152,12 +156,16 @@
 }
 
 .hud-skill__key {
+    margin: 0;
+    padding: 0;
     font-size: var(--font-size-s);
     color: #ffd84d;
     -unity-font-style: bold;
 }
 
 .hud-skill__name {
+    margin: 0;
+    padding: 0;
     font-size: var(--font-size-s);
     color: var(--color-text);
 }

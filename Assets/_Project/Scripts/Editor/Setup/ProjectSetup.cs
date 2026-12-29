@@ -21,6 +21,7 @@ using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
+using WhereAreU.Editor.Text;
 using WhereAreU.Gameplay.Backdrop;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Combat;
@@ -94,6 +95,7 @@ namespace WhereAreU.Editor
             "Assets/_Project/Settings/Input",
             "Assets/_Project/Tests/EditMode",
             "Assets/_Project/Tests/PlayMode",
+            "Assets/_Project/UI/Dev",
             "Assets/_Project/UI/Screens",
             "Assets/_Project/UI/Styles",
             "Assets/_Project/UI/Theme",
@@ -136,6 +138,7 @@ namespace WhereAreU.Editor
             }
 
             EnsureLayersAndSortingLayers(ref counters);
+            EnsureKhmerFontAssets(ref counters);
             EnsurePanelSettings(ref counters);
             EnsureSystemsPrefab(ref counters);
             EnsureMainMenuSceneAndBuildSettings(ref counters);
@@ -155,6 +158,7 @@ namespace WhereAreU.Editor
             EnsureAngkorWarBackdropPrefab(ref counters);
             EnsureSandboxMovementScene(ref counters);
             EnsureSandboxAngkorWarScene(ref counters);
+            EnsureSandboxKhmerTextScene(ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
@@ -439,6 +443,31 @@ namespace WhereAreU.Editor
             modified |= EnsureUIChild(root);
 
             return modified;
+        }
+
+        private static void EnsureKhmerFontAssets(ref SetupCounters counters)
+        {
+            var created = KhmerTextSetup.EnsureFontAssets();
+            if (created > 0)
+            {
+                counters.Created += created;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static void EnsureSandboxKhmerTextScene(ref SetupCounters counters)
+        {
+            if (KhmerTextSetup.EnsureTestScene(PanelSettingsPath))
+            {
+                counters.Created++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
         }
 
         private static void EnsurePanelSettings(ref SetupCounters counters)
