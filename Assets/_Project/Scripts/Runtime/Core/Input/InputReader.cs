@@ -59,6 +59,7 @@ namespace WhereAreU.Core.Input
         public event Action DodgePressed;
         public event Action Skill1Pressed;
         public event Action Skill2Pressed;
+        public event Action CallPressed;
         public event Action InteractPressed;
         public event Action<bool> SprintChanged;
         public event Action<bool> CrouchChanged;
@@ -333,6 +334,15 @@ namespace WhereAreU.Core.Input
             {
                 TrackDevice(context);
                 Skill2Pressed?.Invoke();
+            }
+        }
+
+        public void OnCall(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                TrackDevice(context);
+                CallPressed?.Invoke();
             }
         }
 

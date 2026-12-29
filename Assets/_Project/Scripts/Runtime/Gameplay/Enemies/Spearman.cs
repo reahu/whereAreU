@@ -5,6 +5,7 @@ using WhereAreU.Core.Audio;
 using WhereAreU.Core.Common;
 using WhereAreU.Core.Events;
 using WhereAreU.Gameplay.Combat;
+using WhereAreU.Gameplay.Level;
 
 namespace WhereAreU.Gameplay.Enemies
 {
@@ -16,7 +17,7 @@ namespace WhereAreU.Gameplay.Enemies
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(Health))]
-    public sealed class Spearman : MonoBehaviour
+    public sealed class Spearman : MonoBehaviour, ICallResponder
     {
         /// <summary>
         /// Seconds after being beaten until he is gone.
@@ -63,6 +64,24 @@ namespace WhereAreU.Gameplay.Enemies
         /// </summary>
         public bool IsInHitStop => _hitStopRemaining > 0f;
 
+        /// <inheritdoc />
+        public CallResponderKind ResponderKind => CallResponderKind.Enemy;
+
+        /// <inheritdoc />
+        public Vector2 CallPosition => transform.position;
+
+        /// <inheritdoc />
+        public bool CanRespondToCall => _brain != null && _brain.State == SpearmanState.Patrol && gameObject.activeInHierarchy;
+
+        /// <inheritdoc />
+        public void OnCallHeard(Vector2 callOrigin)
+        {
+            if (_brain != null)
+            {
+                _brain.Hear(callOrigin.x);
+            }
+        }
+
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
@@ -84,12 +103,14 @@ namespace WhereAreU.Gameplay.Enemies
         {
             _health.Damaged += OnDamaged;
             EventBus<PlayerRespawned>.Subscribe(OnPlayerRespawned);
+            CallResponderRegistry.Register(this);
         }
 
         private void OnDisable()
         {
             _health.Damaged -= OnDamaged;
             EventBus<PlayerRespawned>.Unsubscribe(OnPlayerRespawned);
+            CallResponderRegistry.Unregister(this);
         }
 
         private void FixedUpdate()

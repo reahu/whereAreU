@@ -151,6 +151,45 @@
     -unity-text-align: middle-center;
 }
 
+.hud-call-bubble {
+    position: absolute;
+    padding: 6px 14px;
+    background-color: rgba(16, 18, 26, 0.85);
+    border-width: 1px;
+    border-color: #ffd84d;
+    border-radius: var(--radius-m);
+    font-size: var(--font-size-m);
+    color: #fff4b8;
+    translate: -50% -100%;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.hud-call-bubble--visible {
+    opacity: 1;
+}
+
+.hud-call-marker {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background-color: #ffd84d;
+    border-width: 2px;
+    border-color: #1a1424;
+    border-radius: 12px;
+    translate: -50% -50%;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.hud-call-marker--visible {
+    opacity: 1;
+}
+
 .hud-hearts {
     position: absolute;
     left: 32px;

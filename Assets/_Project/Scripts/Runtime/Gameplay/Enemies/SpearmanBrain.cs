@@ -8,9 +8,22 @@ namespace WhereAreU.Gameplay.Enemies
     /// </summary>
     public sealed class SpearmanBrain
     {
+        /// <summary>
+        /// Seconds a spearman pauses to look around after walking to a heard call.
+        /// </summary>
+        public const float InvestigateWaitSeconds = 1.5f;
+
         // Closer than this he keeps his direction, so he does not flicker when the player stands on top of him.
         private const float MinTurnDistance = 0.2f;
+        private const float InvestigateArriveDistance = 0.25f;
         private const float TimeEpsilon = 1e-4f;
+
+        private enum InvestigatePhase
+        {
+            WalkingToSource = 0,
+            Waiting = 1,
+            ReturningToPost = 2,
+        }
 
         /// <summary>
         /// What the spearman can tell about the world in one step.
@@ -38,6 +51,9 @@ namespace WhereAreU.Gameplay.Enemies
         private readonly int _homeFacing;
         private float _pauseRemaining;
         private float _lostFor;
+        private float _investigateTargetX;
+        private float _investigateWaitRemaining;
+        private InvestigatePhase _investigatePhase;
 
         public SpearmanBrain(SpearmanSettings settings, float homeX, int facing)
         {
@@ -139,7 +155,28 @@ namespace WhereAreU.Gameplay.Enemies
                     }
 
                     break;
+                case SpearmanState.Investigate:
+                    Investigate(in senses, deltaTime);
+                    break;
             }
+        }
+
+        /// <summary>
+        /// Sends a patrolling spearman to inspect a sound heard at world <paramref name="sourceX"/>.
+        /// Ignored in every state other than <see cref="SpearmanState.Patrol"/>.
+        /// </summary>
+        public bool Hear(float sourceX)
+        {
+            if (State != SpearmanState.Patrol)
+            {
+                return false;
+            }
+
+            _investigateTargetX = sourceX;
+            _investigatePhase = InvestigatePhase.WalkingToSource;
+            _investigateWaitRemaining = 0f;
+            Enter(SpearmanState.Investigate);
+            return true;
         }
 
         /// <summary>
@@ -187,6 +224,68 @@ namespace WhereAreU.Gameplay.Enemies
             }
 
             Walk(in senses, _settings.PatrolSpeed);
+        }
+
+        private void Investigate(in Senses senses, float deltaTime)
+        {
+            if (Notices(in senses))
+            {
+                FaceTarget(in senses);
+                Enter(SpearmanState.Notice);
+                return;
+            }
+
+            switch (_investigatePhase)
+            {
+                case InvestigatePhase.WalkingToSource:
+                {
+                    var delta = _investigateTargetX - senses.X;
+                    if (Mathf.Abs(delta) <= InvestigateArriveDistance)
+                    {
+                        _investigatePhase = InvestigatePhase.Waiting;
+                        _investigateWaitRemaining = InvestigateWaitSeconds;
+                        return;
+                    }
+
+                    Facing = delta < 0f ? -1 : 1;
+                    if (!CanWalk(in senses))
+                    {
+                        _investigatePhase = InvestigatePhase.Waiting;
+                        _investigateWaitRemaining = InvestigateWaitSeconds;
+                        return;
+                    }
+
+                    Walk(in senses, _settings.PatrolSpeed);
+                    break;
+                }
+                case InvestigatePhase.Waiting:
+                    _investigateWaitRemaining -= deltaTime;
+                    if (_investigateWaitRemaining <= TimeEpsilon)
+                    {
+                        _investigatePhase = InvestigatePhase.ReturningToPost;
+                    }
+
+                    break;
+                case InvestigatePhase.ReturningToPost:
+                {
+                    var homeDelta = _homeX - senses.X;
+                    if (Mathf.Abs(homeDelta) <= InvestigateArriveDistance)
+                    {
+                        Enter(SpearmanState.Patrol);
+                        return;
+                    }
+
+                    Facing = homeDelta < 0f ? -1 : 1;
+                    if (!CanWalk(in senses))
+                    {
+                        Enter(SpearmanState.Patrol);
+                        return;
+                    }
+
+                    Walk(in senses, _settings.PatrolSpeed);
+                    break;
+                }
+            }
         }
 
         private void Chase(in Senses senses, float deltaTime)

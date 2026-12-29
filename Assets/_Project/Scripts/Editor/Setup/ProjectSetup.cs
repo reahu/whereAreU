@@ -23,6 +23,7 @@ using WhereAreU.Core.Text;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
 using WhereAreU.Editor.Danger;
+using WhereAreU.Editor.Level;
 using WhereAreU.Editor.Story;
 using WhereAreU.Editor.Text;
 using WhereAreU.Gameplay.Backdrop;
@@ -2507,6 +2508,7 @@ namespace WhereAreU.Editor
 
             modified |= EnsurePlayerSkillsWired(playerSkills);
             modified |= DangerSetup.EnsurePlayerCanBeHurt(root);
+            modified |= Level01Setup.EnsurePlayerCanCall(root);
 
             return modified;
         }

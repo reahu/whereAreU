@@ -231,4 +231,34 @@ namespace WhereAreU.Core.Events
             TextKey = textKey;
         }
     }
+
+    /// <summary>
+    /// Raised when Pich calls out ("Where are you?"), carrying normalized viewport coordinates above Pich.
+    /// </summary>
+    public readonly struct PlayerCalled : IEvent
+    {
+        public Vector2 ViewportPosition { get; }
+        public float DurationSeconds { get; }
+
+        public PlayerCalled(Vector2 viewportPosition, float durationSeconds)
+        {
+            ViewportPosition = viewportPosition;
+            DurationSeconds = durationSeconds;
+        }
+    }
+
+    /// <summary>
+    /// Raised when someone in hiding answers Pich's call, so the HUD can point toward them at the screen edge.
+    /// </summary>
+    public readonly struct CallAnswerMarkerRaised : IEvent
+    {
+        public Vector2 Direction { get; }
+        public float DurationSeconds { get; }
+
+        public CallAnswerMarkerRaised(Vector2 direction, float durationSeconds)
+        {
+            Direction = direction;
+            DurationSeconds = durationSeconds;
+        }
+    }
 }

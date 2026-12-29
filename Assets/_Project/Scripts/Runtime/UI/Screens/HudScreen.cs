@@ -20,6 +20,12 @@ namespace WhereAreU.UI.Screens
         private const string HintContainerName = "hint-container";
         private const string HintLabelName = "hint-label";
         private const string HintVisibleClass = "hud-hint--visible";
+        private const string CallBubbleName = "call-bubble";
+        private const string CallBubbleVisibleClass = "hud-call-bubble--visible";
+        private const string CallMarkerName = "call-marker";
+        private const string CallMarkerVisibleClass = "hud-call-marker--visible";
+        private const string CallTextKey = "title.main";
+        private const float CallEdgeMarginPercent = 6f;
         private const string ObjectiveLabelName = "objective-label";
         private const string SkillBarName = "skill-bar";
         private const string HeartsName = "hearts";
@@ -33,6 +39,8 @@ namespace WhereAreU.UI.Screens
         private readonly Label _promptLabel;
         private readonly VisualElement _hintContainer;
         private readonly Label _hintLabel;
+        private readonly Label _callBubble;
+        private readonly VisualElement _callMarker;
         private readonly Label _objectiveLabel;
         private readonly VisualElement _skillBar;
         private readonly VisualElement _hearts;
@@ -48,6 +56,8 @@ namespace WhereAreU.UI.Screens
         private string _objectiveKey = string.Empty;
         private string _hintKey = string.Empty;
         private bool _isHintVisible;
+        private float _callBubbleRemaining;
+        private float _callMarkerRemaining;
         private bool _isSubscribed;
 
         /// <summary>
@@ -61,6 +71,8 @@ namespace WhereAreU.UI.Screens
             _promptLabel = root.Q<Label>(PromptLabelName);
             _hintContainer = root.Q<VisualElement>(HintContainerName);
             _hintLabel = root.Q<Label>(HintLabelName);
+            _callBubble = root.Q<Label>(CallBubbleName);
+            _callMarker = root.Q<VisualElement>(CallMarkerName);
             _objectiveLabel = root.Q<Label>(ObjectiveLabelName);
             _skillBar = root.Q<VisualElement>(SkillBarName);
             _hearts = root.Q<VisualElement>(HeartsName);
@@ -104,6 +116,8 @@ namespace WhereAreU.UI.Screens
             if (!_isSubscribed)
             {
                 EventBus<InteractionTargetChanged>.Subscribe(OnInteractionTargetChanged);
+                EventBus<PlayerCalled>.Subscribe(OnPlayerCalled);
+                EventBus<CallAnswerMarkerRaised>.Subscribe(OnCallAnswerMarkerRaised);
                 if (Services.TryGet<InputReader>(out _boundInput))
                 {
                     _boundInput.InputDeviceChanged += OnInputDeviceChanged;
@@ -123,6 +137,7 @@ namespace WhereAreU.UI.Screens
             _skillPollItem?.Pause();
             Unsubscribe();
             SetPrompt(false, string.Empty);
+            HideCallVisuals();
         }
 
         private void Unsubscribe()
@@ -130,6 +145,8 @@ namespace WhereAreU.UI.Screens
             if (_isSubscribed)
             {
                 EventBus<InteractionTargetChanged>.Unsubscribe(OnInteractionTargetChanged);
+                EventBus<PlayerCalled>.Unsubscribe(OnPlayerCalled);
+                EventBus<CallAnswerMarkerRaised>.Unsubscribe(OnCallAnswerMarkerRaised);
                 if (_boundInput != null)
                 {
                     _boundInput.InputDeviceChanged -= OnInputDeviceChanged;
@@ -175,6 +192,59 @@ namespace WhereAreU.UI.Screens
             SetHearts(0, 0);
             _hintKey = string.Empty;
             ApplyHint();
+            HideCallVisuals();
+        }
+
+        private void OnPlayerCalled(PlayerCalled evt)
+        {
+            if (_callBubble == null)
+            {
+                return;
+            }
+
+            var text = Services.TryGet<ITextTable>(out var table) ? table.Get(CallTextKey) : string.Empty;
+            _callBubble.text = text;
+            var leftPct = Mathf.Clamp(evt.ViewportPosition.x * 100f, 10f, 90f);
+            var topPct = Mathf.Clamp((1f - evt.ViewportPosition.y) * 100f, 12f, 88f);
+            _callBubble.style.left = Length.Percent(leftPct);
+            _callBubble.style.top = Length.Percent(topPct);
+            _callBubble.EnableInClassList(CallBubbleVisibleClass, !string.IsNullOrEmpty(text));
+            _callBubbleRemaining = evt.DurationSeconds;
+        }
+
+        private void OnCallAnswerMarkerRaised(CallAnswerMarkerRaised evt)
+        {
+            if (_callMarker == null)
+            {
+                return;
+            }
+
+            var dir = evt.Direction.sqrMagnitude > 1e-4f ? evt.Direction.normalized : Vector2.right;
+            var maxAxis = Mathf.Max(Mathf.Abs(dir.x), Mathf.Abs(dir.y));
+            var edge = dir / Mathf.Max(maxAxis, 1e-4f);
+            var halfSpan = 50f - CallEdgeMarginPercent;
+            var leftPct = 50f + edge.x * halfSpan;
+            var topPct = 50f - edge.y * halfSpan;
+
+            _callMarker.style.left = Length.Percent(leftPct);
+            _callMarker.style.top = Length.Percent(topPct);
+            _callMarker.EnableInClassList(CallMarkerVisibleClass, true);
+            _callMarkerRemaining = evt.DurationSeconds;
+        }
+
+        private void HideCallVisuals()
+        {
+            _callBubbleRemaining = 0f;
+            _callMarkerRemaining = 0f;
+            if (_callBubble != null)
+            {
+                _callBubble.EnableInClassList(CallBubbleVisibleClass, false);
+            }
+
+            if (_callMarker != null)
+            {
+                _callMarker.EnableInClassList(CallMarkerVisibleClass, false);
+            }
         }
 
         private void SetHearts(int current, int max)
@@ -264,6 +334,8 @@ namespace WhereAreU.UI.Screens
 
         private void PollSkills()
         {
+            TickCallTimers(SkillPollIntervalMs * 0.001f);
+
             if (!Services.TryGet<IPlayerSkillReadout>(out var readout) || readout == null)
             {
                 if (_boundReadout != null)
@@ -322,6 +394,27 @@ namespace WhereAreU.UI.Screens
             }
 
             SetSkillBarVisible(anySlotVisible);
+        }
+
+        private void TickCallTimers(float dt)
+        {
+            if (_callBubbleRemaining > 0f)
+            {
+                _callBubbleRemaining -= dt;
+                if (_callBubbleRemaining <= 0f && _callBubble != null)
+                {
+                    _callBubble.EnableInClassList(CallBubbleVisibleClass, false);
+                }
+            }
+
+            if (_callMarkerRemaining > 0f)
+            {
+                _callMarkerRemaining -= dt;
+                if (_callMarkerRemaining <= 0f && _callMarker != null)
+                {
+                    _callMarker.EnableInClassList(CallMarkerVisibleClass, false);
+                }
+            }
         }
     }
 }

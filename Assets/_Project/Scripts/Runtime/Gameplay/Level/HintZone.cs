@@ -127,6 +127,9 @@ namespace WhereAreU.Gameplay.Level
                 case HintAction.Attack:
                     _input.AttackPressed += OnActionPressed;
                     break;
+                case HintAction.Call:
+                    _input.CallPressed += OnActionPressed;
+                    break;
             }
 
             _isSubscribed = true;
@@ -152,6 +155,9 @@ namespace WhereAreU.Gameplay.Level
                     break;
                 case HintAction.Attack:
                     _input.AttackPressed -= OnActionPressed;
+                    break;
+                case HintAction.Call:
+                    _input.CallPressed -= OnActionPressed;
                     break;
             }
 

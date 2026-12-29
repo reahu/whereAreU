@@ -28,5 +28,8 @@ namespace WhereAreU.Gameplay.Enemies
 
         /// <summary>Beaten.</summary>
         Down,
+
+        /// <summary>Walks towards a heard call, waits briefly, then returns to his post.</summary>
+        Investigate,
     }
 }
