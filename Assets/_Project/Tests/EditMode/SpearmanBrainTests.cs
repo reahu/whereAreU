@@ -184,6 +184,50 @@ namespace WhereAreU.Tests.EditMode
             Assert.That(_brain.Facing, Is.EqualTo(1));
         }
 
+        [Test]
+        public void Hear_WorksOnlyWhilePatrollingAndReturnsToPost()
+        {
+            Assert.That(_brain.Hear(4f), Is.True);
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Investigate));
+
+            // Walk to the call spot, wait 1.5 s, and return to home post.
+            var maxX = 0f;
+            var seconds = 0f;
+            while (_brain.State == SpearmanState.Investigate && seconds < 15f)
+            {
+                Step();
+                maxX = Mathf.Max(maxX, _senses.X);
+                seconds += Dt;
+            }
+
+            Assert.That(maxX, Is.GreaterThanOrEqualTo(3.7f), "Should walk to the heard position.");
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Patrol), "Should return to patrolling after waiting.");
+            Assert.That(_senses.X, Is.EqualTo(0f).Within(0.35f), "Should return to his post.");
+
+            // Ignored while chasing, winding up, staggering, or down.
+            LookAt(3f);
+            StepUntil(SpearmanState.Chase);
+            Assert.That(_brain.Hear(-3f), Is.False);
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Chase));
+
+            LookAt(1.5f);
+            StepUntil(SpearmanState.Windup);
+            Assert.That(_brain.Hear(-3f), Is.False);
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Windup));
+        }
+
+        [Test]
+        public void Hear_SeeingThePlayerAlwaysBeatsInvestigating()
+        {
+            Assert.That(_brain.Hear(5f), Is.True);
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Investigate));
+            Step();
+
+            LookAt(3f);
+            Step();
+            Assert.That(_brain.State, Is.EqualTo(SpearmanState.Notice));
+        }
+
         private void LookAt(float x, float y = 0f)
         {
             _senses.HasTarget = true;
