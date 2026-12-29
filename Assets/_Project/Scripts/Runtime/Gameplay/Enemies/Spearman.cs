@@ -23,7 +23,10 @@ namespace WhereAreU.Gameplay.Enemies
         /// </summary>
         public const float GoneSeconds = 2.2f;
 
-        private const float PushDeceleration = 20f;
+        private const float PushDeceleration = 13f;
+        private const float MaxHitStopSeconds = 0.08f;
+        private const float StaggerHopSpeed = 2.6f;
+        private const float DownHopSpeed = 3.0f;
         private const float FloorProbeDepth = 0.4f;
         private const float WallProbeDistance = 0.2f;
 
@@ -41,6 +44,8 @@ namespace WhereAreU.Gameplay.Enemies
         private int _worldMask;
         private Vector2 _home;
         private float _pushSpeed;
+        private float _hitStopRemaining;
+        private float _pendingHopSpeed;
         private bool _hasHitThisThrust;
 
         /// <summary>
@@ -52,6 +57,11 @@ namespace WhereAreU.Gameplay.Enemies
         /// His health.
         /// </summary>
         public Health Health => _health;
+
+        /// <summary>
+        /// True while paused briefly on the impact frame of a blow.
+        /// </summary>
+        public bool IsInHitStop => _hitStopRemaining > 0f;
 
         private void Awake()
         {
@@ -84,6 +94,13 @@ namespace WhereAreU.Gameplay.Enemies
 
         private void FixedUpdate()
         {
+            if (_hitStopRemaining > 0f)
+            {
+                _hitStopRemaining = Mathf.Max(0f, _hitStopRemaining - Time.fixedDeltaTime);
+                _body.linearVelocity = new Vector2(0f, _body.linearVelocity.y);
+                return;
+            }
+
             var previousState = _brain.State;
             _brain.Step(Look(), Time.fixedDeltaTime);
 
@@ -92,8 +109,19 @@ namespace WhereAreU.Gameplay.Enemies
                 OnStateEntered(_brain.State);
             }
 
+            var velocityY = _body.linearVelocity.y;
+            if (_pendingHopSpeed > 0f)
+            {
+                if (Mathf.Abs(velocityY) < 0.25f)
+                {
+                    velocityY = _pendingHopSpeed;
+                }
+
+                _pendingHopSpeed = 0f;
+            }
+
             _pushSpeed = Mathf.MoveTowards(_pushSpeed, 0f, PushDeceleration * Time.fixedDeltaTime);
-            _body.linearVelocity = new Vector2(_brain.WalkSpeed + _pushSpeed, _body.linearVelocity.y);
+            _body.linearVelocity = new Vector2(_brain.WalkSpeed + _pushSpeed, velocityY);
 
             if (_brain.State == SpearmanState.Thrust && !_hasHitThisThrust)
             {
@@ -180,7 +208,9 @@ namespace WhereAreU.Gameplay.Enemies
 
             if (_brain.State is SpearmanState.Stagger or SpearmanState.Down)
             {
+                _hitStopRemaining = Mathf.Clamp(hit.HitStopSeconds, 0f, MaxHitStopSeconds);
                 _pushSpeed = hit.Knockback.x;
+                _pendingHopSpeed = _brain.State == SpearmanState.Down ? DownHopSpeed : StaggerHopSpeed;
             }
         }
 
@@ -194,6 +224,8 @@ namespace WhereAreU.Gameplay.Enemies
             _brain.Reset();
             _health.ResetToFull();
             _pushSpeed = 0f;
+            _hitStopRemaining = 0f;
+            _pendingHopSpeed = 0f;
             _body.linearVelocity = Vector2.zero;
             _body.position = _home;
             transform.position = _home;

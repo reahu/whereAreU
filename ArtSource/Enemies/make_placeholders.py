@@ -20,6 +20,7 @@ PROPS = Path("Assets/_Project/Art/Sprites/Props")
 UI = Path("Assets/_Project/Art/UI")
 FORCE = "--force" in sys.argv
 DOWN_ONLY = "--down-only" in sys.argv
+HURT_ONLY = "--hurt-only" in sys.argv
 
 CLEAR = (0, 0, 0, 0)
 SOLDIER_SIZE = 60           # the 48 px backdrop soldier, enlarged to the hero's height
@@ -186,11 +187,8 @@ def spearman():
         arm(image, (lean - 2, 36), (hand_x, round(tip[1] - math.sin(math.radians(angle)) * 72)))
         save(image, ENEMIES, f"SPR_Spearman_Recover_{i + 1:02d}")
 
-    for i, lean in enumerate((-11, -6)):
-        image = place(body("Walk", 1), STAND_W, lean, drop=1)
-        spear(image, (30, 62), 52, 80)
-        arm(image, (lean, 38), (-1, 28))
-        save(image, ENEMIES, f"SPR_Spearman_Hurt_{i + 1:02d}")
+    for i, frame in enumerate(spearman_hurt_frames(), 1):
+        save(frame, ENEMIES, f"SPR_Spearman_Hurt_{i:02d}")
 
     for i, frame in enumerate(spearman_down_frames(), 1):
         save(frame, ENEMIES, f"SPR_Spearman_Down_{i:02d}")
@@ -204,8 +202,8 @@ def spearman():
     save(mark, ENEMIES, "SPR_Enemy_NoticeMark_01")
 
 
-def spearman_down_frames():
-    """Renders four realistic collapse-and-lie-flat frames (96x64, facing right, falling left onto y=63)."""
+def _spearman_painter():
+    """Shared articulated pixel-art painter matching SPR_Spearman_Idle_01 proportions and palette."""
     blue, blue_hi, blue_dk = c("2e3f86"), c("3e5568"), c("1f2a3a")
     ink, ink_warm = c("262029"), c("33203a")
     white, cream, ash, ash_dk = c("e6e0d0"), c("d8c49c"), c("9a8580"), c("6c5b5c")
@@ -412,7 +410,7 @@ def spearman_down_frames():
         basis_shape(layer, center, u_vec, f_vec, -half_len, half_len, -half_thick, half_thick, paint_shield)
         blit(dst, layer)
 
-    def draw_fallen_spear(dst, butt, tip):
+    def draw_spear_pose(dst, butt, tip):
         bx, by = butt
         tx, ty = tip
         dx, dy = tx - bx, ty - by
@@ -451,6 +449,42 @@ def spearman_down_frames():
             col = px[x, floor_y]
             if col[3] == 255 and col in shade:
                 px[x, floor_y] = shade[col]
+
+    return draw_leg, draw_arm, draw_torso, draw_head, draw_shield, draw_spear_pose, anchor_ground, wood_hi, wood_mid
+
+
+def spearman_hurt_frames():
+    """Renders two expressive human recoil/stumble frames (96x64, facing right, hit from right)."""
+    draw_leg, draw_arm, draw_torso, draw_head, draw_shield, draw_spear_pose, _, _, _ = _spearman_painter()
+
+    # Hurt 1: sharp pain recoil — snapped back off front foot, shield knocked wide, spear jerked high
+    h1 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_spear_pose(h1, (12, 57), (78, 6))
+    draw_leg(h1, (40, 44), (34, 53), (32, 62), (36, 62), is_back=True)
+    draw_arm(h1, (33, 31), (27, 37), (25, 44), is_back=True)
+    draw_torso(h1, (42, 44), (35, 29))
+    draw_head(h1, (34, 27), 28, helmet_extra_tilt=7)
+    draw_leg(h1, (44, 44), (51, 51), (53, 59), (57, 61), is_back=False)
+    draw_shield(h1, (58, 39), 66, 10.2, 3.3)
+    draw_arm(h1, (39, 30), (46, 35), (53, 39), is_back=False)
+
+    # Hurt 2: catching balance — crouched low in wide stumble stance, hunched grimacing, pulling shield back
+    h2 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_spear_pose(h2, (10, 55), (83, 19))
+    draw_leg(h2, (38, 47), (33, 55), (31, 62), (36, 62), is_back=True)
+    draw_arm(h2, (36, 35), (32, 42), (36, 46), is_back=True)
+    draw_torso(h2, (40, 47), (39, 32))
+    draw_head(h2, (40, 30), -6, helmet_extra_tilt=-4)
+    draw_leg(h2, (43, 47), (51, 54), (53, 62), (58, 62), is_back=False)
+    draw_shield(h2, (54, 42), 86, 10.2, 3.3)
+    draw_arm(h2, (42, 35), (46, 41), (51, 42), is_back=False)
+
+    return [h1, h2]
+
+
+def spearman_down_frames():
+    """Renders four realistic collapse-and-lie-flat frames (96x64, facing right, falling left onto y=63)."""
+    draw_leg, draw_arm, draw_torso, draw_head, draw_shield, draw_fallen_spear, anchor_ground, wood_hi, wood_mid = _spearman_painter()
 
     # Frame 1: fatal impact recoil, knees buckling, shield dropping, spear slipping loose
     f1 = Image.new("RGBA", (STAND_W, H), CLEAR)
@@ -593,6 +627,9 @@ if __name__ == "__main__":
     if DOWN_ONLY:
         for idx, frame in enumerate(spearman_down_frames(), 1):
             save(frame, ENEMIES, f"SPR_Spearman_Down_{idx:02d}")
+    elif HURT_ONLY:
+        for idx, frame in enumerate(spearman_hurt_frames(), 1):
+            save(frame, ENEMIES, f"SPR_Spearman_Hurt_{idx:02d}")
     else:
         spearman()
         hero_hurt()
