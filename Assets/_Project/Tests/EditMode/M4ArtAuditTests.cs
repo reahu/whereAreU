@@ -36,7 +36,12 @@ namespace WhereAreU.Tests.EditMode
         }
 
         // Assets are added here as each M4 art group (Groups 1–7) is converted and approved.
-        private static readonly ExpectedAsset[] s_approvedM4Assets = Array.Empty<ExpectedAsset>();
+        private static readonly ExpectedAsset[] s_approvedM4Assets =
+        {
+            // Group 1: Courtyard Look (sunset sky + cool slate palace wall with raised walkway)
+            new("Assets/_Project/Art/Cutscenes/Opening/SPR_Opening_Courtyard_Sky.png", 2560, 720),
+            new("Assets/_Project/Art/Cutscenes/Opening/SPR_Opening_Courtyard_Wall.png", 2560, 720),
+        };
 
         [TestCase(PixelArtConverter.StoryManifestRelativePath)]
         [TestCase(PixelArtConverter.EnemiesManifestRelativePath)]
