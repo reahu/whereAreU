@@ -55,6 +55,7 @@ namespace WhereAreU.Gameplay.Player
         private PlayerMotor2D _motor;
         private PlayerController _controller;
         private PlayerActions _actions;
+        private PlayerVitals _vitals;
         private int[] _clipLookup = Array.Empty<int>();
 
         private PlayerClip _currentClip;
@@ -106,6 +107,7 @@ namespace WhereAreU.Gameplay.Player
             _motor = GetComponent<PlayerMotor2D>();
             TryGetComponent(out _controller);
             TryGetComponent(out _actions);
+            TryGetComponent(out _vitals);
 
             if (_animator == null)
             {
@@ -289,6 +291,11 @@ namespace WhereAreU.Gameplay.Player
 
         private PlayerClip ResolveLocomotionClip()
         {
+            if (_vitals != null && _vitals.IsHurt)
+            {
+                return _vitals.IsDead ? PlayerClip.Down : PlayerClip.Hurt;
+            }
+
             if (_controller != null && _controller.isActiveAndEnabled)
             {
                 return _controller.CurrentState switch

@@ -22,6 +22,7 @@ using WhereAreU.Core.Settings;
 using WhereAreU.Core.Text;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
+using WhereAreU.Editor.Danger;
 using WhereAreU.Editor.Story;
 using WhereAreU.Editor.Text;
 using WhereAreU.Gameplay.Backdrop;
@@ -71,6 +72,8 @@ namespace WhereAreU.Editor
             "Assets/_Project/Art/Sprites",
             "Assets/_Project/Art/Sprites/Player",
             "Assets/_Project/Art/Sprites/Props",
+            "Assets/_Project/Art/Sprites/Enemies",
+            "Assets/_Project/Art/UI",
             "Assets/_Project/Art/Sprites/Story",
             "Assets/_Project/Art/Cutscenes/Opening",
             "Assets/_Project/Art/Animations",
@@ -168,6 +171,7 @@ namespace WhereAreU.Editor
             EnsureSandboxAngkorWarScene(ref counters);
             EnsureSandboxKhmerTextScene(ref counters);
             EnsureOpeningCutscene(ref counters);
+            CountChanges(DangerSetup.EnsureAll(CameraRigPrefabPath, PlayerPrefabPath), ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
@@ -440,6 +444,7 @@ namespace WhereAreU.Editor
             modified |= EnsureComponent<InputHost>(root);
             modified |= EnsureComponent<SaveHost>(root);
             modified |= EnsureComponent<AudioService>(root);
+            modified |= EnsureComponent<ProgressHost>(root);
             modified |= EnsureComponent<SettingsHost>(root);
             modified |= EnsureComponent<TextHost>(root);
             modified |= EnsureComponent<SceneLoader>(root);
@@ -2501,6 +2506,7 @@ namespace WhereAreU.Editor
             }
 
             modified |= EnsurePlayerSkillsWired(playerSkills);
+            modified |= DangerSetup.EnsurePlayerCanBeHurt(root);
 
             return modified;
         }

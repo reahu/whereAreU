@@ -17,6 +17,7 @@ namespace WhereAreU.Editor.Import
         private const string PlayerSpritesRootPrefix = "Assets/_Project/Art/Sprites/Player/";
         private const string PropsSpritesRootPrefix = "Assets/_Project/Art/Sprites/Props/";
         private const string StorySpritesRootPrefix = "Assets/_Project/Art/Sprites/Story/";
+        private const string EnemySpritesRootPrefix = "Assets/_Project/Art/Sprites/Enemies/";
         private const string CutscenesRootPrefix = "Assets/_Project/Art/Cutscenes/";
         private const string PlayerVfxRootPrefix = "Assets/_Project/Art/VFX/Player/";
         private const float DefaultPixelsPerUnit = 64f;
@@ -51,7 +52,8 @@ namespace WhereAreU.Editor.Import
             }
             else if (normalizedPath.StartsWith(PlayerSpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
                      normalizedPath.StartsWith(PropsSpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
-                     normalizedPath.StartsWith(StorySpritesRootPrefix, StringComparison.OrdinalIgnoreCase))
+                     normalizedPath.StartsWith(StorySpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
+                     normalizedPath.StartsWith(EnemySpritesRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 ApplyFullRectPivot(importer, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
             }

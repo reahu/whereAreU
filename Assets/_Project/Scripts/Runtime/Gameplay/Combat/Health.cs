@@ -29,6 +29,11 @@ namespace WhereAreU.Gameplay.Combat
         public bool IsDepleted => Current <= 0;
 
         /// <summary>
+        /// Set by the owner of this health. Hits are ignored while it returns true.
+        /// </summary>
+        public Func<bool> IsProtected { get; set; }
+
+        /// <summary>
         /// Raised whenever a valid hit reduces current health.
         /// </summary>
         public event Action<HitInfo> Damaged;
@@ -59,7 +64,7 @@ namespace WhereAreU.Gameplay.Combat
         /// <inheritdoc />
         public bool ReceiveHit(in HitInfo hit)
         {
-            if (hit.Damage <= 0 || Current <= 0)
+            if (hit.Damage <= 0 || Current <= 0 || (IsProtected != null && IsProtected()))
             {
                 return false;
             }

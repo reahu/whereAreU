@@ -65,6 +65,50 @@ namespace WhereAreU.Core.Events
     }
 
     /// <summary>
+    /// Raised when the player's health changes, and once when the player spawns.
+    /// </summary>
+    public readonly struct PlayerHealthChanged : IEvent
+    {
+        public int Current { get; }
+        public int Max { get; }
+
+        public PlayerHealthChanged(int current, int max)
+        {
+            Current = current;
+            Max = max;
+        }
+    }
+
+    /// <summary>
+    /// Raised when the player has no health left.
+    /// </summary>
+    public readonly struct PlayerDied : IEvent
+    {
+    }
+
+    /// <summary>
+    /// Raised when the player is back at the last checkpoint after dying.
+    /// </summary>
+    public readonly struct PlayerRespawned : IEvent
+    {
+    }
+
+    /// <summary>
+    /// Raised when the player reaches a checkpoint that was not the current one.
+    /// </summary>
+    public readonly struct CheckpointReached : IEvent
+    {
+        public string Scene { get; }
+        public string CheckpointId { get; }
+
+        public CheckpointReached(string scene, string checkpointId)
+        {
+            Scene = scene;
+            CheckpointId = checkpointId;
+        }
+    }
+
+    /// <summary>
     /// Raised when the player's currently focused interactable target changes.
     /// </summary>
     public readonly struct InteractionTargetChanged : IEvent

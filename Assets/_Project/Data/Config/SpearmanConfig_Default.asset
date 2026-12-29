@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12185ae58532d504eaadc2f9b6f962a2, type: 3}
+  m_Name: SpearmanConfig_Default
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Enemies.SpearmanConfig
+  _settings:
+    PatrolRange: 3
+    PatrolSpeed: 1.4
+    PatrolPause: 0.9
+    SightRange: 7
+    HearingRange: 2.5
+    SenseHeight: 2.5
+    NoticeSeconds: 0.35
+    LoseRange: 10
+    LoseSeconds: 2
+    ChaseSpeed: 2.6
+    AttackRange: 1.9
+    AttackHeight: 0.9
+    WindupSeconds: 0.5
+    ThrustSeconds: 0.14
+    ThrustSpeed: 2
+    RecoverSeconds: 0.8
+    StaggerSeconds: 0.4
+  _spearOffset: {x: 1.05, y: 0.5}
+  _spearSize: {x: 1.5, y: 0.35}
+  _damage: 1
+  _noticeSfx: {fileID: 0}
+  _thrustSfx: {fileID: 0}

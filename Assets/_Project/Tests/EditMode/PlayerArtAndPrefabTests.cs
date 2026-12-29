@@ -51,7 +51,7 @@ namespace WhereAreU.Tests.EditMode
             var expectedPngs = PlayerArtLayout.GetAllExpectedPngs();
             var failures = new StringBuilder();
 
-            Assert.That(expectedPngs.Count, Is.EqualTo(39), "Expected 39 player PNGs (14 locomotion + 25 action/skill).");
+            Assert.That(expectedPngs.Count, Is.EqualTo(43), "Expected 43 player PNGs (14 locomotion + 25 action/skill + 4 hurt and down).");
 
             for (var i = 0; i < expectedPngs.Count; i++)
             {

@@ -8,7 +8,8 @@ using WhereAreU.Core.Text;
 namespace WhereAreU.UI.Screens
 {
     /// <summary>
-    /// Gameplay HUD displaying the current goal from <see cref="ObjectiveChanged"/>, contextual interaction prompts
+    /// Gameplay HUD displaying the player's hearts from <see cref="PlayerHealthChanged"/>, the current goal from
+    /// <see cref="ObjectiveChanged"/>, contextual interaction prompts
     /// from <see cref="InteractionTargetChanged"/> and the bottom-left skill cooldown bar polled from <see cref="IPlayerSkillReadout"/>.
     /// </summary>
     public sealed class HudScreen : UIScreen
@@ -17,6 +18,9 @@ namespace WhereAreU.UI.Screens
         private const string PromptLabelName = "interaction-prompt-label";
         private const string ObjectiveLabelName = "objective-label";
         private const string SkillBarName = "skill-bar";
+        private const string HeartsName = "hearts";
+        private const string HeartClass = "hud-heart";
+        private const string EmptyHeartClass = "hud-heart--empty";
         private const int SkillSlotCount = 2;
         private const long SkillPollIntervalMs = 50;
         private const float CooldownEpsilon = 0.01f;
@@ -25,6 +29,7 @@ namespace WhereAreU.UI.Screens
         private readonly Label _promptLabel;
         private readonly Label _objectiveLabel;
         private readonly VisualElement _skillBar;
+        private readonly VisualElement _hearts;
         private readonly Label[] _skillNameLabels = new Label[SkillSlotCount];
         private readonly VisualElement[] _skillOverlays = new VisualElement[SkillSlotCount];
         private readonly float[] _lastCooldown01 = { -1f, -1f };
@@ -40,6 +45,7 @@ namespace WhereAreU.UI.Screens
             _promptLabel = root.Q<Label>(PromptLabelName);
             _objectiveLabel = root.Q<Label>(ObjectiveLabelName);
             _skillBar = root.Q<VisualElement>(SkillBarName);
+            _hearts = root.Q<VisualElement>(HeartsName);
 
             for (var i = 0; i < SkillSlotCount; i++)
             {
@@ -51,8 +57,10 @@ namespace WhereAreU.UI.Screens
             SetSkillBarVisible(false);
             ApplyObjective();
 
-            // Goals are set during cutscenes, while the HUD is hidden, so this stays subscribed.
+            // Goals and hearts are set during cutscenes, while the HUD is hidden, so these stay subscribed.
             EventBus<ObjectiveChanged>.Subscribe(OnObjectiveChanged);
+            EventBus<PlayerHealthChanged>.Subscribe(OnPlayerHealthChanged);
+            EventBus<PlayerDespawned>.Subscribe(OnPlayerDespawned);
 
             _skillPollItem = root.schedule.Execute(PollSkills).Every(SkillPollIntervalMs);
             _skillPollItem.Pause();
@@ -63,6 +71,8 @@ namespace WhereAreU.UI.Screens
         {
             _skillPollItem?.Pause();
             EventBus<ObjectiveChanged>.Unsubscribe(OnObjectiveChanged);
+            EventBus<PlayerHealthChanged>.Unsubscribe(OnPlayerHealthChanged);
+            EventBus<PlayerDespawned>.Unsubscribe(OnPlayerDespawned);
             Unsubscribe();
         }
 
@@ -104,6 +114,41 @@ namespace WhereAreU.UI.Screens
         {
             _objectiveKey = evt.TextKey;
             ApplyObjective();
+        }
+
+        private void OnPlayerHealthChanged(PlayerHealthChanged evt)
+        {
+            SetHearts(evt.Current, evt.Max);
+        }
+
+        private void OnPlayerDespawned(PlayerDespawned _)
+        {
+            SetHearts(0, 0);
+        }
+
+        private void SetHearts(int current, int max)
+        {
+            if (_hearts == null)
+            {
+                return;
+            }
+
+            while (_hearts.childCount > max)
+            {
+                _hearts.RemoveAt(_hearts.childCount - 1);
+            }
+
+            while (_hearts.childCount < max)
+            {
+                var heart = new VisualElement { pickingMode = PickingMode.Ignore };
+                heart.AddToClassList(HeartClass);
+                _hearts.Add(heart);
+            }
+
+            for (var i = 0; i < max; i++)
+            {
+                _hearts[i].EnableInClassList(EmptyHeartClass, i >= current);
+            }
         }
 
         private void ApplyObjective()

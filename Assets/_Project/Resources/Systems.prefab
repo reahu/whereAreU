@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 6813034394993532216}
   - component: {fileID: 6640853211450516945}
   - component: {fileID: 3053809658857489803}
+  - component: {fileID: 2768395604354805517}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -246,3 +247,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Text.TextHost
   _table: {fileID: 11400000, guid: a1f95a753311ec348a77cf55652df025, type: 2}
+--- !u!114 &2768395604354805517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5659690468333994453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8e0547fc1150534d8a195a844f36a8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Core::WhereAreU.Core.Save.ProgressHost

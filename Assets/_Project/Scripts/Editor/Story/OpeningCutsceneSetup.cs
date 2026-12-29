@@ -124,17 +124,25 @@ namespace WhereAreU.Editor.Story
             return true;
         }
 
-        /// <summary>
-        /// Makes the level's global light reach every sorting layer. Sprites on a layer without light are black.
-        /// </summary>
         private static Light2D PrepareLight()
         {
             var light = GameObject.Find(LightName).GetComponent<Light2D>();
-            light.targetSortingLayers = Array.ConvertAll(SortingLayer.layers, layer => layer.id);
+            LightEverySortingLayer(light);
             return light;
         }
 
-        private static GameObject BuildCourtyard()
+        /// <summary>
+        /// Makes a light reach every sorting layer. Sprites on a layer without light are black.
+        /// </summary>
+        internal static void LightEverySortingLayer(Light2D light)
+        {
+            light.targetSortingLayers = Array.ConvertAll(SortingLayer.layers, layer => layer.id);
+        }
+
+        /// <summary>
+        /// Builds the palace courtyard: sky, fires, wall, floor and side walls, 40 units wide around x = 0.
+        /// </summary>
+        internal static GameObject BuildCourtyard()
         {
             var courtyard = new GameObject("Courtyard");
             var bottom = new Vector2(0f, StageBottomY);
@@ -154,7 +162,7 @@ namespace WhereAreU.Editor.Story
             return courtyard;
         }
 
-        private static PolygonCollider2D BuildCameraBounds()
+        internal static PolygonCollider2D BuildCameraBounds()
         {
             var bounds = new GameObject("CameraBounds") { layer = Layers.Trigger }.AddComponent<PolygonCollider2D>();
             bounds.isTrigger = true;
@@ -168,7 +176,7 @@ namespace WhereAreU.Editor.Story
             return bounds;
         }
 
-        private static void BuildCameraRig(string cameraRigPrefabPath, Collider2D bounds)
+        internal static void BuildCameraRig(string cameraRigPrefabPath, Collider2D bounds)
         {
             var rig = InstantiatePrefab(cameraRigPrefabPath);
             var confiner = rig.GetComponentInChildren<CinemachineConfiner2D>();

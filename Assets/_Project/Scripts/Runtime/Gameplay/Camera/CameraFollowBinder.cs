@@ -25,12 +25,14 @@ namespace WhereAreU.Gameplay.Camera
         {
             EventBus<PlayerSpawned>.Subscribe(OnPlayerSpawned);
             EventBus<PlayerDespawned>.Subscribe(OnPlayerDespawned);
+            EventBus<PlayerRespawned>.Subscribe(OnPlayerRespawned);
         }
 
         private void OnDisable()
         {
             EventBus<PlayerSpawned>.Unsubscribe(OnPlayerSpawned);
             EventBus<PlayerDespawned>.Unsubscribe(OnPlayerDespawned);
+            EventBus<PlayerRespawned>.Unsubscribe(OnPlayerRespawned);
         }
 
         /// <summary>
@@ -54,6 +56,14 @@ namespace WhereAreU.Gameplay.Camera
                 _cinemachineCamera.Follow = evt.Player;
 
                 // Start on the player instead of gliding over from wherever the camera was.
+                _cinemachineCamera.PreviousStateIsValid = false;
+            }
+        }
+
+        private void OnPlayerRespawned(PlayerRespawned _)
+        {
+            if (_cinemachineCamera != null)
+            {
                 _cinemachineCamera.PreviousStateIsValid = false;
             }
         }

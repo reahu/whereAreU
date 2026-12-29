@@ -17,5 +17,7 @@ namespace WhereAreU.Gameplay.Player
         Dodge = 8,
         SkillLunge = 9,
         SkillThrow = 10,
+        Hurt = 11,
+        Down = 12,
     }
 }

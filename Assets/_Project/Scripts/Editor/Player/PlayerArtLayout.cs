@@ -141,6 +141,8 @@ namespace WhereAreU.Editor.Player
             new(PlayerClip.Dodge, "Dodge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
             new(PlayerClip.SkillLunge, "SkillLunge", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
             new(PlayerClip.SkillThrow, "SkillThrow", 3, 12f, false, ActionSpriteWidth, ActionSpriteHeight, AngkorWarLayout.FrameRule.Grounded),
+            new(PlayerClip.Hurt, "Hurt", 2, 6f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Free),
+            new(PlayerClip.Down, "Down", 2, 8f, false, SpriteWidth, SpriteHeight, AngkorWarLayout.FrameRule.Free),
         };
 
         private static readonly CombatSpriteSpec[] s_vfxSprites =

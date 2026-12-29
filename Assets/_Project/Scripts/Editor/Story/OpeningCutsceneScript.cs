@@ -49,7 +49,7 @@ namespace WhereAreU.Editor.Story
         private static readonly Color s_afternoon = new(1f, 0.9f, 0.7f);
         private static readonly Color s_lateAfternoon = new(1f, 0.66f, 0.42f);
         private static readonly Color s_sunset = new(0.86f, 0.4f, 0.34f);
-        private static readonly Color s_fireNight = new(1f, 0.82f, 0.74f);
+        internal static readonly Color FireNight = new(1f, 0.82f, 0.74f);
 
         private readonly List<CutsceneStep> _steps = new();
 
@@ -204,7 +204,7 @@ namespace WhereAreU.Editor.Story
             }
 
             Wide("Courtyard", -8f);
-            Light("Fire in the sky", s_fireNight, 0f);
+            Light("Fire in the sky", FireNight, 0f);
             Sound("Distant fire", "DistantFire");
             Place("Pich outside", Hero, CourtyardDoorX, CutsceneClip.Run, Right);
             Place("Keo outside", Friend, CourtyardDoorX + 1f, CutsceneClip.Run, Right);

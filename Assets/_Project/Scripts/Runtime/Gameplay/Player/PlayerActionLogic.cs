@@ -244,6 +244,21 @@ namespace WhereAreU.Gameplay.Player
         }
 
         /// <summary>
+        /// Ends the current action at once and forgets any buffered press. Cooldowns keep running.
+        /// </summary>
+        public void Interrupt()
+        {
+            _bufferedIntent = BufferedIntent.None;
+            _bufferAge = 0f;
+            _hitStopRemaining = 0f;
+
+            if (CurrentAction != PlayerAction.None)
+            {
+                FinishCurrentAction(grounded: false, allowComboWindow: false);
+            }
+        }
+
+        /// <summary>
         /// Advances the action state machine by one fixed step.
         /// </summary>
         public void Step(in StepInput input)

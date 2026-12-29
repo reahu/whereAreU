@@ -58,6 +58,8 @@ namespace WhereAreU.Gameplay.Player
 
         private int _activeSkillRunnerSlot = -1;
         private bool _wasInDodge;
+        private bool _isBlocked;
+        private MotorConstraints _blockedConstraints;
 
         public PlayerCombatConfig Config => _config;
         public PlayerAction CurrentAction => _logic != null ? _logic.CurrentAction : PlayerAction.None;
@@ -110,6 +112,33 @@ namespace WhereAreU.Gameplay.Player
         public void NotifyJumpPressed()
         {
             _queuedJump = true;
+        }
+
+        /// <summary>
+        /// Takes control away: ends the current action, ignores presses and applies <paramref name="constraints"/>
+        /// to the motor until <see cref="Unblock"/>. Cooldowns keep running.
+        /// </summary>
+        public void Block(in MotorConstraints constraints)
+        {
+            _blockedConstraints = constraints;
+            if (_isBlocked)
+            {
+                return;
+            }
+
+            _isBlocked = true;
+            EnsureLogic();
+            _logic.Interrupt();
+            _wasInDodge = false;
+            EndSkillRunner();
+        }
+
+        /// <summary>
+        /// Gives control back after <see cref="Block"/>.
+        /// </summary>
+        public void Unblock()
+        {
+            _isBlocked = false;
         }
 
         /// <summary>
@@ -297,6 +326,12 @@ namespace WhereAreU.Gameplay.Player
             {
                 EnsureLogic();
 
+                if (_isBlocked)
+                {
+                    StepWhileBlocked();
+                    return;
+                }
+
                 if (_logic.CurrentAction == PlayerAction.None)
                 {
                     _logic.SyncFacingWhenIdle(_motor.FacingDirection);
@@ -317,11 +352,7 @@ namespace WhereAreU.Gameplay.Player
                     Dt = Time.fixedDeltaTime,
                 };
 
-                _queuedAttack = false;
-                _queuedDodge = false;
-                _queuedSkill0 = false;
-                _queuedSkill1 = false;
-                _queuedJump = false;
+                ClearQueuedPresses();
 
                 _logic.Step(in stepInput);
 
@@ -331,9 +362,7 @@ namespace WhereAreU.Gameplay.Player
                      _logic.ActiveSkillSlot != _activeSkillRunnerSlot ||
                      _logic.ActionStartedThisStep))
                 {
-                    var finishedSlot = _activeSkillRunnerSlot;
-                    _activeSkillRunnerSlot = -1;
-                    _skillHooks?.OnSkillEnd(finishedSlot);
+                    EndSkillRunner();
                 }
 
                 // Handle dodge exit speed clamp.
@@ -380,6 +409,35 @@ namespace WhereAreU.Gameplay.Player
                 ApplyConstraintsAndExecuteStep(Time.fixedDeltaTime, previousAction, previousSkillSlot);
                 UpdateSlashVisual();
             }
+        }
+
+        private void StepWhileBlocked()
+        {
+            ClearQueuedPresses();
+            _logic.Step(new PlayerActionLogic.StepInput { Grounded = _motor.IsGrounded, Dt = Time.fixedDeltaTime });
+            _motor.SetConstraints(in _blockedConstraints);
+            UpdateSlashVisual();
+        }
+
+        private void ClearQueuedPresses()
+        {
+            _queuedAttack = false;
+            _queuedDodge = false;
+            _queuedSkill0 = false;
+            _queuedSkill1 = false;
+            _queuedJump = false;
+        }
+
+        private void EndSkillRunner()
+        {
+            if (_activeSkillRunnerSlot < 0)
+            {
+                return;
+            }
+
+            var finishedSlot = _activeSkillRunnerSlot;
+            _activeSkillRunnerSlot = -1;
+            _skillHooks?.OnSkillEnd(finishedSlot);
         }
 
         private void ApplyConstraintsAndExecuteStep(float dt, PlayerAction previousAction, int previousSkillSlot)

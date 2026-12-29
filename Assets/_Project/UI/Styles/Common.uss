@@ -124,10 +124,28 @@
     color: var(--color-text);
 }
 
+.hud-hearts {
+    position: absolute;
+    left: 32px;
+    top: 28px;
+    flex-direction: row;
+}
+
+.hud-heart {
+    width: 48px;
+    height: 48px;
+    margin-right: 6px;
+    background-image: url("../../Art/UI/SPR_UI_Heart_Full.png");
+}
+
+.hud-heart--empty {
+    background-image: url("../../Art/UI/SPR_UI_Heart_Empty.png");
+}
+
 .hud-objective {
     position: absolute;
     left: 32px;
-    top: 32px;
+    top: 92px;
     max-width: 640px;
     padding: 10px 20px;
     background-color: var(--color-surface);
