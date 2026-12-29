@@ -163,7 +163,8 @@ namespace WhereAreU.Tests.EditMode
         {
             LookAt(1.5f);
             StepUntil(SpearmanState.Windup);
-            _brain.TakeHit(isLethal: true, attackerSide: 1);
+            _brain.TakeHit(isLethal: true, attackerSide: -1);
+            Assert.That(_brain.Facing, Is.EqualTo(-1), "Turns to face the fatal blow so he collapses away from the attacker.");
             for (var i = 0; i < 200; i++)
             {
                 Step();

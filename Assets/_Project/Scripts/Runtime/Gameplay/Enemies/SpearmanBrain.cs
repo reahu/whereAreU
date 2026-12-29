@@ -156,6 +156,7 @@ namespace WhereAreU.Gameplay.Enemies
 
             if (isLethal)
             {
+                Facing = attackerSide < 0 ? -1 : 1;
                 Enter(SpearmanState.Down);
             }
             else if (State != SpearmanState.Windup && State != SpearmanState.Thrust)

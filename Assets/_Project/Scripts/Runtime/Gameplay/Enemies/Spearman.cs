@@ -175,7 +175,8 @@ namespace WhereAreU.Gameplay.Enemies
 
         private void OnDamaged(HitInfo hit)
         {
-            _brain.TakeHit(_health.IsDepleted, hit.Knockback.x > 0f ? -1 : 1);
+            var attackerSide = hit.Knockback.x == 0f ? _brain.Facing : (hit.Knockback.x > 0f ? -1 : 1);
+            _brain.TakeHit(_health.IsDepleted, attackerSide);
 
             if (_brain.State is SpearmanState.Stagger or SpearmanState.Down)
             {

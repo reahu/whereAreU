@@ -19,6 +19,7 @@ ENEMIES = Path("Assets/_Project/Art/Sprites/Enemies")
 PROPS = Path("Assets/_Project/Art/Sprites/Props")
 UI = Path("Assets/_Project/Art/UI")
 FORCE = "--force" in sys.argv
+DOWN_ONLY = "--down-only" in sys.argv
 
 CLEAR = (0, 0, 0, 0)
 SOLDIER_SIZE = 60           # the 48 px backdrop soldier, enlarged to the hero's height
@@ -191,9 +192,8 @@ def spearman():
         arm(image, (lean, 38), (-1, 28))
         save(image, ENEMIES, f"SPR_Spearman_Hurt_{i + 1:02d}")
 
-    for i in range(4):
-        fallen = soldier_frame("Die", 1 + i).resize((SOLDIER_SIZE, SOLDIER_SIZE), Image.NEAREST)
-        save(place(fallen, STAND_W), ENEMIES, f"SPR_Spearman_Down_{i + 1:02d}")
+    for i, frame in enumerate(spearman_down_frames(), 1):
+        save(frame, ENEMIES, f"SPR_Spearman_Down_{i:02d}")
 
     mark = Image.new("RGBA", (12, 22), CLEAR)
     draw = ImageDraw.Draw(mark)
@@ -202,6 +202,305 @@ def spearman():
     draw.rectangle((4, 2, 7, 12), c("ffd84d"))
     draw.rectangle((4, 17, 7, 19), c("ffd84d"))
     save(mark, ENEMIES, "SPR_Enemy_NoticeMark_01")
+
+
+def spearman_down_frames():
+    """Renders four realistic collapse-and-lie-flat frames (96x64, facing right, falling left onto y=63)."""
+    blue, blue_hi, blue_dk = c("2e3f86"), c("3e5568"), c("1f2a3a")
+    ink, ink_warm = c("262029"), c("33203a")
+    white, cream, ash, ash_dk = c("e6e0d0"), c("d8c49c"), c("9a8580"), c("6c5b5c")
+    skin_hi, skin_mid, skin_dk = c("d0683a"), c("8c5a3c"), c("5e2a3c")
+    wood_mid, wood_hi = c("86715d"), c("b09a7a")
+    red, red_dk = c("d91e2a"), c("8a1f1f")
+    floor_y = H - 1
+
+    def blit(dst, layer):
+        lp, dp = layer.load(), dst.load()
+        for y in range(H):
+            for x in range(STAND_W):
+                if lp[x, y][3] > 0:
+                    dp[x, y] = lp[x, y]
+
+    def capsule(layer, p0, p1, r0, r1, hi, mid, dk):
+        x0, y0 = p0
+        x1, y1 = p1
+        dx, dy = x1 - x0, y1 - y0
+        seg_sq = dx * dx + dy * dy
+        lx, ly = 0.35, -0.94
+        pad = int(math.ceil(max(r0, r1))) + 1
+        px = layer.load()
+        for y in range(max(0, int(math.floor(min(y0, y1))) - pad), min(H - 1, int(math.ceil(max(y0, y1))) + pad) + 1):
+            for x in range(max(0, int(math.floor(min(x0, x1))) - pad), min(STAND_W - 1, int(math.ceil(max(x0, x1))) + pad) + 1):
+                t = 0.0 if seg_sq < 1e-6 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / seg_sq))
+                cx, cy = x0 + t * dx, y0 + t * dy
+                r = r0 + (r1 - r0) * t
+                vx, vy = x - cx, y - cy
+                if math.hypot(vx, vy) <= r:
+                    dot = (vx * lx + vy * ly) / (r + 1e-6)
+                    px[x, y] = hi if dot > 0.30 else (dk if dot < -0.25 else mid)
+
+    def basis_shape(layer, origin, u_vec, f_vec, u_min, u_max, f_min, f_max, paint_fn):
+        ox, oy = origin
+        ux, uy = u_vec
+        fx, fy = f_vec
+        corners = [(ox + u * ux + f * fx, oy + u * uy + f * fy) for u in (u_min, u_max) for f in (f_min, f_max)]
+        px = layer.load()
+        for y in range(max(0, int(math.floor(min(p[1] for p in corners))) - 1), min(H - 1, int(math.ceil(max(p[1] for p in corners))) + 1) + 1):
+            for x in range(max(0, int(math.floor(min(p[0] for p in corners))) - 1), min(STAND_W - 1, int(math.ceil(max(p[0] for p in corners))) + 1) + 1):
+                rx, ry = x - ox, y - oy
+                u = rx * ux + ry * uy
+                f = rx * fx + ry * fy
+                if u_min <= u <= u_max and f_min <= f <= f_max:
+                    col = paint_fn(u, f)
+                    if col is not None:
+                        px[x, y] = col
+
+    def angle_basis(tilt_back_deg):
+        rad = math.radians(tilt_back_deg)
+        return (-math.sin(rad), -math.cos(rad)), (math.cos(rad), -math.sin(rad))
+
+    def draw_leg(dst, hip, knee, ankle, toe, is_back=False):
+        layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+        s_hi, s_mid = (skin_mid, skin_dk) if is_back else (skin_hi, skin_mid)
+        t_hi, t_mid = (blue, blue_dk) if is_back else (blue_hi, blue)
+        cuff_mid = blue_dk if is_back else blue_hi
+        capsule(layer, knee, ankle, 2.1, 1.7, s_hi, s_mid, skin_dk)
+        capsule(layer, ankle, toe, 1.65, 1.35, s_hi, s_mid, skin_dk)
+        capsule(layer, hip, knee, 3.4, 2.6, t_hi, t_mid, blue_dk)
+        dx, dy = knee[0] - hip[0], knee[1] - hip[1]
+        length = math.hypot(dx, dy) or 1.0
+        c0 = (knee[0] - dx / length * 2.2, knee[1] - dy / length * 2.2)
+        c1 = (knee[0] + dx / length * 0.5, knee[1] + dy / length * 0.5)
+        capsule(layer, c0, c1, 2.55, 2.4, blue_hi, cuff_mid, blue_dk)
+        blit(dst, layer)
+
+    def draw_arm(dst, shoulder, elbow, hand, is_back=False):
+        layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+        sl_hi, sl_mid = (blue, blue_dk) if is_back else (blue_hi, blue)
+        sk_hi, sk_mid = (skin_mid, skin_dk) if is_back else (skin_hi, skin_mid)
+        capsule(layer, elbow, hand, 1.7, 1.45, sk_hi, sk_mid, skin_dk)
+        capsule(layer, hand, hand, 1.8, 1.8, sk_hi, sk_mid, skin_dk)
+        capsule(layer, shoulder, elbow, 2.45, 2.05, sl_hi, sl_mid, blue_dk)
+        dx, dy = elbow[0] - shoulder[0], elbow[1] - shoulder[1]
+        length = math.hypot(dx, dy) or 1.0
+        c0 = (elbow[0] - dx / length * 1.4, elbow[1] - dy / length * 1.4)
+        capsule(layer, c0, elbow, 2.05, 1.95, blue_hi if not is_back else blue_dk, blue_dk, blue_dk)
+        blit(dst, layer)
+
+    def draw_torso(dst, hip, shoulder):
+        layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+        dx, dy = shoulder[0] - hip[0], shoulder[1] - hip[1]
+        length = math.hypot(dx, dy) or 1.0
+        u_vec = (dx / length, dy / length)
+        f_vec = (-u_vec[1], u_vec[0])
+
+        def paint_tunic(u, f):
+            t = u / length
+            if t < -0.20 or t > 1.15:
+                return None
+            f_front = 5.5 + 0.9 * math.sin(max(0.0, min(1.0, t)) * math.pi)
+            f_back = -5.1 - 0.6 * math.sin(max(0.0, min(1.0, t)) * math.pi)
+            if t > 0.86:
+                s = (t - 0.86) / 0.29
+                f_front -= 2.3 * s * s
+                f_back += 2.0 * s * s
+            if t < 0.04:
+                s = (0.04 - t) / 0.24
+                f_front -= 1.8 * s * s
+                f_back += 1.5 * s * s
+            if f > f_front or f < f_back:
+                return None
+            if f < f_back + 1.25:
+                return blue_dk
+            if -0.15 <= t <= 0.26:
+                if abs(f - 0.9) <= 2.4:
+                    if f > 1.6:
+                        return white if t < 0.08 else cream
+                    return (cream if t < 0.14 else ash) if f > -0.2 else ash_dk
+                if 0.11 <= t <= 0.26:
+                    return cream if f > 0.5 else (ash if f > -2.2 else ash_dk)
+            if 0.26 < t < 0.85 and 0.8 <= f <= 2.5:
+                if f > 1.7:
+                    return ash if int(round(u)) % 2 == 0 else blue_hi
+                return ash_dk if int(round(u)) % 3 == 0 else blue_dk
+            if 0.84 <= t <= 0.96 and f > -1.8:
+                return ash if f > 0.8 else blue_hi
+            if f > f_front - 1.4:
+                return blue_hi if t > 0.35 else blue
+            if (int(round(u * 0.8 + f * 0.8)) % 5 == 0) and f < 1.5:
+                return blue_dk
+            return blue
+
+        basis_shape(layer, hip, u_vec, f_vec, -4.0, length + 3.0, -7.0, 7.5, paint_tunic)
+        blit(dst, layer)
+
+    def draw_head(dst, neck, tilt_back_deg, helmet_extra_tilt=0.0, helmet_shift=(0.0, 0.0)):
+        u_vec, f_vec = angle_basis(tilt_back_deg)
+        ux, uy = u_vec
+        fx, fy = f_vec
+
+        def pt(up, fwd):
+            return (neck[0] + up * ux + fwd * fx, neck[1] + up * uy + fwd * fy)
+
+        head_layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+        capsule(head_layer, pt(-1.5, -0.2), pt(1.5, 0.2), 2.3, 2.0, skin_mid, skin_dk, blue_dk)
+
+        def paint_head(u, f):
+            if (u / 3.7) ** 2 + (f / 3.6) ** 2 > 1.0:
+                return None
+            if f < -0.9:
+                return blue_dk
+            if u > 1.6:
+                return ink_warm
+            if 0.3 <= u <= 1.5 and f > 0.7:
+                return skin_dk
+            if -2.8 <= u <= 1.2 and abs(f + 0.4) <= 0.7:
+                return ash
+            if f > 1.3 and u < 0.9:
+                return skin_hi
+            return skin_dk if (u < -2.0 or f < 0.0) else skin_mid
+
+        basis_shape(head_layer, pt(3.2, 0.5), u_vec, f_vec, -4.0, 4.0, -4.0, 4.0, paint_head)
+        blit(dst, head_layer)
+
+        hu_vec, hf_vec = angle_basis(tilt_back_deg + helmet_extra_tilt)
+        helm_base = (neck[0] + 5.5 * ux - 0.3 * fx + helmet_shift[0], neck[1] + 5.5 * uy - 0.3 * fy + helmet_shift[1])
+        helm_layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+
+        def paint_helmet(u, f):
+            if -4.2 <= u < -0.5 and -4.8 <= f <= -1.4:
+                return blue if f > -3.6 else blue_dk
+            if -1.0 <= u <= 1.0 and -7.4 <= f <= 7.6:
+                if u < -0.2:
+                    return ink
+                if abs(f) > 5.8:
+                    return blue_dk
+                return blue_hi if f > -2.0 else blue_dk
+            if 1.0 < u <= 6.4:
+                t = (u - 1.0) / 5.4
+                half_w = 5.4 * (1.0 - 0.72 * (t ** 1.15))
+                if abs(f) <= half_w:
+                    if u <= 2.1:
+                        return cream if f > 0.0 else ash
+                    if f > half_w - 1.5:
+                        return blue_hi
+                    return blue_dk if f < -half_w + 1.6 else blue
+            if 6.4 < u <= 8.2 and abs(f) <= 0.75:
+                return ash if u < 7.5 else cream
+            return None
+
+        basis_shape(helm_layer, helm_base, hu_vec, hf_vec, -4.5, 9.0, -8.5, 8.5, paint_helmet)
+        blit(dst, helm_layer)
+
+    def draw_shield(dst, center, angle_deg, half_len=10.2, half_thick=3.3):
+        layer = Image.new("RGBA", (STAND_W, H), CLEAR)
+        rad = math.radians(angle_deg)
+        u_vec = (math.cos(rad), math.sin(rad))
+        f_vec = (-math.sin(rad), math.cos(rad))
+
+        def paint_shield(u, f):
+            if abs(u) > half_len - 1.0 and abs(f) > half_thick - 0.8:
+                return None
+            if abs(f) > half_thick - 0.85 or abs(u) > half_len - 0.85:
+                return WOOD_DARK if f > 0 else wood_mid
+            if f < -half_thick + 1.6:
+                return wood_mid if abs(u) < half_len - 1.5 else wood_hi
+            if abs(u) < 1.1:
+                return wood_mid
+            return WOOD if f < 0.6 else WOOD_DARK
+
+        basis_shape(layer, center, u_vec, f_vec, -half_len, half_len, -half_thick, half_thick, paint_shield)
+        blit(dst, layer)
+
+    def draw_fallen_spear(dst, butt, tip):
+        bx, by = butt
+        tx, ty = tip
+        dx, dy = tx - bx, ty - by
+        length = math.hypot(dx, dy)
+        if length < 2:
+            return
+        ux, uy = dx / length, dy / length
+        px, py = -uy, ux
+        if py > 0:
+            px, py = -px, -py
+        steps = int(math.ceil(length * 1.5))
+        for i in range(steps + 1):
+            d = length * (i / steps)
+            from_tip = length - d
+            x, y = bx + ux * d, by + uy * d
+            if from_tip < 9.5:
+                t = from_tip / 9.5
+                ih = int(round(min(t * 3.8, (1.0 - t) * 4.2 + 0.4, 1.5)))
+                for o in range(-ih, ih + 1):
+                    put(dst, round(x + px * o), round(y + py * o), white if o < 0 else (cream if o == 0 else ash))
+            elif from_tip < 12.2:
+                put(dst, round(x), round(y), red)
+                put(dst, round(x - px), round(y - py), red_dk)
+            else:
+                put(dst, round(x), round(y), WOOD)
+                put(dst, round(x - px), round(y - py), WOOD_DARK)
+
+    def anchor_ground(img):
+        px = img.load()
+        shade = {
+            blue: blue_dk, blue_hi: blue_dk, skin_hi: skin_dk, skin_mid: skin_dk,
+            WOOD: WOOD_DARK, wood_hi: WOOD_DARK, wood_mid: WOOD_DARK,
+            cream: ash_dk, white: ash, ash: ash_dk,
+        }
+        for x in range(STAND_W):
+            col = px[x, floor_y]
+            if col[3] == 255 and col in shade:
+                px[x, floor_y] = shade[col]
+
+    # Frame 1: fatal impact recoil, knees buckling, shield dropping, spear slipping loose
+    f1 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_fallen_spear(f1, (12, 57), (83, 10))
+    draw_leg(f1, (41, 45), (35, 54), (33, 62), (37, 62), is_back=True)
+    draw_arm(f1, (35, 32), (29, 38), (26, 44), is_back=True)
+    draw_torso(f1, (43, 45), (37, 30))
+    draw_head(f1, (36, 28), 22, helmet_extra_tilt=4)
+    draw_leg(f1, (45, 45), (51, 54), (53, 62), (57, 62), is_back=False)
+    draw_shield(f1, (56, 43), 78, 10.2, 3.3)
+    draw_arm(f1, (40, 32), (46, 39), (52, 43), is_back=False)
+
+    # Frame 2: knees give out, rear knee hits floor, torso collapses back, shield strikes ground
+    f2 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_fallen_spear(f2, (11, 61), (82, 34))
+    draw_leg(f2, (40, 52), (43, 61), (50, 62), (54, 62), is_back=True)
+    draw_arm(f2, (29, 43), (23, 50), (20, 58), is_back=True)
+    draw_torso(f2, (41, 52), (30, 41))
+    draw_head(f2, (28, 39), 48, helmet_extra_tilt=8)
+    draw_leg(f2, (43, 52), (51, 53), (58, 62), (62, 61), is_back=False)
+    draw_shield(f2, (57, 53), 48, 10.2, 3.3)
+    draw_arm(f2, (33, 42), (42, 47), (49, 51), is_back=False)
+
+    # Frame 3: crashing backward onto hips/lower back, legs kicking up slightly, dust on impact
+    f3 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_fallen_spear(f3, (10, 62), (84, 52))
+    draw_arm(f3, (26, 54), (20, 59), (15, 62), is_back=True)
+    draw_leg(f3, (43, 58), (52, 59), (61, 62), (65, 61), is_back=True)
+    draw_torso(f3, (42, 58), (27, 52))
+    draw_head(f3, (24, 51), 70, helmet_extra_tilt=12)
+    draw_leg(f3, (44, 57), (52, 50), (60, 57), (64, 55), is_back=False)
+    draw_arm(f3, (29, 52), (37, 51), (44, 55), is_back=False)
+    draw_shield(f3, (56, 59), 18, 9.8, 3.0)
+    for x, y, col in ((36, 62, wood_hi), (34, 61, wood_mid), (64, 62, wood_hi), (66, 61, wood_mid)):
+        put(f3, x, y, col)
+    anchor_ground(f3)
+
+    # Frame 4: lying completely flat and still on the floor, zero floating
+    f4 = Image.new("RGBA", (STAND_W, H), CLEAR)
+    draw_fallen_spear(f4, (12, 62), (87, 61))
+    draw_arm(f4, (27, 60), (22, 62), (18, 62), is_back=True)
+    draw_leg(f4, (45, 60), (55, 61), (65, 62), (69, 62), is_back=True)
+    draw_torso(f4, (44, 59), (28, 59))
+    draw_head(f4, (25, 59), 86, helmet_extra_tilt=12, helmet_shift=(-0.8, 0.7))
+    draw_leg(f4, (45, 59), (54, 54), (62, 62), (66, 62), is_back=False)
+    draw_arm(f4, (30, 58), (37, 58), (43, 61), is_back=False)
+    draw_shield(f4, (54, 60), 4, 9.4, 2.6)
+    anchor_ground(f4)
+
+    return [f1, f2, f3, f4]
 
 
 # ------------------------------------------------------------------------------------------ hero, props, UI
@@ -291,10 +590,14 @@ def heart(is_full):
 if __name__ == "__main__":
     if not HERO.is_dir():
         sys.exit("Run this from the project root.")
-    spearman()
-    hero_hurt()
-    stakes()
-    lamp(False)
-    lamp(True)
-    heart(True)
-    heart(False)
+    if DOWN_ONLY:
+        for idx, frame in enumerate(spearman_down_frames(), 1):
+            save(frame, ENEMIES, f"SPR_Spearman_Down_{idx:02d}")
+    else:
+        spearman()
+        hero_hurt()
+        stakes()
+        lamp(False)
+        lamp(True)
+        heart(True)
+        heart(False)
