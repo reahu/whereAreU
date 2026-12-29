@@ -259,6 +259,60 @@ namespace WhereAreU.Tests.PlayMode
             Assert.That(flow.CurrentState, Is.EqualTo(GameState.MainMenu));
         }
 
+        [UnityTest]
+        public IEnumerator HidingStudent_DropsOffRoofOntoGroundInsteadOfWalkingOnSky()
+        {
+            yield return LoadLevel01AndSkipOpening();
+
+            foreach (var spearman in Object.FindObjectsByType<Spearman>(FindObjectsInactive.Include))
+            {
+                spearman.gameObject.SetActive(false);
+            }
+
+            var motor = Object.FindAnyObjectByType<PlayerMotor2D>();
+            var student = Object.FindAnyObjectByType<HidingStudent>();
+            Assert.That(student != null, Is.True, "Level_01 must contain a HidingStudent.");
+
+            var startPos = student.transform.position;
+            motor.Teleport(new Vector2(startPos.x - 1.2f, startPos.y + StandingHeight));
+            yield return Wait(0.15f);
+
+            Assert.That(student.IsFleeing, Is.True, "Approaching the hiding student should startle them into fleeing.");
+
+            var touchedGroundFloor = false;
+            var landedOnLowerStep = false;
+            var walkedOnSkyPastStep = false;
+            var seconds = 0f;
+
+            while (student.gameObject.activeInHierarchy && seconds < 10f)
+            {
+                var pos = student.transform.position;
+                if (student.IsGrounded && pos.y > 2.4f && pos.y < 3.1f)
+                {
+                    landedOnLowerStep = true;
+                }
+
+                if (student.IsGrounded && Mathf.Abs(pos.y) < 0.15f)
+                {
+                    touchedGroundFloor = true;
+                }
+
+                // Past the left edge of RoofStep_01 (x < 120) the student must have descended to ground level, never hovering at roof height.
+                if (pos.x < 120f && pos.y > 0.5f)
+                {
+                    walkedOnSkyPastStep = true;
+                }
+
+                yield return null;
+                seconds += Time.fixedDeltaTime;
+            }
+
+            Assert.That(walkedOnSkyPastStep, Is.False, "HidingStudent stayed floating in the sky after leaving the roof.");
+            Assert.That(landedOnLowerStep, Is.True, "HidingStudent should drop onto the lower roof step along the way down.");
+            Assert.That(touchedGroundFloor, Is.True, "HidingStudent should land on the ground floor and run off along it.");
+            Assert.That(student.gameObject.activeInHierarchy, Is.False, "HidingStudent should disable cleanly once off-screen left.");
+        }
+
         private IEnumerator ClimbOutCheck(
             PlayerMotor2D motor,
             PlayerVitals vitals,
