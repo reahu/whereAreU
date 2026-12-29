@@ -167,12 +167,24 @@ namespace WhereAreU.Tests.EditMode
 
                 var crowdZones = roots.SelectMany(root => root.GetComponentsInChildren<CrowdZone>(includeInactive: true)).ToArray();
                 Assert.That(crowdZones, Is.Not.Empty, "Level_01 must have fleeing crowd zones.");
+                var hasRaisedWalkwayCrowd = false;
                 foreach (var zone in crowdZones)
                 {
                     Assert.That(zone.GetComponentsInChildren<Collider2D>(includeInactive: true), Is.Empty, $"{zone.name} must have no colliders.");
                     Assert.That(zone.GetComponentsInChildren<Rigidbody2D>(includeInactive: true), Is.Empty, $"{zone.name} must have no Rigidbody2D.");
                     Assert.That(zone.gameObject.layer, Is.EqualTo(0), $"{zone.name} must stay on the default layer.");
+                    Assert.That(zone.MaxX, Is.LessThanOrEqualTo(85f), $"{zone.name} must stop before Area D (x = 85) so Area D stays quiet.");
+
+                    if (zone.FloorY > 2.75f)
+                    {
+                        hasRaisedWalkwayCrowd = true;
+                        Assert.That(zone.MinX, Is.LessThanOrEqualTo(-20f), "Walkway crowd must start in Area A.");
+                        Assert.That(zone.MaxX, Is.EqualTo(85f).Within(0.5f), "Walkway crowd must run to the end of Area C.");
+                        Assert.That(zone.SortingLayerName, Is.EqualTo(Core.Common.SortingLayers.Background), "Walkway crowd must render behind World steps/blocks.");
+                    }
                 }
+
+                Assert.That(hasRaisedWalkwayCrowd, Is.True, "Level_01 must include a background raised-walkway crowd from Area A to Area C.");
             }
             finally
             {

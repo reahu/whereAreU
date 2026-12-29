@@ -69,8 +69,14 @@ namespace WhereAreU.Gameplay.Crowd
         [Tooltip("Playback speed of the running flipbook.")]
         [SerializeField, Min(1f)] private float _runFps = 12f;
 
-        [Tooltip("Base sorting order on the Characters layer (always behind Pich at 0).")]
+        [Tooltip("Sorting layer for the runners (Characters behind Pich, or Background for the raised walkway).")]
+        [SerializeField] private string _sortingLayerName = SortingLayers.Characters;
+
+        [Tooltip("Base sorting order on the chosen sorting layer (must stay below 0 on Characters).")]
         [SerializeField] private int _sortingOrder = -8;
+
+        [Tooltip("Uniform sprite scale for runners (use < 1 on background walkways for depth).")]
+        [SerializeField, Range(0.25f, 2f)] private float _runnerScale = 1f;
 
         [Tooltip("Slightly darker tint so Pich always stands out clearly in front.")]
         [SerializeField] private Color _tint = new(0.76f, 0.72f, 0.74f, 1f);
@@ -87,6 +93,20 @@ namespace WhereAreU.Gameplay.Crowd
         /// </summary>
         public CrowdSim Sim => _sim;
 
+        /// <summary>Leftmost world X covered by this zone.</summary>
+        public float MinX => _minX;
+
+        /// <summary>Rightmost world X covered by this zone.</summary>
+        public float MaxX => _maxX;
+
+        /// <summary>World Y of the surface runners stand on.</summary>
+        public float FloorY => _floorY;
+
+        /// <summary>Sorting layer name used by this zone's runner sprites.</summary>
+        public string SortingLayerName => string.IsNullOrWhiteSpace(_sortingLayerName)
+            ? SortingLayers.Characters
+            : _sortingLayerName;
+
         private void OnValidate()
         {
             _maxRunners = Mathf.Clamp(_maxRunners, 1, CrowdSim.MaxRunnersCap);
@@ -96,7 +116,13 @@ namespace WhereAreU.Gameplay.Crowd
             _maxSpawnInterval = Mathf.Max(_minSpawnInterval, _maxSpawnInterval);
             _offscreenMargin = Mathf.Max(0.5f, _offscreenMargin);
             _runFps = Mathf.Max(1f, _runFps);
-            if (_sortingOrder >= 0)
+            _runnerScale = Mathf.Clamp(_runnerScale, 0.25f, 2f);
+            if (string.IsNullOrWhiteSpace(_sortingLayerName))
+            {
+                _sortingLayerName = SortingLayers.Characters;
+            }
+
+            if (string.Equals(_sortingLayerName, SortingLayers.Characters, StringComparison.Ordinal) && _sortingOrder >= 0)
             {
                 _sortingOrder = -2;
             }
@@ -133,9 +159,10 @@ namespace WhereAreU.Gameplay.Crowd
                 var runnerObject = new GameObject($"Runner_{i:00}") { layer = 0 };
                 var runnerTransform = runnerObject.transform;
                 runnerTransform.SetParent(transform, false);
+                runnerTransform.localScale = new Vector3(_runnerScale, _runnerScale, 1f);
 
                 var renderer = runnerObject.AddComponent<SpriteRenderer>();
-                renderer.sortingLayerName = SortingLayers.Characters;
+                renderer.sortingLayerName = SortingLayerName;
                 renderer.sortingOrder = _sortingOrder - (i % 3);
                 renderer.color = _tint;
                 renderer.flipX = true;

@@ -2838,6 +2838,7 @@ Transform:
   - {fileID: 1591631917}
   - {fileID: 156087450}
   - {fileID: 1013604110}
+  - {fileID: 1690428300}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &500120558
@@ -5015,6 +5016,10 @@ MonoBehaviour:
   _runFps: 12
   _fleeDistance: 2.5
   _runSpeed: 6
+  _gravity: 50
+  _maxFallSpeed: 18
+  _ledgeHopSpeed: 2.5
+  _stepJumpSpeed: 17.5
   _despawnDistance: 25
 --- !u!212 &841310501
 SpriteRenderer:
@@ -8500,7 +8505,9 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 8e5503d51f3bc204c8c2543856712879, type: 3}
     - {fileID: 21300000, guid: 8985524d9b428024894a2029f2cf11fa, type: 3}
   _runFps: 12
+  _sortingLayerName: Characters
   _sortingOrder: -8
+  _runnerScale: 1
   _tint: {r: 0.76, g: 0.72, b: 0.74, a: 1}
 --- !u!1 &1591631916
 GameObject:
@@ -9309,6 +9316,94 @@ MonoBehaviour:
     - {fileID: 21300000, guid: b622f9b08b0013f418702ebba95bb32a, type: 3}
     - {fileID: 21300000, guid: bfcb9c10608363442b3c2c41a6c8ac28, type: 3}
     Fps: 7
+--- !u!1 &1690428299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1690428300}
+  - component: {fileID: 1690428301}
+  m_Layer: 0
+  m_Name: CrowdZone_Walkway
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1690428300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690428299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 468651021}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1690428301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690428299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5515375ff5ec8054f8364542569d0006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereAreU.Gameplay::WhereAreU.Gameplay.Crowd.CrowdZone
+  _minX: -20
+  _maxX: 85
+  _floorY: 3.5
+  _maxRunners: 7
+  _minSpeed: 5
+  _maxSpeed: 6.5
+  _minSpawnInterval: 0.7
+  _maxSpawnInterval: 1.55
+  _offscreenMargin: 1.5
+  _seed: 3141
+  _looks:
+  - RunFrames:
+    - {fileID: 21300000, guid: 572d97230b8fa2e4d9182d9c1f0a834a, type: 3}
+    - {fileID: 21300000, guid: 57f0f20a911bc7c449aade47b896dff7, type: 3}
+    - {fileID: 21300000, guid: a512f7ba3246c5544b50b4323f3638f0, type: 3}
+    - {fileID: 21300000, guid: 510e6f0662bc92b4c9e5c179ff6ab8cb, type: 3}
+    - {fileID: 21300000, guid: 44f474b9a8aea4c4ea836b977a4b35d5, type: 3}
+    - {fileID: 21300000, guid: ecfa87aa72648a04f81b9e796ea83767, type: 3}
+  - RunFrames:
+    - {fileID: 21300000, guid: 207b69f0eb68b8640b74532b207f1d54, type: 3}
+    - {fileID: 21300000, guid: 9c0af771d29cd914caf9c8fe69e21d0c, type: 3}
+    - {fileID: 21300000, guid: 3f22c88f23cd4d84ebfcaad4f38ef4f3, type: 3}
+    - {fileID: 21300000, guid: 566cc5ebe852c5544b6bf125d25a0fa2, type: 3}
+    - {fileID: 21300000, guid: 0808ce80ab968c44697f3199d6be1564, type: 3}
+    - {fileID: 21300000, guid: 3134b19fbffb6cd40aede5f509c03ed7, type: 3}
+  - RunFrames:
+    - {fileID: 21300000, guid: 4d17caf2141eed84d845b2e3205ebea4, type: 3}
+    - {fileID: 21300000, guid: bad150c4867979e4796fce6f40362b1b, type: 3}
+    - {fileID: 21300000, guid: 4a4abe6bf0960ad4eb838cd9526fd9de, type: 3}
+    - {fileID: 21300000, guid: 02ec593d4758f6848a65b9dc0a2fe591, type: 3}
+    - {fileID: 21300000, guid: 6dabe9c1578d2594aafda7554701cfa4, type: 3}
+    - {fileID: 21300000, guid: c34aee3bcb0d37d4d9532361b19ad536, type: 3}
+  - RunFrames:
+    - {fileID: 21300000, guid: 0df1e82b8cc6c2748b51c5dc6feb2ab3, type: 3}
+    - {fileID: 21300000, guid: 0e8207b578f055649afb95a4d6b14c34, type: 3}
+    - {fileID: 21300000, guid: ee78d1086a3accd4a9ef0a30410d9174, type: 3}
+    - {fileID: 21300000, guid: a4ff34f66b97b1b4391357ad30d596b4, type: 3}
+    - {fileID: 21300000, guid: 8e5503d51f3bc204c8c2543856712879, type: 3}
+    - {fileID: 21300000, guid: 8985524d9b428024894a2029f2cf11fa, type: 3}
+  _runFps: 12
+  _sortingLayerName: Background
+  _sortingOrder: 23
+  _runnerScale: 0.84
+  _tint: {r: 0.6, g: 0.54, b: 0.62, a: 1}
 --- !u!1 &1691275854
 GameObject:
   m_ObjectHideFlags: 0
@@ -9695,7 +9790,9 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 8e5503d51f3bc204c8c2543856712879, type: 3}
     - {fileID: 21300000, guid: 8985524d9b428024894a2029f2cf11fa, type: 3}
   _runFps: 12
+  _sortingLayerName: Characters
   _sortingOrder: -8
+  _runnerScale: 1
   _tint: {r: 0.76, g: 0.72, b: 0.74, a: 1}
 --- !u!1 &1795590508
 GameObject:

@@ -18,12 +18,15 @@ namespace WhereAreU.Editor.Level
     /// <c>PF_Player</c> and builds areas B–F of <c>Level_01.unity</c> once (skipped whenever the
     /// scene already contains a <see cref="LevelExit"/>).
     /// </summary>
-    internal static class Level01Setup
+    public static class Level01Setup
     {
         internal const float LevelMinX = -20f;
         internal const float LevelMaxX = 175f;
         internal const float StageBottomY = -2f;
         internal const float StageTopY = 11.5f;
+        internal const float BackgroundWalkwayY = 3.5f;
+        private const string DefaultLevel01Path = "Assets/_Project/Scenes/Levels/Level_01.unity";
+        private static readonly Color s_walkwayCrowdTint = new(0.60f, 0.54f, 0.62f, 1f);
 
         private const string PlaceholderSpritePath = "Assets/_Project/Art/Sprites/SPR_Placeholder_Square.png";
         private const string SkySpritePath = "Assets/_Project/Art/Cutscenes/Opening/SPR_Opening_Courtyard_Sky.png";
@@ -89,9 +92,53 @@ namespace WhereAreU.Editor.Level
             BuildAreaD(root, square);
             BuildAreaE(root, square);
             BuildAreaF(root, square);
+            AddWalkwayCrowd(root);
 
             EditorSceneManager.SaveScene(scene, scenePath);
             return true;
+        }
+
+        /// <summary>
+        /// One-time batch helper adding the raised background walkway crowd across Areas A–C
+        /// (stopping cleanly at x = 85 before quiet Area D) to an existing <c>Level_01.unity</c>.
+        /// </summary>
+        public static void ApplyWalkwayCrowdBatch()
+        {
+            var scene = EditorSceneManager.OpenScene(DefaultLevel01Path, OpenSceneMode.Single);
+            var existing = UnityEngine.Object.FindObjectsByType<CrowdZone>(FindObjectsInactive.Include);
+            for (var i = 0; i < existing.Length; i++)
+            {
+                if (existing[i].FloorY > 2.5f)
+                {
+                    EditorApplication.Exit(0);
+                    return;
+                }
+            }
+
+            var rootObj = GameObject.Find("Level01_Greybox");
+            var parent = rootObj != null ? rootObj.transform : null;
+            AddWalkwayCrowd(parent);
+
+            EditorSceneManager.SaveScene(scene, DefaultLevel01Path);
+            EditorApplication.Exit(0);
+        }
+
+        private static void AddWalkwayCrowd(Transform parent)
+        {
+            AddCrowdZone(
+                "CrowdZone_Walkway",
+                parent,
+                minX: -20f,
+                maxX: 85f,
+                floorY: BackgroundWalkwayY,
+                maxRunners: 7,
+                minSpawnInterval: 0.7f,
+                maxSpawnInterval: 1.55f,
+                seed: 3141,
+                sortingLayerName: SortingLayers.Background,
+                sortingOrder: 23,
+                runnerScale: 0.84f,
+                tint: s_walkwayCrowdTint);
         }
 
         private static void RemoveOldCourtyardRightWall()
@@ -384,10 +431,17 @@ namespace WhereAreU.Editor.Level
             int maxRunners,
             float minSpawnInterval,
             float maxSpawnInterval,
-            int seed)
+            int seed,
+            string sortingLayerName = SortingLayers.Characters,
+            int sortingOrder = -8,
+            float runnerScale = 1f,
+            Color? tint = null)
         {
             var zoneObject = new GameObject(name) { layer = 0 };
-            zoneObject.transform.SetParent(parent, false);
+            if (parent != null)
+            {
+                zoneObject.transform.SetParent(parent, false);
+            }
 
             var zone = zoneObject.AddComponent<CrowdZone>();
             var serialized = new SerializedObject(zone);
@@ -398,6 +452,13 @@ namespace WhereAreU.Editor.Level
             serialized.FindProperty("_minSpawnInterval").floatValue = minSpawnInterval;
             serialized.FindProperty("_maxSpawnInterval").floatValue = maxSpawnInterval;
             serialized.FindProperty("_seed").intValue = seed;
+            serialized.FindProperty("_sortingLayerName").stringValue = sortingLayerName;
+            serialized.FindProperty("_sortingOrder").intValue = sortingOrder;
+            serialized.FindProperty("_runnerScale").floatValue = runnerScale;
+            if (tint.HasValue)
+            {
+                serialized.FindProperty("_tint").colorValue = tint.Value;
+            }
 
             var looksProp = serialized.FindProperty("_looks");
             looksProp.arraySize = s_crowdLooks.Length;
