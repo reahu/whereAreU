@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using WhereAreU.Core;
 using WhereAreU.Core.Events;
+using WhereAreU.Core.Input;
 using WhereAreU.Core.Player;
 using WhereAreU.Core.Text;
 
@@ -16,6 +17,9 @@ namespace WhereAreU.UI.Screens
     {
         private const string PromptContainerName = "interaction-prompt-container";
         private const string PromptLabelName = "interaction-prompt-label";
+        private const string HintContainerName = "hint-container";
+        private const string HintLabelName = "hint-label";
+        private const string HintVisibleClass = "hud-hint--visible";
         private const string ObjectiveLabelName = "objective-label";
         private const string SkillBarName = "skill-bar";
         private const string HeartsName = "hearts";
@@ -27,6 +31,8 @@ namespace WhereAreU.UI.Screens
 
         private readonly VisualElement _promptContainer;
         private readonly Label _promptLabel;
+        private readonly VisualElement _hintContainer;
+        private readonly Label _hintLabel;
         private readonly Label _objectiveLabel;
         private readonly VisualElement _skillBar;
         private readonly VisualElement _hearts;
@@ -38,13 +44,23 @@ namespace WhereAreU.UI.Screens
         private readonly IVisualElementScheduledItem _skillPollItem;
 
         private IPlayerSkillReadout _boundReadout;
+        private InputReader _boundInput;
         private string _objectiveKey = string.Empty;
+        private string _hintKey = string.Empty;
+        private bool _isHintVisible;
         private bool _isSubscribed;
+
+        /// <summary>
+        /// Formatted control hint currently visible on screen, or empty when hidden.
+        /// </summary>
+        public string HintText => _isHintVisible && _hintLabel != null ? _hintLabel.text : string.Empty;
 
         public HudScreen(VisualElement root) : base(root)
         {
             _promptContainer = root.Q<VisualElement>(PromptContainerName);
             _promptLabel = root.Q<Label>(PromptLabelName);
+            _hintContainer = root.Q<VisualElement>(HintContainerName);
+            _hintLabel = root.Q<Label>(HintLabelName);
             _objectiveLabel = root.Q<Label>(ObjectiveLabelName);
             _skillBar = root.Q<VisualElement>(SkillBarName);
             _hearts = root.Q<VisualElement>(HeartsName);
@@ -60,9 +76,11 @@ namespace WhereAreU.UI.Screens
             SetPrompt(false, string.Empty);
             SetSkillBarVisible(false);
             ApplyObjective();
+            ApplyHint();
 
-            // Goals and hearts are set during cutscenes, while the HUD is hidden, so these stay subscribed.
+            // Goals, hints and hearts can arrive during transitions while the HUD is hidden, so these stay subscribed.
             EventBus<ObjectiveChanged>.Subscribe(OnObjectiveChanged);
+            EventBus<HintChanged>.Subscribe(OnHintChanged);
             EventBus<PlayerHealthChanged>.Subscribe(OnPlayerHealthChanged);
             EventBus<PlayerDespawned>.Subscribe(OnPlayerDespawned);
 
@@ -75,6 +93,7 @@ namespace WhereAreU.UI.Screens
         {
             _skillPollItem?.Pause();
             EventBus<ObjectiveChanged>.Unsubscribe(OnObjectiveChanged);
+            EventBus<HintChanged>.Unsubscribe(OnHintChanged);
             EventBus<PlayerHealthChanged>.Unsubscribe(OnPlayerHealthChanged);
             EventBus<PlayerDespawned>.Unsubscribe(OnPlayerDespawned);
             Unsubscribe();
@@ -85,10 +104,16 @@ namespace WhereAreU.UI.Screens
             if (!_isSubscribed)
             {
                 EventBus<InteractionTargetChanged>.Subscribe(OnInteractionTargetChanged);
+                if (Services.TryGet<InputReader>(out _boundInput))
+                {
+                    _boundInput.InputDeviceChanged += OnInputDeviceChanged;
+                }
+
                 _isSubscribed = true;
             }
 
             ApplyObjective();
+            ApplyHint();
             PollSkills();
             _skillPollItem?.Resume();
         }
@@ -105,6 +130,12 @@ namespace WhereAreU.UI.Screens
             if (_isSubscribed)
             {
                 EventBus<InteractionTargetChanged>.Unsubscribe(OnInteractionTargetChanged);
+                if (_boundInput != null)
+                {
+                    _boundInput.InputDeviceChanged -= OnInputDeviceChanged;
+                    _boundInput = null;
+                }
+
                 _isSubscribed = false;
             }
         }
@@ -120,6 +151,20 @@ namespace WhereAreU.UI.Screens
             ApplyObjective();
         }
 
+        private void OnHintChanged(HintChanged evt)
+        {
+            _hintKey = evt.TextKey ?? string.Empty;
+            ApplyHint();
+        }
+
+        private void OnInputDeviceChanged(bool _)
+        {
+            if (_isHintVisible)
+            {
+                ApplyHint();
+            }
+        }
+
         private void OnPlayerHealthChanged(PlayerHealthChanged evt)
         {
             SetHearts(evt.Current, evt.Max);
@@ -128,6 +173,8 @@ namespace WhereAreU.UI.Screens
         private void OnPlayerDespawned(PlayerDespawned _)
         {
             SetHearts(0, 0);
+            _hintKey = string.Empty;
+            ApplyHint();
         }
 
         private void SetHearts(int current, int max)
@@ -165,6 +212,29 @@ namespace WhereAreU.UI.Screens
             var text = Services.TryGet<ITextTable>(out var table) ? table.Get(_objectiveKey) : string.Empty;
             _objectiveLabel.text = text;
             _objectiveLabel.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        private void ApplyHint()
+        {
+            if (_hintContainer == null || _hintLabel == null)
+            {
+                return;
+            }
+
+            var raw = !string.IsNullOrEmpty(_hintKey) && Services.TryGet<ITextTable>(out var table)
+                ? table.Get(_hintKey)
+                : string.Empty;
+            var hasText = !string.IsNullOrEmpty(raw);
+            if (hasText)
+            {
+                var formatted = Services.TryGet<InputReader>(out var input)
+                    ? input.FormatActionTokens(raw)
+                    : raw;
+                _hintLabel.text = formatted;
+            }
+
+            _isHintVisible = hasText;
+            _hintContainer.EnableInClassList(HintVisibleClass, hasText);
         }
 
         private void SetPrompt(bool hasTarget, string prompt)

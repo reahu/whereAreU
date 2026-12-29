@@ -29,3 +29,8 @@ opening.17,ទ្វារក្រុង... មានគេបើកពីខ�
 opening.18,យកទៅ។ ខ្ញុំរត់លែងរួចហើយ... តែឯងនៅរត់រួច។,Take it. I can't run any more... but you still can.
 objective.home,ទៅផ្ទះឱ្យទាន់,Get home in time
 level01.end,នៅមានត,To be continued
+hint.move,{move} រត់,{move} Run
+hint.jump,{jump} លោត,{jump} Jump
+hint.dash,{dodge} គេច,{dodge} Dash
+hint.attack,{attack} វាយ,{attack} Attack
+hint.call,{call} ហៅ,{call} Call

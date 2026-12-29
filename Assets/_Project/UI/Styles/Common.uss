@@ -124,6 +124,33 @@
     color: var(--color-text);
 }
 
+.hud-hint {
+    position: absolute;
+    bottom: 44px;
+    align-self: center;
+    padding: 10px 24px;
+    background-color: var(--color-surface);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+}
+
+.hud-hint--visible {
+    opacity: 1;
+}
+
+.hud-hint__label {
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-l);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}
+
 .hud-hearts {
     position: absolute;
     left: 32px;

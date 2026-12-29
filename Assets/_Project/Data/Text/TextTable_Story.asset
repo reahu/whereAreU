@@ -103,3 +103,18 @@ MonoBehaviour:
   - Key: level01.end
     Khmer: "\u1793\u17C5\u200B\u1798\u17B6\u1793\u178F"
     English: To be continued
+  - Key: hint.move
+    Khmer: "{move} \u179A\u178F\u17CB"
+    English: '{move} Run'
+  - Key: hint.jump
+    Khmer: "{jump} \u179B\u17C4\u178F"
+    English: '{jump} Jump'
+  - Key: hint.dash
+    Khmer: "{dodge} \u1782\u17C1\u1785"
+    English: '{dodge} Dash'
+  - Key: hint.attack
+    Khmer: "{attack} \u179C\u17B6\u1799"
+    English: '{attack} Attack'
+  - Key: hint.call
+    Khmer: "{call} \u17A0\u17C5"
+    English: '{call} Call'

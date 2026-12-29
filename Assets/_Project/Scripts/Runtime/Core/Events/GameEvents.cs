@@ -217,4 +217,18 @@ namespace WhereAreU.Core.Events
             TextKey = textKey;
         }
     }
+
+    /// <summary>
+    /// Raised when a control hint should be shown or hidden on the HUD.
+    /// An empty <see cref="TextKey"/> clears the hint.
+    /// </summary>
+    public readonly struct HintChanged : IEvent
+    {
+        public string TextKey { get; }
+
+        public HintChanged(string textKey)
+        {
+            TextKey = textKey;
+        }
+    }
 }
