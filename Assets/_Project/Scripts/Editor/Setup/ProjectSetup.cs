@@ -173,6 +173,7 @@ namespace WhereAreU.Editor
             EnsureSandboxKhmerTextScene(ref counters);
             EnsureOpeningCutscene(ref counters);
             CountChanges(DangerSetup.EnsureAll(CameraRigPrefabPath, PlayerPrefabPath), ref counters);
+            CountChanges(Level01Setup.EnsureLevel01(Level01ScenePath) ? 1 : 0, ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
