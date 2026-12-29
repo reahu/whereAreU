@@ -30,9 +30,11 @@ namespace WhereAreU.UI.Screens
         private readonly Label _objectiveLabel;
         private readonly VisualElement _skillBar;
         private readonly VisualElement _hearts;
+        private readonly VisualElement[] _skillSlots = new VisualElement[SkillSlotCount];
         private readonly Label[] _skillNameLabels = new Label[SkillSlotCount];
         private readonly VisualElement[] _skillOverlays = new VisualElement[SkillSlotCount];
         private readonly float[] _lastCooldown01 = { -1f, -1f };
+        private readonly bool[] _lastSlotVisible = new bool[SkillSlotCount];
         private readonly IVisualElementScheduledItem _skillPollItem;
 
         private IPlayerSkillReadout _boundReadout;
@@ -49,8 +51,10 @@ namespace WhereAreU.UI.Screens
 
             for (var i = 0; i < SkillSlotCount; i++)
             {
+                _skillSlots[i] = root.Q<VisualElement>($"skill-slot-{i}");
                 _skillNameLabels[i] = root.Q<Label>($"skill-slot-{i}-name");
                 _skillOverlays[i] = root.Q<VisualElement>($"skill-slot-{i}-overlay");
+                _lastSlotVisible[i] = true;
             }
 
             SetPrompt(false, string.Empty);
@@ -201,10 +205,10 @@ namespace WhereAreU.UI.Screens
                 return;
             }
 
-            if (!ReferenceEquals(_boundReadout, readout))
+            var readoutChanged = !ReferenceEquals(_boundReadout, readout);
+            if (readoutChanged)
             {
                 _boundReadout = readout;
-                SetSkillBarVisible(true);
                 for (var i = 0; i < SkillSlotCount; i++)
                 {
                     if (_skillNameLabels[i] != null)
@@ -216,15 +220,28 @@ namespace WhereAreU.UI.Screens
                 }
             }
 
+            var anySlotVisible = false;
             for (var i = 0; i < SkillSlotCount; i++)
             {
+                var unlocked = i < readout.SlotCount && readout.IsSlotUnlocked(i);
+                if (unlocked)
+                {
+                    anySlotVisible = true;
+                }
+
+                if (_skillSlots[i] != null && (readoutChanged || _lastSlotVisible[i] != unlocked))
+                {
+                    _lastSlotVisible[i] = unlocked;
+                    _skillSlots[i].style.display = unlocked ? DisplayStyle.Flex : DisplayStyle.None;
+                }
+
                 var overlay = _skillOverlays[i];
-                if (overlay == null)
+                if (overlay == null || !unlocked)
                 {
                     continue;
                 }
 
-                var cd = i < readout.SlotCount ? Mathf.Clamp01(readout.GetCooldown01(i)) : 0f;
+                var cd = Mathf.Clamp01(readout.GetCooldown01(i));
                 var changedEnough = Mathf.Abs(cd - _lastCooldown01[i]) > CooldownEpsilon ||
                                     (cd == 0f && _lastCooldown01[i] != 0f);
                 if (changedEnough)
@@ -233,6 +250,8 @@ namespace WhereAreU.UI.Screens
                     overlay.style.height = Length.Percent(cd * 100f);
                 }
             }
+
+            SetSkillBarVisible(anySlotVisible);
         }
     }
 }

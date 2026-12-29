@@ -100,3 +100,6 @@ MonoBehaviour:
   - Key: objective.home
     Khmer: "\u1791\u17C5\u1795\u17D2\u1791\u17C7\u200B\u17B1\u17D2\u1799\u200B\u1791\u17B6\u1793\u17CB"
     English: Get home in time
+  - Key: level01.end
+    Khmer: "\u1793\u17C5\u200B\u1798\u17B6\u1793\u178F"
+    English: To be continued

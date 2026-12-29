@@ -23,6 +23,11 @@ namespace WhereAreU.Core.Game
         void StartNewGame();
 
         /// <summary>
+        /// Loads a level scene by name and enters gameplay (or the level's opening cutscene).
+        /// </summary>
+        void LoadLevel(string sceneName);
+
+        /// <summary>
         /// Returns to the main menu scene and enters the MainMenu state.
         /// </summary>
         void ReturnToMainMenu();

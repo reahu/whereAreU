@@ -159,6 +159,23 @@ namespace WhereAreU.Gameplay.Player
         }
 
         /// <summary>
+        /// Locks or unlocks skill <paramref name="slot"/> inside the underlying <see cref="PlayerActionLogic"/>.
+        /// </summary>
+        public void SetSkillLocked(int slot, bool locked)
+        {
+            EnsureLogic();
+            _logic.SetSkillLocked(slot, locked);
+        }
+
+        /// <summary>
+        /// True when skill <paramref name="slot"/> is currently locked.
+        /// </summary>
+        public bool IsSkillLocked(int slot)
+        {
+            return _logic != null && _logic.IsSkillLocked(slot);
+        }
+
+        /// <summary>
         /// Returns normalized cooldown in [0, 1] for skill <paramref name="slot"/> (1 = just used, 0 = ready).
         /// </summary>
         public float GetSkillCooldown01(int slot)

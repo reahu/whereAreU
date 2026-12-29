@@ -16,6 +16,8 @@ namespace WhereAreU.Gameplay.Player.Skills
     public sealed class PlayerSkills : MonoBehaviour, IPlayerSkillReadout, PlayerActions.ISkillHooks
     {
         private const int KnifePoolSize = 3;
+        private const int ThrowingKnifeSlot = 1;
+        private const string LevelScenePrefix = "Level_";
 
         [Header("Equipped Skills")]
         [Tooltip("Two equipped skill definitions (slot 0 = Skill 1, slot 1 = Skill 2).")]
@@ -28,6 +30,7 @@ namespace WhereAreU.Gameplay.Player.Skills
         private PlayerActions _actions;
         private ISkillRunner[] _runners = Array.Empty<ISkillRunner>();
         private ThrownKnife[] _knifePool = Array.Empty<ThrownKnife>();
+        private readonly bool[] _slotUnlocked = new bool[PlayerActionLogic.MaxSkillSlots];
         private bool _registeredReadout;
 
         /// <inheritdoc />
@@ -69,6 +72,29 @@ namespace WhereAreU.Gameplay.Player.Skills
             return _actions != null ? _actions.GetSkillCooldown01(slot) : 0f;
         }
 
+        /// <inheritdoc />
+        public bool IsSlotUnlocked(int slot)
+        {
+            return slot >= 0 && slot < _slotUnlocked.Length && _slotUnlocked[slot] && GetSlotDefinition(slot) != null;
+        }
+
+        /// <summary>
+        /// Locks or unlocks <paramref name="slot"/> for both combat input and HUD visibility.
+        /// </summary>
+        public void SetSlotUnlocked(int slot, bool unlocked)
+        {
+            if (slot < 0 || slot >= _slotUnlocked.Length)
+            {
+                return;
+            }
+
+            _slotUnlocked[slot] = unlocked;
+            if (_actions != null)
+            {
+                _actions.SetSkillLocked(slot, !unlocked);
+            }
+        }
+
         private void Awake()
         {
             _actions = GetComponent<PlayerActions>();
@@ -91,16 +117,21 @@ namespace WhereAreU.Gameplay.Player.Skills
             var count = _slots != null ? _slots.Length : 0;
             _runners = new ISkillRunner[count];
 
+            var isChapterLevel = gameObject.scene.name.StartsWith(LevelScenePrefix, StringComparison.Ordinal);
             for (var i = 0; i < count; i++)
             {
                 var def = _slots[i];
                 if (def == null)
                 {
+                    SetSlotUnlocked(i, false);
                     continue;
                 }
 
                 _runners[i] = def.CreateRunner(context);
                 _actions.ConfigureSkillSlot(i, def.ToSkillSpec());
+                // R1: Throwing Knife (slot 1) is locked and hidden across Chapter 1 levels, but unlocked in sandboxes.
+                var unlocked = !(isChapterLevel && i == ThrowingKnifeSlot);
+                SetSlotUnlocked(i, unlocked);
             }
 
             _actions.RegisterSkillHooks(this);

@@ -89,13 +89,19 @@ namespace WhereAreU.Core.Game
         /// <inheritdoc />
         public void StartNewGame()
         {
-            if (_isTransitioningScene)
+            LoadLevel(SceneNames.Level_01);
+        }
+
+        /// <inheritdoc />
+        public void LoadLevel(string sceneName)
+        {
+            if (_isTransitioningScene || string.IsNullOrEmpty(sceneName))
             {
                 return;
             }
 
             _isCutsceneActive = false;
-            _ = TransitionToSceneAsync(SceneNames.Level_01, null);
+            _ = TransitionToSceneAsync(sceneName, null);
         }
 
         /// <inheritdoc />

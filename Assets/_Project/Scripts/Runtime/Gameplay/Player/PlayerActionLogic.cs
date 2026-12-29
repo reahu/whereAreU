@@ -134,6 +134,7 @@ namespace WhereAreU.Gameplay.Player
         private Config _config;
         private readonly float[] _skillCooldownRemaining = new float[MaxSkillSlots];
         private readonly bool[] _skillAirUsed = new bool[MaxSkillSlots];
+        private readonly bool[] _skillLocked = new bool[MaxSkillSlots];
 
         private BufferedIntent _bufferedIntent;
         private float _bufferAge;
@@ -184,6 +185,25 @@ namespace WhereAreU.Gameplay.Player
             {
                 _config.Skill1 = spec;
             }
+        }
+
+        /// <summary>
+        /// Locks or unlocks a skill slot. A locked slot cannot be triggered.
+        /// </summary>
+        public void SetSkillLocked(int slot, bool locked)
+        {
+            if (slot >= 0 && slot < MaxSkillSlots)
+            {
+                _skillLocked[slot] = locked;
+            }
+        }
+
+        /// <summary>
+        /// True when <paramref name="slot"/> is currently locked.
+        /// </summary>
+        public bool IsSkillLocked(int slot)
+        {
+            return slot >= 0 && slot < MaxSkillSlots && _skillLocked[slot];
         }
 
         /// <summary>
@@ -583,6 +603,11 @@ namespace WhereAreU.Gameplay.Player
         private bool CanStartSkill(int slot, bool grounded)
         {
             if (slot < 0 || slot >= MaxSkillSlots)
+            {
+                return false;
+            }
+
+            if (_skillLocked[slot])
             {
                 return false;
             }
