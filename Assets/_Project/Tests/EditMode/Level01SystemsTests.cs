@@ -185,6 +185,22 @@ namespace WhereAreU.Tests.EditMode
                 }
 
                 Assert.That(hasRaisedWalkwayCrowd, Is.True, "Level_01 must include a background raised-walkway crowd from Area A to Area C.");
+
+                var student = roots.SelectMany(root => root.GetComponentsInChildren<HidingStudent>(includeInactive: true)).Single();
+                var callHint = roots.SelectMany(root => root.GetComponentsInChildren<HintZone>(includeInactive: true))
+                    .Single(zone => string.Equals(zone.TextKey, "hint.call", StringComparison.Ordinal));
+                var box = callHint.GetComponent<BoxCollider2D>();
+                var centerX = callHint.transform.position.x + box.offset.x * callHint.transform.lossyScale.x;
+                var halfW = box.size.x * 0.5f * Mathf.Abs(callHint.transform.lossyScale.x);
+                var callLogic = new PlayerCallLogic();
+                Assert.That(
+                    callLogic.IsHidingPersonInRange(new Vector2(centerX - halfW, 0.5f), student.transform.position),
+                    Is.True,
+                    "HidingStudent must hear Call from the left edge of Hint_Call.");
+                Assert.That(
+                    callLogic.IsHidingPersonInRange(new Vector2(centerX + halfW, 0.5f), student.transform.position),
+                    Is.True,
+                    "HidingStudent must hear Call from the right edge of Hint_Call.");
             }
             finally
             {

@@ -123,6 +123,27 @@ namespace WhereAreU.Editor.Level
             EditorApplication.Exit(0);
         }
 
+        /// <summary>
+        /// One-time batch helper moving <c>HidingStudent_01</c> to x = 133 so the student hears Call
+        /// from every point inside <c>Hint_Call</c>.
+        /// </summary>
+        public static void MoveHidingStudentTo133Batch()
+        {
+            var scene = EditorSceneManager.OpenScene(DefaultLevel01Path, OpenSceneMode.Single);
+            var student = UnityEngine.Object.FindAnyObjectByType<HidingStudent>(FindObjectsInactive.Include);
+            if (student != null)
+            {
+                var pos = student.transform.position;
+                if (!Mathf.Approximately(pos.x, 133f))
+                {
+                    student.transform.position = new Vector3(133f, pos.y, pos.z);
+                    EditorSceneManager.SaveScene(scene, DefaultLevel01Path);
+                }
+            }
+
+            EditorApplication.Exit(0);
+        }
+
         private static void AddWalkwayCrowd(Transform parent)
         {
             AddCrowdZone(
@@ -330,8 +351,8 @@ namespace WhereAreU.Editor.Level
             AddSolidBlock("RoofStep_01", area, square, minX: 124.5f, maxX: 128.0f, minY: 2.35f, maxY: 2.75f, s_roofColor, s_roofTrimColor);
             AddSolidBlock("RoofPath", area, square, minX: 129.0f, maxX: 151.5f, minY: 5.0f, maxY: 5.5f, s_roofColor, s_roofTrimColor);
 
-            // Hiding student sitting on the roof (R8): within 12 u of x = 126.5, y = 0 so Call reveals the roof route.
-            AddHidingStudent("HidingStudent_01", area, new Vector2(137f, 5.5f));
+            // Hiding student sitting on the roof (R8): at x = 133 so he hears Call from the entire Hint_Call zone (x = 123..129).
+            AddHidingStudent("HidingStudent_01", area, new Vector2(133f, 5.5f));
         }
 
         private static void BuildAreaF(Transform parent, Sprite square)
