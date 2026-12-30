@@ -1,0 +1,657 @@
+Khmer:
+ជំពូកទី ១៖ ថ្ងៃដែលរាជធានីឆេះ (កំណែទី ៣ — ពេញមួយជំពូក ឈុតទី ១ ដល់ទី ៩)
+
+រួមបញ្ចូលពី៖ chapter1_v2.txt (ឈុតទី ១–៤) និង continueChapter1.txt (ឈុតទី ៥–៩)។
+
+សញ្ញា ★ = បន្ទាត់ដែលថែម ឬកែ ដើម្បីភ្ជាប់រឿងទាំងពីរផ្នែក។ បន្ទាត់គ្មាន ★ គឺរក្សាតាមអត្ថបទដើម។
+
+របៀបបង្ហាញ (ហ្គេមនេះមើលពីចំហៀង 2D)៖
+- [ក្នុងហ្គេម] = តួអង្គ pixel art ធ្វើចលនាក្នុងឆាក មើលពីចំហៀង។
+- [លេង] = អ្នកលេងគ្រប់គ្រង ពេជ្រ។
+- [ផ្ទាំងគំនូរ] = គំនូរនឹងពេញអេក្រង់ សម្រាប់ទិដ្ឋភាពជិត។ មានទាំងអស់ ៨ ផ្ទាំង (ផ្ទាំងទី ៦–៨ ថ្មី)។
+
+តួអង្គ៖ ពេជ្រ (តួឯក) · កែវ (មិត្តភក្តិ) · មាលា (ប្អូនស្រី) · ឪពុក · លោកគ្រូសាស្ត្រាចារ្យ
+
+★ រូបរាងឪពុក៖
+- ក្រមាបង់ក (អាចយកធ្វើជាអាវុធបានពេលមានអាសន្ន)
+- មិនពាក់អាវ តែមានសាច់ដុំធំ
+- សំពត់ចងក្បិន ឬសំពត់ចងចង្កេះបែបសាមញ្ញ
+- អាវុធ៖ ផ្គាក់ (មើលរូប father_phkeak.png)
+
+ផែនទីជំពូក៖
+ឈុតទី ១–៤ (ឈុតបើករឿង)
+  → [លេង] ទីធ្លាវាំង
+  → ឈុតទី ៥ · ជម្រើសទី ១៖ អ្នកណានាំផ្លូវ? (ពេជ្រ ឬ កែវ)
+  → ឈុតទី ៦ · ជម្រើសទី ២៖ ផ្លូវទី ១ (លបលាក់) ឬ ផ្លូវទី ២ (រត់កាត់ភ្លើង)
+  → ឈុតទី ៧ · ជម្រើសទី ៣៖ ពាក្យលា
+  → [លេង] រត់ទៅផ្ទះ
+  → ឈុតទី ៨ → ឈុតទី ៩ → ចប់ជំពូកទី ១
+
+------------------------------------------------------------
+ឈុតទី ១៖ រសៀលចុងក្រោយ (0:00 – 0:45)
+------------------------------------------------------------
+
+[សំឡេង] អេក្រង់នៅខ្មៅ។ ឮតែសំឡេងបើកសន្លឹកសាស្ត្រាស្លឹករឹត។ ភ្លេងបុរាណលេងឡើងស្រទន់ៗ។
+
+[ក្នុងហ្គេម] រូបភាពលេចឡើងបន្តិចម្តងៗ៖ បណ្ណាល័យរាជា ក្នុងបរមរាជវាំង។ កាំរស្មីថ្ងៃរសៀលពណ៌មាសចាំងចូលតាមបង្អួចឈើឆ្លាក់។ ធូលីតូចៗអណ្តែតក្នុងពន្លឺ។ និស្សិតអង្គុយអានដោយស្ងៀមស្ងាត់។ លោកគ្រូសាស្ត្រាចារ្យអង្គុយនៅតុខាងចុងបន្ទប់។
+
+[ក្នុងហ្គេម] ពេជ្រ ដើរចូលមក កាន់សំបុត្រមួយបាច់ ក្រមាក្រហមរុំក។ កែវ កំពុងផ្ចង់អារម្មណ៍អានសាស្ត្រា។ ឮសំឡេងជើង កែវ យកដៃបាំងសន្លឹកនោះភ្លាម រួចទើបងើបមុខឃើញថាជាអ្នកណា។
+
+ពេជ្រ៖ «ឯងមកដល់មុនខ្ញុំទៀតហើយ។ អានអ្វីបានជាជក់ចិត្តម្ល៉េះ?»
+
+កែវ៖ «កំណត់ត្រាការពារព្រំដែន។» (ស្ងៀមបន្តិច) «ឯងរត់នាំសំបុត្រពេញវាំង... មិនឮគេនិយាយអ្វីទេឬ?»
+
+ពេជ្រ៖ «ឮដែរ។ តែទីនេះជារាជធានី។ កំពែងខ្ពស់ប៉ុណ្ណឹង នរណាចូលបាន?»
+
+កែវ៖ «កំពែងខ្ពស់ប៉ុណ្ណា ក៏គ្មានន័យដែរ... បើទ្វារមិនបិទ។»
+
+[ផ្ទាំងគំនូរ ១] ទិដ្ឋភាពជិត៖ ដៃរបស់ ពេជ្រ កាន់ជាយក្រមាក្រហម។ នៅជ្រុងក្រមា មានប៉ាក់រូបផ្កាតូចមួយ វៀចៗបន្តិច។
+
+កែវ៖ (ញញឹម) «ផ្កានោះ... ប្អូនស្រីឯងប៉ាក់មែនទេ? វៀចអស់ហើយ។»
+
+ពេជ្រ៖ «វាប៉ាក់ពីរ។ មួយឱ្យខ្ញុំ មួយទុកខ្លួនឯង។ ខ្ញុំសន្យាថានឹងទៅដល់ផ្ទះមុនថ្ងៃលិច។»
+
+------------------------------------------------------------
+ឈុតទី ២៖ ប្រផ្នូលអាក្រក់ (0:45 – 1:20)
+------------------------------------------------------------
+
+[សំឡេង] តឹក! តឹក! តឹក! សំឡេងជើងទាហានធ្ងន់ៗ ស្រុះគ្នា លាន់ពីខាងក្រៅ កាន់តែជិត។ ភ្លេងឈប់ភ្លាម។
+
+[ក្នុងហ្គេម] ទ្វារបណ្ណាល័យត្រូវបានរុញបើក។ ទាហានវាំងប្រដាប់អាវុធ ដើរតម្រង់ទៅរកលោកគ្រូសាស្ត្រាចារ្យ។ និស្សិតទាំងអស់ងើបមុខព្រមគ្នា។
+
+មេទាហាន៖ (ឱនគំនាប់យ៉ាងប្រញាប់) «លោកគ្រូសាស្ត្រាចារ្យ! ព្រះមហាក្សត្រមានព្រះរាជបញ្ជា សូមលោកគ្រូចូលគាល់ជាបន្ទាន់!»
+
+[ក្នុងហ្គេម] លោកគ្រូក្រោកឡើង មុខស្លេកស្លាំង។ ពេលដើរកាត់តុរបស់ ពេជ្រ គាត់ឈប់មួយភ្លែត។
+
+[ផ្ទាំងគំនូរ ២] ទិដ្ឋភាពជិត៖ ដៃលោកគ្រូញ័រតិចៗ រុញកញ្ចប់សាស្ត្រាស្លឹករឹតតូចមួយ ទៅក្រោមដៃ ពេជ្រ។ គាត់មិននិយាយមួយម៉ាត់ គ្រាន់តែសម្លឹងភ្នែក ហើយគ្រវីក្បាលតិចៗ។
+
+[ក្នុងហ្គេម] លោកគ្រូដើរចេញទៅជាមួយទាហាន។ កែវ ក្រោកឡើងយ៉ាងរហ័ស ទៅស្ទាក់ទាហានម្នាក់ដែលដើរក្រោយគេ។
+
+កែវ៖ «បងទាហាន! មានរឿងអ្វីកើតឡើង?»
+
+[ផ្ទាំងគំនូរ ៣] ទិដ្ឋភាពជិត៖ ដៃទាហានក្តាប់ដងដាវយ៉ាងណែន។ ចុងដងដាវមានក្បាលពណ៌មាស។
+
+[ក្នុងហ្គេម] ទាហាននោះមិនឆ្លើយ។ គាត់ដើរចេញ ហើយទាញទ្វារបិទ។
+
+[សំឡេង] ក្រាក! សំឡេងរនុកទ្វារធ្លាក់ពីខាងក្រៅ។ បន្ទាប់មក ស្ងាត់ជ្រងំ។
+
+កែវ៖ (ខ្សឹបតិចៗ) «គេដាក់រនុកពីក្រៅ... គេមិនឱ្យយើងចេញទេ។»
+
+------------------------------------------------------------
+ឈុតទី ៣៖ ភ្លើងសង្គ្រាម (1:20 – 1:50)
+------------------------------------------------------------
+
+[ក្នុងហ្គេម] ឆាកនៅដដែល តែពេលវេលារំកិលទៅមុខ៖ ពន្លឺពីបង្អួចលូនលើកម្រាលឥដ្ឋ ប្តូរពីពណ៌មាស ទៅពណ៌ទឹកក្រូច រួចទៅក្រហមឆ្អៅ។ ស្រមោលវែងៗលាតសន្ធឹងពេញបន្ទប់។ គ្មាននរណាអានសាស្ត្រាទៀតទេ។
+
+ពេជ្រ៖ (សម្លឹងទៅបង្អួច ដៃកាន់ជាយក្រមា) «ថ្ងៃជិតលិចហើយ...»
+
+[សំឡេង] ប៉ាំង! ប៉ាំង! ប៉ាំង! គងអាសន្នវាយរន្ទាន់ពីចម្ងាយ។ សំឡេងមនុស្សស្រែកភ័យស្លន់ស្លោ និងរត់ឆោឡោពីខាងក្រៅ។
+
+[ក្នុងហ្គេម] រនុកទ្វារត្រូវបានដកចេញ។ ទ្វារបើកផាំង! អ្នករាយការណ៍ម្នាក់រត់ចូលមក ដង្ហើមដង្ហក់ មុខប្រឡាក់ធូលី និងផេះ។
+
+អ្នករាយការណ៍៖ «ទាហានសៀម... ចូលដល់ក្នុងក្រុងហើយ! រត់! រត់ចេញពីទីនេះភ្លាម!»
+
+[សំឡេង] ស្គរសង្គ្រាមចាប់ផ្តើមលាន់ឮ កាន់តែខ្លាំងឡើង។
+
+------------------------------------------------------------
+ឈុតទី ៤៖ ឯងនៅឯណា? (1:50 – 2:45)
+------------------------------------------------------------
+
+[ក្នុងហ្គេម] និស្សិតទាំងអស់ស្ទុះរត់ជ្រួលច្របល់។ តុដួលរលំ សន្លឹកសាស្ត្រាហោះខ្ចាត់ខ្ចាយពេញអាកាស។ ពេជ្រ សៀតកញ្ចប់របស់លោកគ្រូក្នុងអាវ ហើយចាប់ដៃ កែវ រត់ចេញទៅជាមួយគ្នា។
+
+[ក្នុងហ្គេម] ទីធ្លាខាងក្រៅបណ្ណាល័យ។ ហ្វូងមនុស្សរុញច្រានគ្នា។ ដៃទាំងពីររបូតចេញពីគ្នា។ កែវ បាត់ទៅក្នុងហ្វូងមនុស្ស។
+
+ពេជ្រ៖ (ស្រែក) «ឯងនៅឯណា?!»
+
+[សំឡេង] គ្មានចម្លើយ។ សំឡេងទាំងអស់ស្រាលទៅៗ នៅសល់តែសំឡេងភ្លើងឆេះពីចម្ងាយ។
+
+[ផ្ទាំងគំនូរ ៤] ទិដ្ឋភាពជិត៖ កែវភ្នែករបស់ ពេជ្រ បើកធំ។ ក្នុងកែវភ្នែក ឆ្លុះអណ្តាតភ្លើងពណ៌ទឹកក្រូច ដែលកំពុងឆាបឆេះពីក្រោយកំពែងវាំង។
+
+ពេជ្រ (គិតក្នុងចិត្ត)៖ «ទិសនោះ... ផ្ទះខ្ញុំ។»
+
+[ក្នុងហ្គេម] មនុស្សទាំងអស់រត់ទៅរកច្រកសុវត្ថិភាព។ ពេជ្រ បែរខ្លួន រត់បញ្ច្រាសហ្វូងមនុស្ស។ នៅក្បែរខ្លោងទ្វារ ទាហានម្នាក់អង្គុយផ្អែកជញ្ជាំង ដកដង្ហើមយ៉ាងលំបាក។ គឺទាហានដែលមិនបានឆ្លើយនោះ។
+
+ទាហាន៖ «មិត្តឯងសួរខ្ញុំ... ថាមានរឿងអ្វី។» (ដកដង្ហើម) «ទ្វារក្រុង... មានគេបើកពីខាងក្នុង។»
+
+[ផ្ទាំងគំនូរ ៥] ទិដ្ឋភាពជិត៖ ទាហានបង្វិលដាវ ហុចដងមករក ពេជ្រ។ គឺដាវក្បាលពណ៌មាសដដែល។
+
+ទាហាន៖ «យកទៅ។ ខ្ញុំរត់លែងរួចហើយ... តែឯងនៅរត់រួច។»
+
+[ក្នុងហ្គេម] ពេជ្រ ទទួលដាវ ឱនក្បាលអរគុណ ដកដង្ហើមវែងមួយ ហើយងាកមុខទៅរកភ្លើង។
+
+[ចំណងជើងហ្គេម] អេក្រង់ស្ងាត់មួយភ្លែត។ អក្សរលេចឡើង៖ «ឯងនៅឯណា?» / WHERE ARE U
+
+------------------------------------------------------------
+ការផ្លាស់ប្តូរចូល Gameplay
+------------------------------------------------------------
+
+[ក្នុងហ្គេម] ចំណងជើងរលាយបាត់។ របារខ្មៅលើនិងក្រោមរអិលចេញ។ កាមេរ៉ាមើលពីចំហៀង ចាប់ផ្តើមតាម ពេជ្រ។ ស្គរសង្គ្រាមក្លាយជាភ្លេងក្នុងហ្គេម។ អ្នកលេងគ្រប់គ្រងតួអង្គបានភ្លាម ដោយមិនបាច់រង់ចាំផ្ទុកឆាកថ្មី។
+
+[គោលដៅបេសកកម្មដំបូង — Chapter 1 Objective] រត់ចេញពីបរមរាជវាំង ហើយស្វែងរកផ្លូវទៅផ្ទះដើម្បីជួយគ្រួសារ។
+
+[អក្សរលើអេក្រង់] «ទៅផ្ទះឱ្យទាន់»
+
+------------------------------------------------------------
+[លេង] ទីធ្លាបរមរាជវាំង (រវាងឈុតទី ៤ និងទី ៥)
+------------------------------------------------------------
+
+★ [លេង] ពេជ្រ រត់ឆ្លងទីធ្លាវាំង បញ្ច្រាសហ្វូងមនុស្ស។ អ្នកលេងរៀនរត់ លោត គេច និងវាយ។ ពេជ្រ ជួបទាហានសៀមកាន់លំពែងជាលើកដំបូង រួចចេញតាមខ្លោងទ្វារវាំង។
+
+★ [កំណត់ចំណាំ] ទាហានដែល ពេជ្រ វាយឈ្នះមុនឈុតទី ៨ គ្រាន់តែដួលសន្លប់ មិនស្លាប់ទេ។ ការសម្លាប់មនុស្សលើកដំបូង ទុកសម្រាប់ឈុតទី ៨។
+
+ជំពូកទី ១ (ត)៖ ឆ្លងកាត់ផ្សែងភ្លើង និងមុខដាវ
+
+------------------------------------------------------------
+ឈុតទី ៥៖ ផ្លូវបំបែកដំបូង
+------------------------------------------------------------
+
+[លេង → ឈុតខ្លី] គ្រាន់តែឈានជើងផុតទីធ្លាបរមរាជវាំង សំឡេងរំពងនៃទីក្រុងដែលកំពុងឆាបឆេះក៏បោកបក់មកដូចរលក។ ប្រជាជនដែលកំពុងភ័យស្លន់ស្លោ និងនិស្សិតជាច្រើននាំគ្នារត់សម្រុកទៅកាន់ខ្លោងទ្វារជម្លៀសខាងកើត។ ចំណែកផ្សែងខ្មៅហុយទ្រលោមវិញ កំពុងផុសឡើងពីតំបន់លំនៅឋាននៅទិសខាងលិច។
+
+[ក្នុងហ្គេម] ពេជ្រ បន្ថយល្បឿនឈប់ង៉ក់ សម្លឹងមើលអណ្តាតភ្លើងដែលកំពុងលេបត្របាក់ជើងមេឃ។
+★ [ក្នុងហ្គេម] ថ្ងៃលិចបាត់ទៅហើយ។ នេះជាលើកដំបូងដែល ពេជ្រ ឃើញទីក្រុងទាំងមូលកំពុងឆេះ។
+
+ពេជ្រ (គិតក្នុងចិត្ត)៖ «គ្រួសាររបស់ខ្ញុំ... ពួកគាត់នៅក្នុងក្រុងនៅឡើយ។ បើខ្ញុំរត់ទៅតាមហ្វូងមនុស្សពេលនេះ ខ្ញុំប្រហែលជាគ្មានថ្ងៃបានជួបពួកគាត់ទៀតទេ។»
+
+★ [ក្នុងហ្គេម] ដៃមួយចាប់ទាញដៃអាវ ពេជ្រ ពីក្រោយ។ គឺ កែវ មុខប្រឡាក់ផេះ ដកដង្ហើមដង្ហក់។
+★ កែវ៖ «ខ្ញុំស្រែករកឯងពេញវាំង... ឯងនៅឯណា?!»
+
+កែវ៖ (ស្រែកជម្នះសំឡេងអ៊ូអរ) «ហេ! កុំឈរភ្លឹកអី! ខ្លោងទ្វារខាងកើតនៅខាងមុខនេះហើយ—ប្រញាប់រត់ទៅ!»
+
+[ជម្រើសទី ១ — ការសម្រេចចិត្តមានកំណត់ពេល]
+★ បើអស់ពេលដោយមិនបានជ្រើស៖ ចូលជម្រើសទី ២។
+
+ជម្រើសទី ១៖ «ខ្ញុំត្រូវត្រឡប់ទៅជួយគ្រួសារខ្ញុំវិញ!» (+ភាពឆ្លាតវៃ / +Int | ពេជ្រ ជាអ្នកដឹកនាំ)
+★ ពេជ្រ៖ (គ្រវាសដៃចេញយ៉ាងម៉ឺងម៉ាត់ ភ្នែកសម្លឹងត្រង់ទៅផ្សែងភ្លើងខាងលិច) «ខ្ញុំមិនអាចទុកពួកគាត់ចោលបានទេ។ បើឯងចង់ទៅខ្លោងទ្វារខាងកើត ក៏ទៅចុះ—ខ្ញុំត្រូវត្រឡប់ចូលក្រុងវិញ។»
+កែវ៖ (ស្ងៀមមួយភ្លែត រួចដកដង្ហើមធំហើយដើរមកឈរទន្ទឹម) «ហើយឱ្យឯងរត់ចូលភ្លើងសង្គ្រាមតែម្នាក់ឯងមែនទេ? កុំសង្ឃឹម! នាំផ្លូវទៅ!»
+
+ជម្រើសទី ២៖ «ឆាប់រត់ទៅ! កុំបែកពីហ្វូងមនុស្ស!» (-ភាពឆ្លាតវៃ / -Int, +មិត្តភាព / +Affection | កែវ ជាអ្នកដឹកនាំ)
+ពេជ្រ៖ (ភ័យស្លន់ស្លោ បែរខ្លួនសំដៅទៅច្រកជម្លៀស) «យើងមិនអាចតស៊ូនឹងទាហានបានទេ—ឆាប់រត់ចេញពីទីនេះសិន!»
+កែវ៖ (ស្រាប់តែទប់ជើងឈប់ ហើយចាប់ដៃ ពេជ្រ ជាប់) «ឈប់សិន! តាំងស្មារតីបន្តិចមើល! គ្រួសារឯងនៅក្នុងក្រុងនៅឡើយ! ឯងដាច់ចិត្តមិនត្រឡប់ទៅជួយគ្រួសារឯងទេឬ?»
+ពេជ្រ៖ (ដង្ហើមញាប់ រួចងាកមើលទៅផ្សែងភ្លើងវិញ) «...ឯងនិយាយត្រូវ។ មិញខ្ញុំភ័យពេករហូតភ្លេចគិត។»
+កែវ៖ (ច្របាច់ស្មា ពេជ្រ តិចៗដោយភាពនឹងន) «មកតាមខ្ញុំឱ្យជាប់។ យើងនឹងរកផ្លូវចូលក្រុងវិញជាមួយគ្នា។»
+
+------------------------------------------------------------
+ឈុតទី ៦៖ ផ្លូវដែលត្រូវបានបិទខ្ទប់
+------------------------------------------------------------
+
+[លេង — រត់រយៈពេលខ្លី] អ្នកទាំងពីររត់បញ្ច្រាសហ្វូងមនុស្ស ហើយបត់ចូលផ្លូវតូចមួយសំដៅទៅក្រុងក្នុង។ គ្រាន់តែបត់ផុតជ្រុងកំពែងថ្ម ពួកគេក៏ត្រូវឈប់ង៉ក់ហើយលូនពួនពីក្រោយរទេះគោដែលដួលផ្កាប់។
+
+[ក្នុងហ្គេម] នៅខាងមុខ ផ្លូវធំពោរពេញដោយភាពវឹកវរ។ ទាហានសៀមពាក់អាវក្រោះកំពុងប្រយុទ្ធគ្នាយ៉ាងសាហាវជាមួយទាហានវាំង។ អណ្តាតភ្លើងកំពុងឆាបឆេះសំយាបផ្ទះឈើតាមដងផ្លូវ ហើយផ្កាភ្លើងហើរពេញអាកាស។
+
+បើ ពេជ្រ ជាអ្នកដឹកនាំ (ពីជម្រើសទី ១)៖
+ពេជ្រ៖ (លួចអើតមើលលើរទេះគោ ពិនិត្យមើលស្ថានការណ៍ផ្លូវ) «ផ្លូវធំត្រូវគេបិទជិតអស់ហើយ។ យើងមិនអាចដើរធម្មតាបានទេ—ត្រូវសម្រេចចិត្តឥឡូវនេះ។»
+
+[ជម្រើសទី ២-ក — ពេជ្រ ជាអ្នកបញ្ជា]
+១. «ទៅតាមផ្លូវកាត់ខាងក្រោយផ្សារ!» (+Int) → ចូលទៅផ្លូវទី ១ (Stealth)
+២. «រត់ឆ្លងកាត់កន្លែងប្រយុទ្ធតែម្តង! វាលឿនជាង!» (+ភាពក្លាហាន / +Bravery, -Affection) → ចូលទៅផ្លូវទី ២ (Action)
+
+បើ កែវ ជាអ្នកដឹកនាំ (ពីជម្រើសទី ១)៖
+កែវ៖ (ចង្អុលទៅច្រកងងឹតតូចមួយចន្លោះផ្ទះពីរ រួចចង្អុលត្រឡប់ទៅផ្លូវធំដែលពោរពេញដោយផ្សែង) «មើលនោះ—មានផ្លូវកាត់ក្រោយតូបផ្សារ ឬមួយយើងប្រថុយរត់កាត់ផ្លូវធំពេលទាហានវាំងកំពុងទប់ពួកវា។ ឯងជ្រើសផ្លូវណា?»
+
+[ជម្រើសទី ២-ខ — ពេជ្រ ជ្រើសរើសតាមជម្រើសរបស់ កែវ]
+១. «ទៅតាមផ្លូវកាត់ច្រកតូចទៅ!» (+Int, +Affection) → ចូលទៅផ្លូវទី ១ (Stealth)
+២. «គ្មានពេលទេ—រត់ឆ្លងកាត់កន្លែងប្រយុទ្ធតែម្តង!» (++Affection) → ចូលទៅផ្លូវទី ២ (Action)
+
+------------------------------------------------------------
+ផ្លូវទី ១ (Route A)៖ ផ្លូវកាត់តាមច្រកតូច (ការលេងបែបលបលាក់ / Stealth Gameplay)
+------------------------------------------------------------
+
+[សំឡេង] សំឡេងប្រយុទ្ធនៅផ្លូវធំហាក់រសាត់ឆ្ងាយបន្តិចនៅក្រោយជញ្ជាំងឈើ។ ភ្លេងប្តូរទៅជាសំឡេងចង្វាក់បេះដូងលោតយឺតៗ និងតានតឹង។
+
+[ក្នុងហ្គេម] ផ្លូវដីតូចចង្អៀតកាច់កោងកាត់ចន្លោះផ្ទះឈើខ្ពស់ងងឹត និងតូបផ្សារដែលគេរត់ចោល។ ស្រមោលវែងៗលាតសន្ធឹងលើដីដោយសារពន្លឺភ្លើងឆេះពីចម្ងាយ។
+
+កែវ៖ (ខ្សឹបតិចៗ) «ឱនឱ្យទាប។ បើក្រុមល្បាតឃើញយើងក្នុងច្រកនេះ យើងគ្មានផ្លូវរត់ទេ។»
+
+★ [សារណែនាំការលេង] ចុច [C] ឱ្យជាប់ដើម្បីដើរលបៗ។ ជៀសឱ្យផុតពីក្រសែភ្នែកសត្រូវ។ បើត្រូវគេរកឃើញ នឹងស្លាប់ភ្លាមៗ (ចាប់ផ្តើមឡើងវិញពីចង្កៀងចុងក្រោយ)។
+
+[ដំណាក់កាលទី ១ — ក្រុមទាហានល្បាត] ទាហានសៀមពីរនាក់កាន់គប់ភ្លើងដើរកាត់មាត់ច្រក។ អ្នកលេងត្រូវលបចូលពួនពីក្រោយពាងទឹកដីធំៗ ហើយទប់ដង្ហើមស្តាប់សំឡេងជើងធ្ងន់ៗដើរកាត់មុខកន្លែងពួន។
+
+[ការសន្ទនាដែលលួចស្តាប់បាន — រង្វាន់ពីការលបលាក់]
+★ ទាហានសៀមទី ១៖ «តំបន់ផ្សារក្នុងសម្អាតរួចហើយ។ សម្រុកទៅតំបន់លំនៅឋានបន្ត—កុំទុកឱ្យបុរសមានអាវុធណាម្នាក់រួចខ្លួនឱ្យសោះ។»
+ទាហានសៀមទី ២៖ «ប្រញាប់ឡើង! មេទ័ពចង់គ្រប់គ្រងខ្លោងទ្វារខាងលិចឱ្យបានមុនពាក់កណ្តាលអធ្រាត្រ។»
+
+[ដំណាក់កាលទី ២ — ឆ្លងកាត់ទីធ្លាចង្អៀត] អ្នកលេងត្រូវដើរលបៗឆ្លងកាត់ទីធ្លាផ្ទះដែលបាក់បែក ប្រយ័ត្នកុំជាន់បំណែកក្អមឆ្នាំង ខណៈទាហានស៊ើបការណ៍ម្នាក់កំពុងលើកចង្កៀងឆ្លុះមើលតាមផ្លូវ។ ពេលទៅដល់របងឫស្សីខាងចុង ពេជ្រ និង កែវ ក៏លោតផ្លោះចូលដល់ផ្លូវក្នុងក្រុង។
+
+★ កែវ៖ (ដកដង្ហើមធូរទ្រូងតិចៗ) «ឆ្លងផុតហើយ... ឯងឮពួកវានិយាយមិញទេ? ពួកវាកំពុងសម្រុកទៅតំបន់លំនៅឋាន។ យើងត្រូវប្រញាប់ឡើង!»
+
+------------------------------------------------------------
+ផ្លូវទី ២ (Route B)៖ រត់ឆ្លងកាត់សមរភូមិភ្លើង (ការលេងបែបប្រញាប់ប្រញាល់ / Action & QTE Gameplay)
+------------------------------------------------------------
+
+[សំឡេង] សំឡេងស្គរសង្គ្រាមវាយរន្ទាន់ឡើងភ្លាម។ សំឡេងដាវប៉ះគ្នាលាន់ឮ ឈាំង! ឈាំង! ហើយរងើកភ្លើងហើរពេញអាកាស។
+
+[ក្នុងហ្គេម] ពេជ្រ និង កែវ លោតផ្លោះរទេះគោ ហើយរត់សំដៅចូលកណ្តាលសមរភូមិដែលពោរពេញដោយផ្សែងភ្លើង។
+
+[លេង — រត់គេចឧបសគ្គល្បឿនលឿន / QTE Sequence]
+
+ឧបសគ្គទី ១ (ភ្លើងឆេះធ្លាក់)៖ ធ្នឹមដំបូលឈើដែលកំពុងឆាបឆេះបាក់ធ្លាក់ចុះមកកាត់មុខផ្លូវភ្លាមៗ។
+[QTE: ចុច SPACE] — ពេជ្រ លោតផ្លោះរំលងអណ្តាតភ្លើងយ៉ាងស្ទាត់ជំនាញ ទទួលអារម្មណ៍ក្តៅភាយៗជិតជើង។
+
+ឧបសគ្គទី ២ (មុខកាំបិតវង្វេង)៖ ទាហានសៀមម្នាក់រើផុតពីការប្រយុទ្ធ ហើយលើកដាវកាប់សំដៅទ្រូង ពេជ្រ។
+★ [QTE: ចុច K (គេច)] — ពេជ្រ បន្ទាបខ្លួនគេចផុតពីមុខដែកដ៏មុតស្រួចយ៉ាងប្រផិតប្រផើយ។
+
+ឧបសគ្គទី ៣ (ការស្ទាក់វាយ)៖ ចុងលំពែងមួយចាក់ទម្លុះផ្សែងខ្មៅត្រង់ទៅរក កែវ។
+
+បើ ពេជ្រ បង្ខំឱ្យរត់ផ្លូវនេះ (-Affection)៖ ពេជ្រ ស្ទុះរុញ កែវ ចេញទាន់ពេល។ ចុងលំពែងកៀរស្មា កែវ បន្តិចរហូតរហែកដៃអាវ។
+កែវ៖ (ដង្ហក់ ដៃកាន់ស្មាបណ្តើររត់បណ្តើរ) «ឯងឆ្កួតហើយមែនទេ?! មិញសឹងតែងាប់ទាំងពីរនាក់ហើយ!»
+
+បើ កែវ ជាអ្នកផ្តល់ជម្រើសនេះ (++Affection)៖ កែវ ឱនគេចដោយស្វ័យប្រវត្តិ ហើយទាញ ពេជ្រ រមៀលខ្លួនផុតពីដងលំពែង ចូលទៅក្នុងផ្លូវតូចមួយដែលស្ងាត់ជាងមុន។
+កែវ៖ (ញញឹមទាំងមុខប្រឡាក់ធូលី) «នៅរស់ទេ! កុំឈប់—រត់បន្តទៀត!»
+
+[ផលប៉ះពាល់នៃផ្លូវនេះ] ដោយសារផ្លូវទី ២ លឿនជាង ពេជ្រ ទៅដល់ផ្លូវចូលផ្ទះលឿនជាងមុនបន្តិច—ធ្វើឱ្យឪពុកមានរបួសស្រាលជាង ពេលដែល ពេជ្រ ទៅដល់។
+
+------------------------------------------------------------
+ឈុតទី ៧៖ ការបំបែកផ្លូវគ្នាក្នុងក្រុង
+------------------------------------------------------------
+
+[ក្នុងហ្គេម] ផ្លូវទាំងពីរមកជួបគ្នានៅផ្លូវបំបែកមួយដែលពោរពេញដោយផ្សែងនៅក្នុងតំបន់លំនៅឋាន។ ពន្លឺភ្លើងឆេះចាំងក្រហមនៅក្រោយដំបូលផ្ទះទាំងសងខាង។ អ្នកទាំងពីរឈប់ដកដង្ហើមដង្ហក់។
+
+★ ពេជ្រ៖ «ទាហាននៅមាត់ទ្វារវាំងប្រាប់ខ្ញុំ... ថាមានគេបើកទ្វារក្រុងពីខាងក្នុង។»
+★ [ក្នុងហ្គេម] កែវ ស្ងៀម ហើយមិនហ៊ានសម្លឹងមុខ ពេជ្រ។
+
+★ កែវ៖ (ងាកមើលទៅទិសខាងត្បូងដែលជាផ្លូវទៅផ្ទះខ្លួន រួចងាកមកមើល ពេជ្រ វិញ) «យើងមកដល់តំបន់ផ្ទះយើងហើយ។ ផ្ទះខ្ញុំនៅខាងនោះ... ឯផ្ទះឯងនៅខាងជើង។ យើងគួរតែបំបែកផ្លូវគ្នាត្រឹមនេះហើយ។»
+
+[ជម្រើសទី ៣ — ពាក្យលាចុងក្រោយមុនបំបែកផ្លូវ]
+
+ជម្រើសទី ១៖ «ណាត់ជួបគ្នានៅកំពង់ទឹកចាស់ពេលព្រឹកព្រលឹម។ ត្រូវតែរស់ឱ្យបាន!» (បង្កើតគោលដៅជួបគ្នាឡើងវិញនៅជំពូកទី ២)
+កែវ៖ (ងក់ក្បាលយ៉ាងម៉ឺងម៉ាត់) «កំពង់ទឹកចាស់។ ឯងកុំហ៊ានបំពានពាក្យសន្យាឱ្យសោះ!»
+
+★ ជម្រើសទី ២៖ ហុចកាំបិតខ្លីដែលរើសបានតាមផ្លូវ ឱ្យ កែវ។ (+Affection — នឹងមានឈុតជួយសង្គ្រោះជីវិតនៅជំពូកក្រោយ)
+ពេជ្រ៖ «យកនេះទុកការពារខ្លួន។ កុំប្រយុទ្ធបើមិនចាំបាច់—គ្រាន់តែនាំគ្រួសារឯងរត់ចេញឱ្យបាន។»
+កែវ៖ (កាន់ជាប់ក្នុងដៃ) «អរគុណឯងហើយ។ ប្រញាប់ទៅ!»
+
+ជម្រើសទី ៣៖ «កុំងាកក្រោយ! ឆាប់រត់ទៅ!» (+Bravery)
+ពេជ្រ៖ «គ្មានពេលលាគ្នាទេ។ ទៅភ្លាម!»
+កែវ៖ «ប្រញាប់ទៅជួយគ្រួសារឯងទៅ!»
+
+[លេង] កែវ រត់បាត់ចូលទៅក្នុងផ្សែង។ អ្នកលេងចាប់ផ្តើមគ្រប់គ្រងតួអង្គរត់សម្រុកទៅទិសខាងជើងជាលើកចុងក្រោយ។ ផ្ទះអ្នកជិតខាងដែលធ្លាប់ស្គាល់រំកិលកាត់ភ្នែកយ៉ាងលឿន ទ្វារផ្ទះត្រូវបានវាយបំបែក ហើយសម្ភារៈធ្លាក់រប៉ាត់រប៉ាយពេញដី។
+
+------------------------------------------------------------
+ឈុតទី ៨៖ ឈុតឆាកកំពូលនៃជំពូកទី ១ — ទីធ្លាមុខផ្ទះ
+------------------------------------------------------------
+
+[សំឡេង] គ្រាន់តែ ពេជ្រ បត់ចូលផ្លូវផ្ទះខ្លួន សំឡេងអ៊ូអរពីចម្ងាយហាក់ស្ងាត់បាត់ទៅវិញ ជំនួសដោយសំឡេងគួរឱ្យរន្ធត់នៅខាងមុខបង្កើយ៖ ឈាំង! ប្រាវ! សំឡេងដងឈើប៉ះនឹងមុខដាវ។
+
+★ [ក្នុងហ្គេម] ទ្វាររបងឈើមុខផ្ទះរបស់ ពេជ្រ ត្រូវបានវាយបាក់ធ្លាក់ម្ខាង។ ភ្លើងកំពុងឆាបឆេះជ្រុងផ្ទះ។ នៅកណ្តាលទីធ្លាដី ទាហានសៀមពីរនាក់ដេកស្តូកស្តឹងលើដី—ហើយឪពុក ដែលពោរពេញដោយស្នាមជាំ និងឈាម កំពុងប្រយុទ្ធជាមួយទាហានពាក់អាវក្រោះម្នាក់ចុងក្រោយដោយប្រើផ្គាក់។
+
+★ [ផលពីជម្រើសទី ២]
+★ បើមកតាមផ្លូវទី ២ (រត់កាត់ភ្លើង)៖ ឪពុកមានរបួសស្រាលជាង ដៃទាំងពីរនៅកាន់ផ្គាក់បាន។
+★ បើមកតាមផ្លូវទី ១ (ច្រកតូច)៖ ឪពុកមានរបួសធ្ងន់ជាង ដៃម្ខាងធ្លាក់សំយុង នៅកាន់ផ្គាក់ដោយដៃតែម្ខាង។
+
+ឪពុក៖ (ស្រែកស្អកក ខណៈទប់ការកាប់ដ៏ធ្ងន់) «ចេញឱ្យឆ្ងាយពីផ្ទះអញ!»
+
+★ [ក្នុងហ្គេម] ទាហាននោះកាប់មួយដាវយ៉ាងធ្ងន់ ចំដងផ្គាក់។ ដងឈើបាក់ជាពីរ ហើយមុខដែកខ្ទាតធ្លាក់ទៅឆ្ងាយ។ ឪពុកទាញក្រមាពីក យកទៅរឹតដៃកាន់ដាវរបស់វាភ្លាម។
+
+[ក្នុងហ្គេម] ទាហានសៀមវាយគល់ដាវចំឆ្អឹងជំនីរឪពុកយ៉ាងពេញទំហឹង។
+
+[ផ្ទាំងគំនូរ ៦] ទិដ្ឋភាពជិត៖ ឪពុកដួលលុតជង្គង់ម្ខាងទៅដី ប្រឹងលើកដងឈើបាក់ទប់មុខដាវសត្រូវដែលសង្កត់មកជិតបំពង់ក។ ដៃគាត់ញ័រទទ្រើក—គាត់ជិតអស់កម្លាំងហើយ។
+
+ពេជ្រ៖ (ស្រែកអស់សំឡេង) «ពុក!!»
+
+★ [ក្នុងហ្គេម] ពេជ្រ ស្ទុះចូលតាមទ្វាររបង។ ធ្នឹមកំពុងឆេះមួយបាក់ធ្លាក់ចំពីមុខ គ្របបាត់សំឡេងស្រែក ហើយវាយដាវរបូតពីដៃ ខ្ទាតចូលទៅក្នុងភ្លើង។
+
+[ផ្លាស់ប្តូរចូល Slow-Motion បែបអន្តរកម្ម] ពេលវេលាដើរយឺតភ្លាមៗ។ ទាហានសត្រូវមិនទាន់ដឹងខ្លួនថា ពេជ្រ មកដល់ទេ វាកំពុងប្រមូលកម្លាំងទាំងអស់ដើម្បីសង្កត់ដាវផ្តាច់ជីវិត។ នៅក្បែរជើងរបស់ ពេជ្រ មានកាំបិតដែកមួយធ្លាក់លើដី ចាំងផ្លេកៗក្រោមពន្លឺភ្លើងពណ៌ទឹកក្រូច។
+
+[បង្ហាញលើអេក្រង់] ចុច [E] ដើម្បីរើសកាំបិត
+
+[ក្នុងហ្គេម] ពេជ្រ ចាប់ក្តាប់ដងកាំបិតដែកត្រជាក់ស្រេបពីដី ហើយស្ទុះសម្រុកទៅមុខពីក្រោយខ្នងទាហាននោះ។
+
+★ [បង្ហាញលើអេក្រង់ — QTE ចុងក្រោយ] ចុច [LEFT CLICK / J] ដើម្បីចាក់សម្លាប់
+
+[សំឡេង] សំឡេងមុខកាំបិតហោះកាត់ខ្យល់ សំឡេងដកដង្ហើមខ្សោះមួយឃ្លា និងសំឡេងអាវក្រោះធ្ងន់ដួល ភឹប! ទៅលើដី។ ភាពស្ងប់ស្ងាត់ត្រឡប់មកវិញភ្លាមៗ ឮតែសំឡេងភ្លើងឆេះផ្ទុះ ផូងផាំង ប៉ុណ្ណោះ។
+
+------------------------------------------------------------
+ឈុតទី ៩៖ ឈាមលើដៃនិស្សិត (ឈុតបញ្ចប់ជំពូកទី ១)
+------------------------------------------------------------
+
+[ក្នុងហ្គេម] ពេជ្រ ឈរធ្មឹងពីលើសាកសពទាហានដែលដួលស្លាប់។
+
+[ផ្ទាំងគំនូរ ៧] ទិដ្ឋភាពជិត៖ ដៃទាំងពីររបស់ ពេជ្រ ប្រឡាក់ឈាមក្រហមឆ្អៅ ហើយញ័រទទ្រើកយ៉ាងខ្លាំង ដូចគ្នាបេះបិទទៅនឹងដៃដ៏ញ័ររបស់លោកគ្រូសាស្ត្រាចារ្យនៅក្នុងបណ្ណាល័យរាជាកាលពីប៉ុន្មានម៉ោងមុន។ កាំបិតរបូតធ្លាក់ពីដៃចុះទៅលើដី។
+
+ឪពុក៖ (ប្រឹងក្រោកឈរ ក្អកតិចៗ ហើយដើរទ្រេតទ្រោតមកឱប ពេជ្រ យ៉ាងណែន) «កូន... កូនធ្វើអ្វីហ្នឹង? កូនមិនគួរត្រឡប់មកទីនេះវិញទេ!»
+
+★ ពេជ្រ៖ (សំឡេងញ័រ ភ្នែកបើកធំ) «កូនមិនអាចទុកពុកចោលបានទេ... ចុះម៉ែ? ចុះមាលា? គ្រប់គ្នានៅឯណា?»
+
+ឪពុក៖ (ដកខ្លួនចេញបន្តិច ចាប់ស្មា ពេជ្រ ទាំងសងខាង ភ្នែកបង្កប់ដោយភាពប្រញាប់ប្រញាល់ក្រោមពន្លឺភ្លើង) «ពួកគាត់រត់ចេញតាមប្រឡាយក្រោយផ្ទះផុតហើយ—ពួកគាត់មានសុវត្ថិភាពហើយ។ ស្តាប់ពុកឱ្យច្បាស់។ ទ័ពពួកវាកំពុងមកតាមផ្លូវនេះទៀតហើយ។»
+
+[សំឡេង] ពីចម្ងាយ សំឡេងស្នែងសង្គ្រាមបន្លឺឡើងយ៉ាងគ្រលួចកាត់រាជធានីដែលកំពុងឆេះ។ សំឡេងជើងទាហានដើរដង្ហែគ្នាចាប់ផ្តើមលាន់ឮកាន់តែជិតមកតាមដងផ្លូវ។
+
+★ [ក្នុងហ្គេម] ឪពុកទាញវត្ថុអាថ៌កំបាំងមួយដែលរុំដោយក្រណាត់ ចេញពីចង្កេះសំពត់ដែលគាត់សៀតទុក ហើយញាត់ចូលទៅក្នុងដៃដ៏ញ័ររបស់ ពេជ្រ យ៉ាងណែន។
+
+★ [ផ្ទាំងគំនូរ ៨] ទិដ្ឋភាពជិត៖ នៅលើក្រណាត់នោះ មានប៉ាក់រូបផ្កាតូចមួយ វៀចៗ ដូចនៅលើក្រមារបស់ ពេជ្រ។ គឺផ្កាទីពីររបស់ មាលា។ នៅក្រោយវា ចុងកញ្ចប់សាស្ត្រារបស់លោកគ្រូលេចចេញពីអាវ ពេជ្រ។
+
+ឪពុក៖ «យករបស់នេះហើយរត់ទៅ! កុំងាកក្រោយ—ត្រូវតែរស់ឱ្យបាន!»
+
+[អេក្រង់រលត់ងងឹតភ្លាមៗ]
+
+ចប់ជំពូកទី ១
+
+============================================================
+
+English:
+Chapter 1: The Day the Capital Burned (version 3: the whole chapter, scenes 1 to 9)
+
+Combined from: chapter1_v2.txt (scenes 1–4) and continueChapter1.txt (scenes 5–9).
+
+★ = a line added or changed to join the two parts. Lines without ★ follow the original text. Scenes 1–4 are a translation of the Khmer above; their dialogue is the English already in the game.
+
+How it is shown (the game is a 2D side view):
+- [In game] = pixel art characters moving in the scene, seen from the side.
+- [Play] = the player controls Pich.
+- [Picture] = a full-screen still picture for a close-up. Eight in all (6–8 are new).
+
+Characters: Pich (hero) · Keo (friend) · Mealea (little sister) · Father · the Professor
+
+★ Father's look:
+- A krama around his neck (he can use it as a weapon in an emergency)
+- No shirt, but big muscles
+- A sampot worn as chang kben, or a simple sampot tied at the waist
+- Weapon: the phkeak, a Khmer long-handled axe (see father_phkeak.png)
+
+Chapter map:
+Scenes 1–4 (opening cutscene)
+  → [Play] Palace courts
+  → Scene 5 · Choice 1: who leads? (Pich or Keo)
+  → Scene 6 · Choice 2: Route A (stealth) or Route B (through the fire)
+  → Scene 7 · Choice 3: the goodbye
+  → [Play] Run home
+  → Scene 8 → Scene 9 → End of Chapter 1
+
+------------------------------------------------------------
+Scene 1: The Last Afternoon (0:00 – 0:45)
+------------------------------------------------------------
+
+[Audio] The screen is black. Only the sound of palm-leaf pages turning. Soft old music begins.
+
+[In game] The picture slowly appears: the Royal Library, inside the palace. Golden afternoon light falls through carved wooden windows. Dust floats in the light. Students sit and read in silence. The Professor sits at a desk at the far end of the room.
+
+[In game] Pich walks in with a bundle of letters, a red krama around their neck. Keo is deep in a manuscript. At the sound of footsteps, Keo covers the page with one hand, then looks up to see who it is.
+
+Pich: "You beat me here again. What are you reading that's so good?"
+
+Keo: "Records of the border defences." (A short silence) "You carry letters all over the palace... Haven't you heard what people are saying?"
+
+Pich: "I have. But this is the capital. With walls this high, who could get in?"
+
+Keo: "The highest wall means nothing... if the gate isn't shut."
+
+[Picture 1] Close-up: Pich's hand on the edge of the red krama. In its corner is a small embroidered flower, a little crooked.
+
+Keo: (Smiling) "That flower... Did your little sister sew it? It's all crooked."
+
+Pich: "She made two. One for me, and one she kept. I promised to be home before sunset."
+
+------------------------------------------------------------
+Scene 2: A Bad Sign (0:45 – 1:20)
+------------------------------------------------------------
+
+[Audio] Thud! Thud! Thud! Heavy marching footsteps outside, closer and closer. The music stops at once.
+
+[In game] The library door is pushed open. Armed palace guards walk straight to the Professor. Every student looks up.
+
+Captain: (Bowing quickly) "Professor! By order of the King, you must come before him at once!"
+
+[In game] The Professor stands up, pale. Passing Pich's desk, he stops for a moment.
+
+[Picture 2] Close-up: the Professor's hand, shaking slightly, slides a small palm-leaf bundle under Pich's hand. He says nothing. He only looks Pich in the eye and gently shakes his head.
+
+[In game] The Professor leaves with the guards. Keo jumps up and stops the last guard in line.
+
+Keo: "Soldier! What has happened?"
+
+[Picture 3] Close-up: the guard's hand grips the sword handle tightly. The handle ends in a golden pommel.
+
+[In game] The guard does not answer. He walks out and pulls the door shut.
+
+[Audio] Clack! A bar drops across the door from outside. Then silence.
+
+Keo: (Whispering) "They've barred the door from outside... They won't let us leave."
+
+------------------------------------------------------------
+Scene 3: The Fire of War (1:20 – 1:50)
+------------------------------------------------------------
+
+[In game] The same room, but time moves on: the light from the window creeps across the brick floor and turns from gold to orange to deep red. Long shadows fill the room. Nobody is reading any more.
+
+Pich: (Looking at the window, one hand on the krama) "The sun is almost down..."
+
+[Audio] Bang! Bang! Bang! An alarm gong in the distance. Outside, people scream in panic and run in every direction.
+
+[In game] The bar is lifted. The door flies open! A messenger runs in, out of breath, face covered in dust and ash.
+
+Messenger: "Siamese soldiers... They're inside the city! Run! Get out of here, now!"
+
+[Audio] War drums begin, louder and louder.
+
+------------------------------------------------------------
+Scene 4: Where Are You? (1:50 – 2:45)
+------------------------------------------------------------
+
+[In game] The students run in panic. Desks fall, and palm-leaf pages fly through the air. Pich pushes the Professor's bundle inside their shirt, takes Keo's hand, and they run out together.
+
+[In game] The courtyard outside the library. The crowd pushes from all sides. Their hands slip apart. Keo disappears into the crowd.
+
+Pich: (Shouting) "Where are you?!"
+
+[Audio] No answer. Every sound fades, until only the distant fire is left.
+
+[Picture 4] Close-up: Pich's eyes, wide open. In them, the orange flames rising behind the palace wall.
+
+Pich (thinking): "That direction... My home."
+
+[In game] Everyone runs for the safe way out. Pich turns and runs against the crowd. Near the gate, a guard sits against the wall, breathing with difficulty. It is the guard who did not answer.
+
+Guard: "Your friend asked me... what had happened." (A breath) "The city gate... Someone opened it from the inside."
+
+[Picture 5] Close-up: the guard turns the sword around and holds the handle out to Pich. It is the sword with the golden pommel.
+
+Guard: "Take it. I can't run any more... but you still can."
+
+[In game] Pich takes the sword, bows in thanks, takes one long breath, and turns to face the fire.
+
+[Title] The screen goes quiet for a moment. The words appear: «ឯងនៅឯណា?» / WHERE ARE U
+
+------------------------------------------------------------
+Into gameplay
+------------------------------------------------------------
+
+[In game] The title fades. The black bars slide away. The side-view camera starts to follow Pich. The war drums become the game's music. The player has control at once, with no loading.
+
+[First objective of Chapter 1] Get out of the palace and find a way home to help the family.
+
+[On screen] "Get home in time"
+
+------------------------------------------------------------
+[Play] The Palace Courts (between scenes 4 and 5)
+------------------------------------------------------------
+
+★ [Play] Pich runs through the palace courts, against the crowd. The player learns to run, jump, dash and attack. Pich meets the first Siamese spearman, then leaves through the palace gate.
+
+★ [Note] Soldiers that Pich beats before scene 8 are only knocked out, not killed. The first time Pich kills someone is in scene 8.
+
+Chapter 1 (Continued): Through Smoke and Steel
+
+------------------------------------------------------------
+Scene 5: The First Crossroads
+------------------------------------------------------------
+
+[Play → Brief Cutscene] Stepping past the palace courtyard, the roar of the burning city hits like a wave. Terrified citizens and fleeing scholars surge toward the eastern evacuation gate. Thick black smoke rises from the residential district to the west.
+
+[In game] Pich slows to a halt, staring at the flames swallowing the horizon.
+★ [In game] The sun has gone down. It is the first time Pich sees the whole city burning.
+
+Pich (thinking): "My family... they're still inside the city. If I leave with the crowd, I might never see them again."
+
+★ [In game] A hand grabs Pich's sleeve from behind. It is Keo, face covered in ash, out of breath.
+★ Keo: "I shouted for you all over the palace... Where are you?!"
+
+Keo: (Shouting over the noise) "Hey! Don't freeze up! The east gate is right there—we need to move!"
+
+[CHOICE 1 — Timed Decision]
+★ If the time runs out: go to Option 2.
+
+Option 1: "I'm going back for my family." (+Int | Pich takes the lead)
+★ Pich: (Pulling away firmly, eyes locked on the smoke in the west) "I can't leave them behind. Go to the east gate if you want—I'm heading back into the city."
+Keo: (Pauses for half a second, then sighs and steps beside Pich) "And let you run straight into a war alone? Forget it. Lead the way."
+
+Option 2: "Let's run! Stay with the crowd!" (-Int, +Affection | Keo takes the lead)
+Pich: (Panicked, turning toward the evacuation gate) "We can't fight soldiers—come on, let's get out of here!"
+Keo: (Suddenly plants their feet and grabs Pich's arm) "Wait—stop! Think for one second! Your family is still in there! Are you really going to leave them behind?"
+Pich: (Breath catching, looking back at the rising smoke) "...You're right. I wasn't thinking."
+Keo: (Squeezes Pich's shoulder steadily) "Stay close to me. We'll find a way back in together."
+
+------------------------------------------------------------
+Scene 6: The Blocked Road
+------------------------------------------------------------
+
+[Play — Short Sprint] Both characters push against the fleeing crowd and cut down a side road leading toward the inner city. After rounding a stone corner, they slam to a halt behind an overturned oxcart.
+
+[In game] Ahead, the main avenue is a wall of chaos. Armored Siamese troops clash violently with royal guards. Fire licks the wooden eaves of nearby shops, and sparks drift across the dirt road.
+
+If Pich is leading (from Choice 1):
+Pich: (Peeking over the cart, scanning the street) "The main road is completely cut off. We'll never make it through slowly—we have to decide now."
+
+[CHOICE 2A — Pich gives the order]
+1. "Take the back-alley shortcut." (+Int) → Route A (Stealth)
+2. "Sprint straight through the fighting! It's faster!" (+Bravery, -Affection) → Route B (Action)
+
+If Keo is leading (from Choice 1):
+Keo: (Pointing toward a narrow shadow between two houses, then back at the smoke-filled avenue) "Look—there's an alley behind the market stalls, or we can make a break straight across the street while the guards hold them back. Which way?"
+
+[CHOICE 2B — Pich chooses from Keo's options]
+1. "Let's take the alley shortcut." (+Int, +Affection) → Route A (Stealth)
+2. "We don't have time—run through the battle!" (++Affection) → Route B (Action)
+
+------------------------------------------------------------
+Route A: The Alleyway Shortcut (Stealth Gameplay)
+------------------------------------------------------------
+
+[Audio] The roar of battle muffles behind wooden walls. The music shifts to a low, tense heartbeat rhythm.
+
+[In game] Narrow dirt paths wind between darkened stilt houses and abandoned market stalls. Shadows stretch sharply across the ground from distant fires.
+
+Keo: (Whispering) "Keep low. If a patrol spots us in here, there's nowhere to run."
+
+★ [Tutorial Prompt] Hold [C] to crouch. Stay out of enemy sightlines. Getting caught means instant death (start again from the last lamp).
+
+[Beat 1 — The Patrol] Two Siamese soldiers walk past the mouth of an alley, torches raised. The player must slip behind large clay water jars (peang) and wait as heavy footsteps scrape right past their hiding spot.
+
+[Overheard Dialogue — Stealth Reward]
+★ Siamese Soldier 1: "The inner market is cleared. Push on to where the people live—leave no armed men standing."
+Siamese Soldier 2: "Move! The captain wants the western gate secured before midnight."
+
+[Beat 2 — The Tight Squeeze] The player creeps through a collapsed courtyard, stepping silently around broken pottery while a lone scout scans the lane with a lantern. Reaching the far bamboo fence, Pich and Keo climb over and drop onto the inner-city street.
+
+★ Keo: (Exhaling softly) "We made it... and did you hear them? They're pushing toward the houses. We need to hurry."
+
+------------------------------------------------------------
+Route B: Through the Fire (Action / QTE Gameplay)
+------------------------------------------------------------
+
+[Audio] War drums slam in. Steel rings loudly against steel, and embers hiss through the air.
+
+[In game] Pich and Keo vault over the oxcart and sprint headlong into the smoke-choked battlefield.
+
+[Play — High-Speed Sprint & QTE Sequence]
+
+Obstacle 1 (Falling Fire): A burning roof beam snaps and crashes directly across their path.
+[QTE: PRESS SPACE] — Pich leaps cleanly over the flames, feeling the heat close to their feet.
+
+Obstacle 2 (Stray Blade): A Siamese soldier breaks free from a duel and swings wildly toward Pich's chest.
+★ [QTE: PRESS K (dash)] — Pich drops low and weaves past the flashing iron by inches.
+
+Obstacle 3 (The Ambush): A spear thrusts out of the thick smoke straight toward Keo.
+
+If Pich forced this route (-Affection): Pich shoves Keo aside just in time. The spear grazes Keo's shoulder, tearing their sleeve.
+Keo: (Gasping, clutching their arm while running) "Are you insane?! That nearly killed us!"
+
+If Keo suggested this route (++Affection): Keo ducks instinctively and pulls Pich under the shaft, both rolling forward into a clear side street.
+Keo: (Grinning nervously through the soot) "Still alive! Don't stop now!"
+
+[Outcome Note] Because Route B is faster, Pich reaches the family's street slightly sooner—Father will have fewer wounds when Pich arrives.
+
+------------------------------------------------------------
+Scene 7: Parting Ways Inside the City
+------------------------------------------------------------
+
+[In game] Both routes converge at a smoky crossroads inside the residential quarter. Flames glow behind the rooftops in two opposite directions. Both characters stop, chests heaving.
+
+★ Pich: "The guard at the palace gate told me... someone opened the city gate from the inside."
+★ [In game] Keo says nothing, and does not dare to look at Pich.
+
+★ Keo: (Looking south toward their own neighborhood, then back at Pich) "We've reached our part of the city. My house is that way... yours is north. We have to split up now."
+
+[CHOICE 3 — Final Words Before Splitting Up]
+
+Option 1: "Meet me at the old river pier by dawn. Stay alive." (Sets a reunion objective for Chapter 2)
+Keo: (Nods firmly) "The river pier. Don't you dare break that promise."
+
+★ Option 2: Hand Keo a short knife picked up on the road. (+Affection — Triggers a lifesaving callback in a later chapter)
+Pich: "Take this. Don't fight unless you have to—just get your family out."
+Keo: (Grips it tightly) "I owe you one. Go—hurry!"
+
+Option 3: "Don't look back. Just run!" (+Bravery)
+Pich: "There's no time for goodbyes. Go!"
+Keo: "Go save them!"
+
+[Play] Keo disappears into the smoke. The player regains control for a desperate final sprint north. Familiar houses flash past, doors smashed open, belongings scattered in the dirt.
+
+------------------------------------------------------------
+Scene 8: Chapter 1 Climax — The Courtyard at Home
+------------------------------------------------------------
+
+[Audio] As Pich turns onto their home street, the distant roar of the city fades into a terrifyingly sharp sound right ahead: CLANG! CRACK! Wood striking steel.
+
+★ [In game] The wooden gate of Pich's home hangs broken off its hinges. Flames climb the corner of the house. In the dusty courtyard, two Siamese soldiers already lie motionless—and Father, bruised and bleeding, is fighting the last armored soldier with his phkeak.
+
+★ [Result of Choice 2]
+★ If they came by Route B (through the fire): Father has fewer wounds. Both his hands still hold the phkeak.
+★ If they came by Route A (the alley): Father is hurt worse. One arm hangs at his side, and he holds the phkeak with the other hand only.
+
+Father: (Shouting hoarsely as he blocks a heavy swing) "Stay away from my house!"
+
+★ [In game] The soldier lands one heavy cut on the handle of the phkeak. The wood breaks in two, and the iron blade flies far away. Father pulls the krama from his neck and twists it around the soldier's sword arm.
+
+[In game] The soldier slams his hilt into Father's ribs.
+
+[Picture 6] Close-up: Father drops hard onto one knee, raising his broken shaft desperately to hold back the soldier's blade inches from his neck. His arms tremble—he's out of strength.
+
+Pich: (Screaming) "Father!!"
+
+★ [In game] Pich rushes in through the broken gate. A burning beam crashes down right in front. Its noise covers the scream, and it knocks the sword out of Pich's hand and into the fire.
+
+[Transition to Interactive Slow-Motion] Time slows down. The enemy soldier doesn't notice Pich yet, putting all his weight into finishing the strike. Right beside Pich's foot, a fallen iron knife glints in the orange firelight.
+
+[ON-SCREEN PROMPT] Press [E] to Grab the Knife
+
+[In game] Pich snatches the cold iron handle from the dirt and lunges forward from behind.
+
+★ [ON-SCREEN PROMPT — Final QTE] Press [LEFT CLICK / J] to Strike
+
+[Audio] A sharp metallic rush, a muffled gasp, and the heavy thud of armor collapsing into the dust. Silence rushes back in, broken only by the crackling fire.
+
+------------------------------------------------------------
+Scene 9: Blood on Scholar's Hands (Chapter 1 Ending Cutscene)
+------------------------------------------------------------
+
+[In game] Pich stands frozen over the fallen soldier.
+
+[Picture 7] Close-up: Pich's hands—stained red, shaking violently, just like the Professor's hands back in the quiet Royal Library hours ago. The knife slips from their fingers and hits the dirt.
+
+Father: (Struggling upright, coughing, stumbling forward to pull Pich into a fierce embrace) "You... what have you done? You shouldn't have come back here!"
+
+★ Pich: (Voice cracking, eyes wide) "I couldn't leave you... Where is Mother? Where is Mealea? Where is everyone?"
+
+Father: (Pulling back to grip both of Pich's shoulders, eyes urgent and glistening in the firelight) "They made it out through the back canal—they're safe. Listen to me closely. More troops are coming down this road."
+
+[Audio] In the distance, low war horns groan across the burning capital. Heavy marching footsteps begin echoing closer down the street.
+
+★ [In game] Father pulls a cloth-wrapped object from the waist of his sampot, where he had tucked it, and presses it firmly into Pich's trembling hands.
+
+★ [Picture 8] Close-up: on the cloth is a small embroidered flower, a little crooked, like the one on Pich's krama. It is Mealea's second flower. Behind it, the end of the Professor's bundle shows inside Pich's shirt.
+
+Father: "Take this and run. Don't look back—survive!"
+
+[Screen Cuts to Black]
+
+END OF CHAPTER 1
