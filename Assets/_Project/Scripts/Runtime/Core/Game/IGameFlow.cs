@@ -23,14 +23,29 @@ namespace WhereAreU.Core.Game
         void StartNewGame();
 
         /// <summary>
+        /// Loads a level scene by name and enters gameplay (or the level's opening cutscene).
+        /// </summary>
+        void LoadLevel(string sceneName);
+
+        /// <summary>
         /// Returns to the main menu scene and enters the MainMenu state.
         /// </summary>
         void ReturnToMainMenu();
 
         /// <summary>
-        /// Toggles between Playing and Paused states. Ignored outside gameplay.
+        /// Pauses gameplay or a cutscene, or resumes whichever was paused. Ignored in menus and scene changes.
         /// </summary>
         void TogglePause();
+
+        /// <summary>
+        /// Enters the Cutscene state: gameplay input off, time running. Safe to call while a level is still loading.
+        /// </summary>
+        void BeginCutscene();
+
+        /// <summary>
+        /// Ends the cutscene and gives control to the player.
+        /// </summary>
+        void EndCutscene();
 
         /// <summary>
         /// Exits the application (or stops Play Mode in the Editor).

@@ -20,5 +20,10 @@ namespace WhereAreU.Core.Player
         /// Normalized cooldown remaining for <paramref name="slot"/>: 1 = just cast, 0 = ready.
         /// </summary>
         float GetCooldown01(int slot);
+
+        /// <summary>
+        /// True when <paramref name="slot"/> is unlocked and should be shown on the HUD.
+        /// </summary>
+        bool IsSlotUnlocked(int slot);
     }
 }

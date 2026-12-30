@@ -19,8 +19,13 @@ using WhereAreU.Core.Input;
 using WhereAreU.Core.Save;
 using WhereAreU.Core.Scenes;
 using WhereAreU.Core.Settings;
+using WhereAreU.Core.Text;
 using WhereAreU.Editor.Backdrop;
 using WhereAreU.Editor.Player;
+using WhereAreU.Editor.Danger;
+using WhereAreU.Editor.Level;
+using WhereAreU.Editor.Story;
+using WhereAreU.Editor.Text;
 using WhereAreU.Gameplay.Backdrop;
 using WhereAreU.Gameplay.Camera;
 using WhereAreU.Gameplay.Combat;
@@ -68,6 +73,10 @@ namespace WhereAreU.Editor
             "Assets/_Project/Art/Sprites",
             "Assets/_Project/Art/Sprites/Player",
             "Assets/_Project/Art/Sprites/Props",
+            "Assets/_Project/Art/Sprites/Enemies",
+            "Assets/_Project/Art/UI",
+            "Assets/_Project/Art/Sprites/Story",
+            "Assets/_Project/Art/Cutscenes/Opening",
             "Assets/_Project/Art/Animations",
             "Assets/_Project/Art/Tilesets",
             "Assets/_Project/Art/Materials",
@@ -76,9 +85,12 @@ namespace WhereAreU.Editor
             "Assets/_Project/Art/Fonts",
             "Assets/_Project/Audio/Music",
             "Assets/_Project/Audio/SFX",
+            "Assets/_Project/Audio/SFX/Story",
             "Assets/_Project/Audio/Mixers",
             "Assets/_Project/Data/Config",
             "Assets/_Project/Data/Config/Skills",
+            "Assets/_Project/Data/Cutscenes",
+            "Assets/_Project/Data/Text",
             "Assets/_Project/Prefabs/Characters",
             "Assets/_Project/Prefabs/Combat",
             "Assets/_Project/Prefabs/Environment",
@@ -94,6 +106,7 @@ namespace WhereAreU.Editor
             "Assets/_Project/Settings/Input",
             "Assets/_Project/Tests/EditMode",
             "Assets/_Project/Tests/PlayMode",
+            "Assets/_Project/UI/Dev",
             "Assets/_Project/UI/Screens",
             "Assets/_Project/UI/Styles",
             "Assets/_Project/UI/Theme",
@@ -136,7 +149,9 @@ namespace WhereAreU.Editor
             }
 
             EnsureLayersAndSortingLayers(ref counters);
+            EnsureKhmerFontAssets(ref counters);
             EnsurePanelSettings(ref counters);
+            CountChanges(StoryTextImporter.EnsureTable() ? 1 : 0, ref counters);
             EnsureSystemsPrefab(ref counters);
             EnsureMainMenuSceneAndBuildSettings(ref counters);
             EnsurePlaceholderSprite(ref counters);
@@ -155,6 +170,10 @@ namespace WhereAreU.Editor
             EnsureAngkorWarBackdropPrefab(ref counters);
             EnsureSandboxMovementScene(ref counters);
             EnsureSandboxAngkorWarScene(ref counters);
+            EnsureSandboxKhmerTextScene(ref counters);
+            EnsureOpeningCutscene(ref counters);
+            CountChanges(DangerSetup.EnsureAll(CameraRigPrefabPath, PlayerPrefabPath), ref counters);
+            CountChanges(Level01Setup.EnsureLevel01(Level01ScenePath) ? 1 : 0, ref counters);
 
             if (createdFolders || counters.Created > 0 || counters.Updated > 0)
             {
@@ -427,7 +446,9 @@ namespace WhereAreU.Editor
             modified |= EnsureComponent<InputHost>(root);
             modified |= EnsureComponent<SaveHost>(root);
             modified |= EnsureComponent<AudioService>(root);
+            modified |= EnsureComponent<ProgressHost>(root);
             modified |= EnsureComponent<SettingsHost>(root);
+            modified |= EnsureComponent<TextHost>(root);
             modified |= EnsureComponent<SceneLoader>(root);
             modified |= EnsureComponent<GameFlow>(root);
 
@@ -436,9 +457,68 @@ namespace WhereAreU.Editor
                 modified |= TryAssignAudioMixer(audioService);
             }
 
+            modified |= AssignTextTable(root.GetComponent<TextHost>());
             modified |= EnsureUIChild(root);
 
             return modified;
+        }
+
+        private static bool AssignTextTable(TextHost host)
+        {
+            var serialized = new SerializedObject(host);
+            var tableProp = serialized.FindProperty("_table");
+            if (tableProp.objectReferenceValue != null)
+            {
+                return false;
+            }
+
+            tableProp.objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextTable>(StoryTextImporter.TablePath);
+            return serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void EnsureOpeningCutscene(ref SetupCounters counters)
+        {
+            var created = OpeningCutsceneSetup.EnsureSoundSlots();
+            created += OpeningCutsceneSetup.EnsureDefinition() ? 1 : 0;
+            created += OpeningCutsceneSetup.EnsureStage(Level01ScenePath, CameraRigPrefabPath, PlayerPrefabPath) ? 1 : 0;
+            CountChanges(created, ref counters);
+        }
+
+        private static void CountChanges(int created, ref SetupCounters counters)
+        {
+            if (created > 0)
+            {
+                counters.Created += created;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static void EnsureKhmerFontAssets(ref SetupCounters counters)
+        {
+            var created = KhmerTextSetup.EnsureFontAssets();
+            if (created > 0)
+            {
+                counters.Created += created;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
+        }
+
+        private static void EnsureSandboxKhmerTextScene(ref SetupCounters counters)
+        {
+            if (KhmerTextSetup.EnsureTestScene(PanelSettingsPath))
+            {
+                counters.Created++;
+            }
+            else
+            {
+                counters.Unchanged++;
+            }
         }
 
         private static void EnsurePanelSettings(ref SetupCounters counters)
@@ -2428,6 +2508,8 @@ namespace WhereAreU.Editor
             }
 
             modified |= EnsurePlayerSkillsWired(playerSkills);
+            modified |= DangerSetup.EnsurePlayerCanBeHurt(root);
+            modified |= Level01Setup.EnsurePlayerCanCall(root);
 
             return modified;
         }

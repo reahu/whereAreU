@@ -223,6 +223,16 @@ namespace WhereAreU.Core.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Call"",
+                    ""type"": ""Button"",
+                    ""id"": ""7691da08-a88a-4cfa-a218-01bd322a93b8"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -718,6 +728,28 @@ namespace WhereAreU.Core.Input
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Skill2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b32c6487-8aae-4932-a84c-56da82157828"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Call"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6027ac63-9807-4070-b595-083c9d28ced7"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Call"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1328,6 +1360,7 @@ namespace WhereAreU.Core.Input
             m_Player_Dodge = m_Player.FindAction("Dodge", throwIfNotFound: true);
             m_Player_Skill1 = m_Player.FindAction("Skill1", throwIfNotFound: true);
             m_Player_Skill2 = m_Player.FindAction("Skill2", throwIfNotFound: true);
+            m_Player_Call = m_Player.FindAction("Call", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1434,6 +1467,7 @@ namespace WhereAreU.Core.Input
         private readonly InputAction m_Player_Dodge;
         private readonly InputAction m_Player_Skill1;
         private readonly InputAction m_Player_Skill2;
+        private readonly InputAction m_Player_Call;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1497,6 +1531,10 @@ namespace WhereAreU.Core.Input
             /// Provides access to the underlying input action "Player/Skill2".
             /// </summary>
             public InputAction @Skill2 => m_Wrapper.m_Player_Skill2;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Call".
+            /// </summary>
+            public InputAction @Call => m_Wrapper.m_Player_Call;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1562,6 +1600,9 @@ namespace WhereAreU.Core.Input
                 @Skill2.started += instance.OnSkill2;
                 @Skill2.performed += instance.OnSkill2;
                 @Skill2.canceled += instance.OnSkill2;
+                @Call.started += instance.OnCall;
+                @Call.performed += instance.OnCall;
+                @Call.canceled += instance.OnCall;
             }
 
             /// <summary>
@@ -1612,6 +1653,9 @@ namespace WhereAreU.Core.Input
                 @Skill2.started -= instance.OnSkill2;
                 @Skill2.performed -= instance.OnSkill2;
                 @Skill2.canceled -= instance.OnSkill2;
+                @Call.started -= instance.OnCall;
+                @Call.performed -= instance.OnCall;
+                @Call.canceled -= instance.OnCall;
             }
 
             /// <summary>
@@ -2003,6 +2047,13 @@ namespace WhereAreU.Core.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnSkill2(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Call" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnCall(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

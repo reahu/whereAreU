@@ -124,6 +124,27 @@ namespace WhereAreU.Gameplay.Player
             }
         }
 
+        /// <summary>
+        /// Replaces the current velocity, for example when a hit throws the player back.
+        /// </summary>
+        public void Launch(Vector2 velocity)
+        {
+            _body.linearVelocity = velocity;
+            _jumpBufferTimer = 0f;
+            _coyoteTimer = 0f;
+            _jumpReleaseRequested = false;
+        }
+
+        /// <summary>
+        /// Moves the player at once to <paramref name="position"/>, standing still.
+        /// </summary>
+        public void Teleport(Vector2 position)
+        {
+            Launch(Vector2.zero);
+            _body.position = position;
+            transform.position = position;
+        }
+
         private void Reset()
         {
             if (TryGetComponent<Rigidbody2D>(out var body))
@@ -137,6 +158,9 @@ namespace WhereAreU.Gameplay.Player
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
+
+            // A sleeping body gets no trigger messages, so standing still in a hazard would be safe.
+            _body.sleepMode = RigidbodySleepMode2D.NeverSleep;
             _groundFilter = new ContactFilter2D
             {
                 useLayerMask = true,

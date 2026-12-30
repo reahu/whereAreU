@@ -18,6 +18,10 @@ namespace WhereAreU.Editor.Art
     {
         private const string ManifestRelativePath = "ArtSource/AngkorWar/manifest.json";
         private const string SourceRootRelativePath = "ArtSource/AngkorWar";
+        public const string StoryManifestRelativePath = "ArtSource/Story/manifest.json";
+        public const string StorySourceRootRelativePath = "ArtSource/Story";
+        public const string EnemiesManifestRelativePath = "ArtSource/Enemies/manifest.json";
+        public const string EnemiesSourceRootRelativePath = "ArtSource/Enemies";
         private const float BayerDitherSpread = 22f;
 
         private static readonly float[] s_bayer4x4 =
@@ -115,6 +119,48 @@ namespace WhereAreU.Editor.Art
         }
 
         /// <summary>
+        /// Batch-mode entry point for converting all entries in <c>ArtSource/Story/manifest.json</c>.
+        /// </summary>
+        public static void RunBatchStory()
+        {
+            var success = false;
+            try
+            {
+                ConvertStory();
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Exception(ex);
+            }
+            finally
+            {
+                EditorApplication.Exit(success ? 0 : 1);
+            }
+        }
+
+        /// <summary>
+        /// Batch-mode entry point for converting all entries in <c>ArtSource/Enemies/manifest.json</c>.
+        /// </summary>
+        public static void RunBatchEnemies()
+        {
+            var success = false;
+            try
+            {
+                ConvertEnemies();
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Exception(ex);
+            }
+            finally
+            {
+                EditorApplication.Exit(success ? 0 : 1);
+            }
+        }
+
+        /// <summary>
         /// Converts every entry in <c>ArtSource/AngkorWar/manifest.json</c> and refreshes the AssetDatabase.
         /// </summary>
         [MenuItem("Tools/Where Are U/Convert Angkor War Pixel Art")]
@@ -132,6 +178,30 @@ namespace WhereAreU.Editor.Art
             ConvertManifest(
                 PlayerArtLayout.ManifestRelativePath,
                 PlayerArtLayout.SourceRootRelativePath,
+                PlayerArtLayout.PaletteRelativePath);
+        }
+
+        /// <summary>
+        /// Converts every entry in <c>ArtSource/Story/manifest.json</c> using the locked 40-colour palette.
+        /// </summary>
+        [MenuItem("Tools/Where Are U/Convert Story Pixel Art")]
+        public static void ConvertStory()
+        {
+            ConvertManifest(
+                StoryManifestRelativePath,
+                StorySourceRootRelativePath,
+                PlayerArtLayout.PaletteRelativePath);
+        }
+
+        /// <summary>
+        /// Converts every entry in <c>ArtSource/Enemies/manifest.json</c> using the locked 40-colour palette.
+        /// </summary>
+        [MenuItem("Tools/Where Are U/Convert Enemies Pixel Art")]
+        public static void ConvertEnemies()
+        {
+            ConvertManifest(
+                EnemiesManifestRelativePath,
+                EnemiesSourceRootRelativePath,
                 PlayerArtLayout.PaletteRelativePath);
         }
 

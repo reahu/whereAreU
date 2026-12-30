@@ -1,0 +1,307 @@
+Khmer:
+ជំពូកទី ១ (ត)៖ ឆ្លងកាត់ផ្សែងភ្លើង និងមុខដាវ
+
+ឈុតទី ៥៖ ផ្លូវបំបែកដំបូង
+
+[Gameplay -> ឈុតខ្លី] គ្រាន់តែឈានជើងផុតទីធ្លាបរមរាជវាំង សំឡេងរំពងនៃទីក្រុងដែលកំពុងឆាបឆេះក៏បោកបក់មកដូចរលក។ ប្រជាជនដែលកំពុងភ័យស្លន់ស្លោ និងនិស្សិតជាច្រើននាំគ្នារត់សម្រុកទៅកាន់ខ្លោងទ្វារជម្លៀសខាងកើត។ ចំណែកផ្សែងខ្មៅហុយទ្រលោមវិញ កំពុងផុសឡើងពីតំបន់លំនៅឋាននៅទិសខាងលិច។
+
+[ឈ្មោះតួអង្គ] បន្ថយល្បឿនឈប់ង៉ក់ សម្លឹងមើលអណ្តាតភ្លើងដែលកំពុងលេបត្របាក់ជើងមេឃ។
+
+[ឈ្មោះតួអង្គ] (សំឡេងគិតក្នុងចិត្ត / Voice-over)៖ «គ្រួសាររបស់ខ្ញុំ... ពួកគាត់នៅក្នុងក្រុងនៅឡើយ។ បើខ្ញុំរត់ទៅតាមហ្វូងមនុស្សពេលនេះ ខ្ញុំប្រហែលជាគ្មានថ្ងៃបានជួបពួកគាត់ទៀតទេ។»
+
+[ឈ្មោះមិត្តភក្តិ]៖ (ចាប់ទាញដៃអាវ [ឈ្មោះតួអង្គ] ហើយស្រែកជម្នះសំឡេងអ៊ូអរ) «ហេ! កុំឈរភ្លឹកអី! ខ្លោងទ្វារខាងកើតនៅខាងមុខនេះហើយ—ប្រញាប់រត់ទៅ!»
+
+[ជម្រើសទី ១ — ការសម្រេចចិត្តមានកំណត់ពេល]
+
+ជម្រើសទី ១៖ «ខ្ញុំត្រូវត្រឡប់ទៅជួយគ្រួសារខ្ញុំវិញ!» (+ភាពឆ្លាតវៃ / +Int | [ឈ្មោះតួអង្គ] ជាអ្នកដឹកនាំ)
+[ឈ្មោះតួអង្គ]៖ (គ្រវាសដៃចេញយ៉ាងម៉ឺងម៉ាត់ ភ្នែកសម្លឹងត្រង់ទៅខ្លោងទ្វារខាងលិច) «ខ្ញុំមិនអាចទុកពួកគាត់ចោលបានទេ។ បើឯងចង់ទៅខ្លោងទ្វារខាងកើត ក៏ទៅចុះ—ខ្ញុំត្រូវត្រឡប់ចូលក្រុងវិញ។»
+[ឈ្មោះមិត្តភក្តិ]៖ (ស្ងៀមមួយភ្លែត រួចដកដង្ហើមធំហើយដើរមកឈរទន្ទឹម) «ហើយឱ្យឯងរត់ចូលភ្លើងសង្គ្រាមតែម្នាក់ឯងមែនទេ? កុំសង្ឃឹម! នាំផ្លូវទៅ!»
+
+ជម្រើសទី ២៖ «ឆាប់រត់ទៅ! កុំបែកពីហ្វូងមនុស្ស!» (-ភាពឆ្លាតវៃ / -Int, +មិត្តភាព / +Affection | [ឈ្មោះមិត្តភក្តិ] ជាអ្នកដឹកនាំ)
+[ឈ្មោះតួអង្គ]៖ (ភ័យស្លន់ស្លោ បែរខ្លួនសំដៅទៅច្រកជម្លៀស) «យើងមិនអាចតស៊ូនឹងទាហានបានទេ—ឆាប់រត់ចេញពីទីនេះសិន!»
+[ឈ្មោះមិត្តភក្តិ]៖ (ស្រាប់តែទប់ជើងឈប់ ហើយចាប់ដៃអ្នកជាប់) «ឈប់សិន! តាំងស្មារតីបន្តិចមើល! គ្រួសារឯងនៅក្នុងក្រុងនៅឡើយ! ឯងដាច់ចិត្តមិនត្រឡប់ទៅជួយគ្រួសារឯងទេឬ?»
+[ឈ្មោះតួអង្គ]៖ (ដង្ហើមញាប់ រួចងាកមើលទៅផ្សែងភ្លើងវិញ) «...ឯងនិយាយត្រូវ។ មិញខ្ញុំភ័យពេករហូតភ្លេចគិត។»
+[ឈ្មោះមិត្តភក្តិ]៖ (ច្របាច់ស្មាអ្នកតិចៗដោយភាពនឹងន) «មកតាមខ្ញុំឱ្យជាប់។ យើងនឹងរកផ្លូវចូលក្រុងវិញជាមួយគ្នា។»
+
+ឈុតទី ៦៖ ផ្លូវដែលត្រូវបានបិទខ្ទប់
+
+[Gameplay — រត់រយៈពេលខ្លី] អ្នកទាំងពីររត់បញ្ច្រាសហ្វូងមនុស្ស ហើយបត់ចូលផ្លូវតូចមួយសំដៅទៅក្រុងក្នុង។ គ្រាន់តែបត់ផុតជ្រុងកំពែងថ្ម ពួកគេក៏ត្រូវឈប់ង៉ក់ហើយលូនពួនពីក្រោយរទេះគោដែលដួលផ្កាប់។
+
+[រូបភាព] នៅខាងមុខ ផ្លូវធំពោរពេញដោយភាពវឹកវរ។ ទាហានសៀមពាក់អាវក្រោះកំពុងប្រយុទ្ធគ្នាយ៉ាងសាហាវជាមួយទាហានវាំង។ អណ្តាតភ្លើងកំពុងឆាបឆេះសំយាបផ្ទះឈើតាមដងផ្លូវ ហើយផ្កាភ្លើងហើរពេញអាកាស។
+
+បើ [ឈ្មោះតួអង្គ] ជាអ្នកដឹកនាំ (ពីជម្រើសទី ១)៖
+[ឈ្មោះតួអង្គ]៖ (លួចអើតមើលលើរទេះគោ ពិនិត្យមើលស្ថានការណ៍ផ្លូវ) «ផ្លូវធំត្រូវគេបិទជិតអស់ហើយ។ យើងមិនអាចដើរធម្មតាបានទេ—ត្រូវសម្រេចចិត្តឥឡូវនេះ។»
+[ជម្រើសទី ២-ក — អ្នកជាអ្នកបញ្ជា]
+
+១. «ទៅតាមផ្លូវកាត់ខាងក្រោយផ្សារ!» (+Int) -> ចូលទៅផ្លូវទី ១ (Stealth)
+
+២. «រត់ឆ្លងកាត់កន្លែងប្រយុទ្ធតែម្តង! វាលឿនជាង!» (+ភាពក្លាហាន / +Bravery, -Affection) -> ចូលទៅផ្លូវទី ២ (Action)
+
+បើ [ឈ្មោះមិត្តភក្តិ] ជាអ្នកដឹកនាំ (ពីជម្រើសទី ១)៖
+[ឈ្មោះមិត្តភក្តិ]៖ (ចង្អុលទៅច្រកងងឹតតូចមួយចន្លោះផ្ទះពីរ រួចចង្អុលត្រឡប់ទៅផ្លូវធំដែលពោរពេញដោយផ្សែង) «មើលនោះ—មានផ្លូវកាត់ក្រោយតូបផ្សារ ឬមួយយើងប្រថុយរត់កាត់ផ្លូវធំពេលទាហានវាំងកំពុងទប់ពួកវា។ ឯងជ្រើសផ្លូវណា?»
+[ជម្រើសទី ២-ខ — អ្នកជ្រើសរើសតាមជម្រើសរបស់មិត្តភក្តិ]
+
+១. «ទៅតាមផ្លូវកាត់ច្រកតូចទៅ!» (+Int, +Affection) -> ចូលទៅផ្លូវទី ១ (Stealth)
+
+២. «គ្មានពេលទេ—រត់ឆ្លងកាត់កន្លែងប្រយុទ្ធតែម្តង!» (++Affection) -> ចូលទៅផ្លូវទី ២ (Action)
+
+ផ្លូវទី ១ (Route A)៖ ផ្លូវកាត់តាមច្រកតូច (ការលេងបែបលបលាក់ / Stealth Gameplay)
+
+[សំឡេង] សំឡេងប្រយុទ្ធនៅផ្លូវធំហាក់រសាត់ឆ្ងាយបន្តិចនៅក្រោយជញ្ជាំងឈើ។ ភ្លេងប្តូរទៅជាសំឡេងចង្វាក់បេះដូងលោតយឺតៗ និងតានតឹង។
+
+[រូបភាព] ផ្លូវដីតូចចង្អៀតកាច់កោងកាត់ចន្លោះផ្ទះឈើខ្ពស់ងងឹត និងតូបផ្សារដែលគេរត់ចោល។ ស្រមោលវែងៗលាតសន្ធឹងលើដីដោយសារពន្លឺភ្លើងឆេះពីចម្ងាយ។
+
+[ឈ្មោះមិត្តភក្តិ] (ខ្សឹបតិចៗ)៖ «ឱនឱ្យទាប។ បើក្រុមល្បាតឃើញយើងក្នុងច្រកនេះ យើងគ្មានផ្លូវរត់ទេ។»
+
+[សារណែនាំការលេង / Gameplay Tutorial] ចុច [CTRL / C] ឱ្យជាប់ដើម្បីដើរលបៗ។ ជៀសឱ្យផុតពីក្រសែភ្នែកសត្រូវ។ បើត្រូវគេរកឃើញ នឹងស្លាប់ភ្លាមៗ។
+
+[ដំណាក់កាលទី ១ — ក្រុមទាហានល្បាត] ទាហានសៀមពីរនាក់កាន់គប់ភ្លើងដើរកាត់មាត់ច្រក។ អ្នកលេងត្រូវលបចូលពួនពីក្រោយពាងទឹកដីធំៗ ហើយទប់ដង្ហើមស្តាប់សំឡេងជើងធ្ងន់ៗដើរកាត់មុខកន្លែងពួន។
+
+[ការសន្ទនាដែលលួចស្តាប់បាន — រង្វាន់ពីការលបលាក់]
+ទាហានសៀមទី ១៖ «តំបន់ផ្សារក្នុងសម្អាតរួចហើយ។ សម្រុកទៅតំបន់មាត់ទន្លេបន្ត—កុំទុកឱ្យបុរសមានអាវុធណាម្នាក់រួចខ្លួនឱ្យសោះ។»
+ទាហានសៀមទី ២៖ «ប្រញាប់ឡើង! មេទ័ពចង់គ្រប់គ្រងខ្លោងទ្វារខាងលិចឱ្យបានមុនពាក់កណ្តាលអធ្រាត្រ។»
+
+[ដំណាក់កាលទី ២ — ឆ្លងកាត់ទីធ្លាចង្អៀត] អ្នកលេងត្រូវដើរលបៗឆ្លងកាត់ទីធ្លាផ្ទះដែលបាក់បែក ប្រយ័ត្នកុំជាន់បំណែកក្អមឆ្នាំង ខណៈទាហានស៊ើបការណ៍ម្នាក់កំពុងលើកចង្កៀងឆ្លុះមើលតាមផ្លូវ។ ពេលទៅដល់របងឫស្សីខាងចុង [ឈ្មោះតួអង្គ] និង [ឈ្មោះមិត្តភក្តិ] ក៏លោតផ្លោះចូលដល់ផ្លូវក្នុងក្រុង។
+
+[ឈ្មោះមិត្តភក្តិ] (ដកដង្ហើមធូរទ្រូងតិចៗ)៖ «ឆ្លងផុតហើយ... ឯងឮពួកវានិយាយមិញទេ? ពួកវាកំពុងសម្រុកទៅតំបន់មាត់ទន្លេ។ យើងត្រូវប្រញាប់ឡើង!»
+
+ផ្លូវទី ២ (Route B)៖ រត់ឆ្លងកាត់សមរភូមិភ្លើង (ការលេងបែបប្រញាប់ប្រញាល់ / Action & QTE Gameplay)
+
+[សំឡេង] សំឡេងស្គរសង្គ្រាមវាយរន្ទាន់ឡើងភ្លាម។ សំឡេងដាវប៉ះគ្នាលាន់ឮ ឈាំង! ឈាំង! ហើយរងើកភ្លើងហើរពេញអាកាស។
+
+[រូបភាព] [ឈ្មោះតួអង្គ] និង [ឈ្មោះមិត្តភក្តិ] លោតផ្លោះរទេះគោ ហើយរត់សំដៅចូលកណ្តាលសមរភូមិដែលពោរពេញដោយផ្សែងភ្លើង។
+
+[Gameplay — រត់គេចឧបសគ្គល្បឿនលឿន / QTE Sequence]
+
+ឧបសគ្គទី ១ (ភ្លើងឆេះធ្លាក់)៖ ធ្នឹមដំបូលឈើដែលកំពុងឆាបឆេះបាក់ធ្លាក់ចុះមកកាត់មុខផ្លូវភ្លាមៗ។
+[QTE: ចុច SPACE] — [ឈ្មោះតួអង្គ] លោតផ្លោះរំលងអណ្តាតភ្លើងយ៉ាងស្ទាត់ជំនាញ ទទួលអារម្មណ៍ក្តៅភាយៗជិតជើង។
+
+ឧបសគ្គទី ២ (មុខកាំបិតវង្វេង)៖ ទាហានសៀមម្នាក់រើផុតពីការប្រយុទ្ធ ហើយលើកដាវកាប់សំដៅទ្រូង [ឈ្មោះតួអង្គ]។
+[QTE: ចុច A / ព្រួញឆ្វេង] — [ឈ្មោះតួអង្គ] បន្ទាបខ្លួនគេចផុតពីមុខដែកដ៏មុតស្រួចយ៉ាងប្រផិតប្រផើយ។
+
+ឧបសគ្គទី ៣ (ការស្ទាក់វាយ)៖ ចុងលំពែងមួយចាក់ទម្លុះផ្សែងខ្មៅត្រង់ទៅរក [ឈ្មោះមិត្តភក្តិ]។
+
+បើ [ឈ្មោះតួអង្គ] បង្ខំឱ្យរត់ផ្លូវនេះ (-Affection)៖ [ឈ្មោះតួអង្គ] ស្ទុះរុញ [ឈ្មោះមិត្តភក្តិ] ចេញទាន់ពេល។ ចុងលំពែងកៀរស្មា [ឈ្មោះមិត្តភក្តិ] បន្តិចរហូតរហែកដៃអាវ។
+[ឈ្មោះមិត្តភក្តិ] (ដង្ហក់ ដៃកាន់ស្មាបណ្តើររត់បណ្តើរ)៖ «ឯងឆ្កួតហើយមែនទេ?! មិញសឹងតែងាប់ទាំងពីរនាក់ហើយ!»
+
+បើ [ឈ្មោះមិត្តភក្តិ] ជាអ្នកផ្តល់ជម្រើសនេះ (++Affection)៖ [ឈ្មោះមិត្តភក្តិ] ឱនគេចដោយស្វ័យប្រវត្តិ ហើយទាញ [ឈ្មោះតួអង្គ] រមៀលខ្លួនផុតពីដងលំពែង ចូលទៅក្នុងផ្លូវតូចមួយដែលស្ងាត់ជាងមុន។
+[ឈ្មោះមិត្តភក្តិ] (ញញឹមទាំងមុខប្រឡាក់ធូលី)៖ «នៅរស់ទេ! កុំឈប់—រត់បន្តទៀត!»
+
+[ផលប៉ះពាល់នៃផ្លូវនេះ] ដោយសារផ្លូវទី ២ លឿនជាង អ្នកទៅដល់ផ្លូវចូលផ្ទះលឿនជាងមុនបន្តិច—ធ្វើឱ្យឪពុករបស់អ្នកមានរបួសស្រាលជាងពេលដែលអ្នកទៅដល់។
+
+ឈុតទី ៧៖ ការបំបែកផ្លូវគ្នាក្នុងក្រុង
+
+[រូបភាព] ផ្លូវទាំងពីរមកជួបគ្នានៅផ្លូវបំបែកមួយដែលពោរពេញដោយផ្សែងនៅក្នុងតំបន់លំនៅឋាន។ ពន្លឺភ្លើងឆេះចាំងក្រហមនៅក្រោយដំបូលផ្ទះទាំងសងខាង។ អ្នកទាំងពីរឈប់ដកដង្ហើមដង្ហក់។
+
+[ឈ្មោះមិត្តភក្តិ]៖ (ងាកមើលទៅទិសខាងត្បូងដែលជាផ្លូវទៅផ្ទះខ្លួន រួចងាកមកមើលអ្នកវិញ) «យើងចូលដល់ក្នុងក្រុងវិញហើយ។ ផ្ទះខ្ញុំនៅខាងនោះ... ឯផ្ទះឯងនៅខាងជើង។ យើងគួរតែបំបែកផ្លូវគ្នាត្រឹមនេះហើយ។»
+
+[ជម្រើសទី ៣ — ពាក្យលាចុងក្រោយមុនបំបែកផ្លូវ]
+
+ជម្រើសទី ១៖ «ណាត់ជួបគ្នានៅកំពង់ទឹកចាស់ពេលព្រឹកព្រលឹម។ ត្រូវតែរស់ឱ្យបាន!» (បង្កើតគោលដៅជួបគ្នាឡើងវិញនៅជំពូកទី ២)
+[ឈ្មោះមិត្តភក្តិ]៖ (ងក់ក្បាលយ៉ាងម៉ឺងម៉ាត់) «កំពង់ទឹកចាស់។ ឯងកុំហ៊ានបំពានពាក្យសន្យាឱ្យសោះ!»
+
+ជម្រើសទី ២៖ ហុចក្រណាត់រុំរបួស (ឬកាំបិតខ្លីដែលរើសបានតាមផ្លូវ) ឱ្យមិត្តភក្តិ។ (+Affection — នឹងមានឈុតជួយសង្គ្រោះជីវិតនៅជំពូកក្រោយ)
+[ឈ្មោះតួអង្គ]៖ «យកនេះទុកការពារខ្លួន។ កុំប្រយុទ្ធបើមិនចាំបាច់—គ្រាន់តែនាំគ្រួសារឯងរត់ចេញឱ្យបាន។»
+[ឈ្មោះមិត្តភក្តិ]៖ (កាន់ជាប់ក្នុងដៃ) «អរគុណឯងហើយ។ ប្រញាប់ទៅ!»
+
+ជម្រើសទី ៣៖ «កុំងាកក្រោយ! ឆាប់រត់ទៅ!» (+Bravery)
+[ឈ្មោះតួអង្គ]៖ «គ្មានពេលលាគ្នាទេ។ ទៅភ្លាម!»
+[ឈ្មោះមិត្តភក្តិ]៖ «ប្រញាប់ទៅជួយគ្រួសារឯងទៅ!»
+
+[Gameplay] [ឈ្មោះមិត្តភក្តិ] រត់បាត់ចូលទៅក្នុងផ្សែង។ អ្នកលេងចាប់ផ្តើមគ្រប់គ្រងតួអង្គរត់សម្រុកទៅទិសខាងជើងជាលើកចុងក្រោយ។ ផ្ទះអ្នកជិតខាងដែលធ្លាប់ស្គាល់រំកិលកាត់ភ្នែកយ៉ាងលឿន ទ្វារផ្ទះត្រូវបានវាយបំបែក ហើយសម្ភារៈធ្លាក់រប៉ាត់រប៉ាយពេញដី។
+
+ឈុតទី ៨៖ ឈុតឆាកកំពូលនៃជំពូកទី ១ — ទីធ្លាមុខផ្ទះ
+
+[សំឡេង] គ្រាន់តែ [ឈ្មោះតួអង្គ] បត់ចូលផ្លូវផ្ទះខ្លួន សំឡេងអ៊ូអរពីចម្ងាយហាក់ស្ងាត់បាត់ទៅវិញ ជំនួសដោយសំឡេងគួរឱ្យរន្ធត់នៅខាងមុខបង្កើយ៖ ឈាំង! ប្រាវ! សំឡេងដងឈើប៉ះនឹងមុខដាវ។
+
+[រូបភាព] ទ្វាររបងឈើមុខផ្ទះរបស់ [ឈ្មោះតួអង្គ] ត្រូវបានវាយបាក់ធ្លាក់ម្ខាង។ ភ្លើងកំពុងឆាបឆេះជ្រុងផ្ទះ។ នៅកណ្តាលទីធ្លាដី ទាហានសៀមពីរនាក់ដេកស្តូកស្តឹងលើដី—ហើយ [ឪពុក] ដែលពោរពេញដោយស្នាមជាំ និងឈាម កំពុងប្រយុទ្ធជាមួយទាហានពាក់អាវក្រោះម្នាក់ចុងក្រោយដោយប្រើលំពែងឈើដែលបាក់ចុង។
+
+[ឪពុក]៖ (ស្រែកស្អកកខណៈទប់ការកាប់ដ៏ធ្ងន់) «ចេញឱ្យឆ្ងាយពីផ្ទះអញ!»
+
+[រូបភាព] ទាហានសៀមវាយគល់ដាវចំឆ្អឹងជំនីរ [ឪពុក] យ៉ាងពេញទំហឹង។ [ឪពុក] ដួលលុតជង្គង់ម្ខាងទៅដី ប្រឹងលើកដងឈើបាក់ទប់មុខដាវសត្រូវដែលសង្កត់មកជិតបំពង់ក។ ដៃគាត់ញ័រទទ្រើក—គាត់ជិតអស់កម្លាំងហើយ។
+
+[ឈ្មោះតួអង្គ] (ស្រែកអស់សំឡេង)៖ «ពុក!!»
+
+[ផ្លាស់ប្តូរចូល Slow-Motion បែបអន្តរកម្ម] ពេលវេលាដើរយឺតភ្លាមៗ។ ទាហានសត្រូវមិនទាន់ដឹងខ្លួនថាអ្នកមកដល់ទេ វាកំពុងប្រមូលកម្លាំងទាំងអស់ដើម្បីសង្កត់ដាវផ្តាច់ជីវិត។ នៅក្បែរជើងរបស់ [ឈ្មោះតួអង្គ] មានកាំបិតដែកមួយធ្លាក់លើដី ចាំងផ្លេកៗក្រោមពន្លឺភ្លើងពណ៌ទឹកក្រូច។
+
+[បង្ហាញលើអេក្រង់] ចុច [E] ដើម្បីរើសកាំបិត
+
+[រូបភាព] [ឈ្មោះតួអង្គ] ចាប់ក្តាប់ដងកាំបិតដែកត្រជាក់ស្រេបពីដី ហើយស្ទុះសម្រុកទៅមុខពីក្រោយខ្នងទាហាននោះ។
+
+[បង្ហាញលើអេក្រង់ — QTE ចុងក្រោយ] ចុច [LEFT CLICK / F] ដើម្បីចាក់សម្លាប់
+
+[សំឡេង] សំឡេងមុខកាំបិតហោះកាត់ខ្យល់ សំឡេងដកដង្ហើមខ្សោះមួយឃ្លា និងសំឡេងអាវក្រោះធ្ងន់ដួល ភឹប! ទៅលើដី។ ភាពស្ងប់ស្ងាត់ត្រឡប់មកវិញភ្លាមៗ ឮតែសំឡេងភ្លើងឆេះផ្ទុះ ផូងផាំង ប៉ុណ្ណោះ។
+
+ឈុតទី ៩៖ ឈាមលើដៃនិស្សិត (ឈុតបញ្ចប់ជំពូកទី ១)
+
+[រូបភាព] [ឈ្មោះតួអង្គ] ឈរធ្មឹងពីលើសាកសពទាហានដែលដួលស្លាប់។ កាមេរ៉ាបន្ទាបចុះយឺតៗទៅរកដៃទាំងពីររបស់អ្នក—ប្រឡាក់ឈាមក្រហមឆ្អៅ ហើយញ័រទទ្រើកយ៉ាងខ្លាំង ដូចគ្នាបេះបិទទៅនឹងដៃដ៏ញ័ររបស់លោកគ្រូសាស្ត្រាចារ្យនៅក្នុងបណ្ណាល័យរាជាកាលពីប៉ុន្មានម៉ោងមុន។ កាំបិតរបូតធ្លាក់ពីដៃចុះទៅលើដី។
+
+[ឪពុក]៖ (ប្រឹងក្រោកឈរ ក្អកតិចៗ ហើយដើរទ្រេតទ្រោតមកឱប [ឈ្មោះតួអង្គ] យ៉ាងណែន) «កូន... កូនធ្វើអ្វីហ្នឹង? កូនមិនគួរត្រឡប់មកទីនេះវិញទេ!»
+
+[ឈ្មោះតួអង្គ] (សំឡេងញ័រ ភ្នែកបើកធំ)៖ «កូនមិនអាចទុកពុកចោលបានទេ... ចុះម៉ែ? ចុះគ្រប់គ្នានៅឯណា?»
+
+[ឪពុក]៖ (ដកខ្លួនចេញបន្តិច ចាប់ស្មាអ្នកទាំងសងខាង ភ្នែកបង្កប់ដោយភាពប្រញាប់ប្រញាល់ក្រោមពន្លឺភ្លើង) «ពួកគាត់រត់ចេញតាមប្រឡាយក្រោយផ្ទះផុតហើយ—ពួកគាត់មានសុវត្ថិភាពហើយ។ ស្តាប់ពុកឱ្យច្បាស់។ ទ័ពពួកវាកំពុងមកតាមផ្លូវនេះទៀតហើយ។»
+
+[សំឡេង] ពីចម្ងាយ សំឡេងស្នែងសង្គ្រាមបន្លឺឡើងយ៉ាងគ្រលួចកាត់រាជធានីដែលកំពុងឆេះ។ សំឡេងជើងទាហានដើរដង្ហែគ្នាចាប់ផ្តើមលាន់ឮកាន់តែជិតមកតាមដងផ្លូវ។
+
+[រូបភាព] [ឪពុក] លូកដៃចូលក្នុងអាវដែលរហែក ទាញយកវត្ថុអាថ៌កំបាំងមួយដែលរុំដោយក្រណាត់ ហើយញាត់ចូលទៅក្នុងដៃដ៏ញ័ររបស់ [ឈ្មោះតួអង្គ] យ៉ាងណែន។
+
+[ឪពុក]៖ «យករបស់នេះហើយរត់ទៅ! កុំងាកក្រោយ—ត្រូវតែរស់ឱ្យបាន!»
+
+[អេក្រង់រលត់ងងឹតភ្លាមៗ]
+
+ចប់ជំពូកទី ១
+
+English:
+Chapter 1 (Continued): Through Smoke and Steel
+
+Scene 5: The First Crossroads
+
+[Gameplay -> Brief Cutscene] Stepping past the palace courtyard, the roar of the burning city hits like a wave. Terrified citizens and fleeing scholars surge toward the eastern evacuation gate. Thick black smoke rises from the residential district to the west.
+
+[Main Character] slows to a halt, staring at the flames swallowing the horizon.
+
+[Main Character] (Voice-over): "My family... they're still inside the city. If I leave with the crowd, I might never see them again."
+
+[Friend]: (Grabbing [Main Character]'s sleeve, shouting over the noise) "Hey! Don't freeze up! The east gate is right there—we need to move!"
+
+[CHOICE 1 — Timed Decision]
+
+Option 1: "I'm going back for my family." (+Int | [Main Character] takes the lead)
+[Main Character]: (Pulling away firmly, eyes locked on the western gate) "I can't leave them behind. Go to the east gate if you want—I'm heading back into the city."
+[Friend]: (Pauses for half a second, then sighs and steps beside you) "And let you run straight into a war alone? Forget it. Lead the way."
+
+Option 2: "Let's run! Stay with the crowd!" (-Int, +Affection | [Friend] takes the lead)
+[Main Character]: (Panicked, turning toward the evacuation gate) "We can't fight soldiers—come on, let's get out of here!"
+[Friend]: (Suddenly plants their feet and grabs your arm, stopping you cold) "Wait—stop! Think for one second! Your family is still in there! Are you really going to leave them behind?"
+[Main Character]: (Breath catching, looking back at the rising smoke) "...You're right. I wasn't thinking."
+[Friend]: (Squeezes your shoulder steadily) "Stay close to me. We'll find a way back in together."
+
+Scene 6: The Blocked Road
+
+[Gameplay — Short Sprint] Both characters push against the fleeing crowd and cut down a side road leading toward the inner city. After rounding a stone corner, they slam to a halt behind an overturned oxcart.
+
+[Visual] Ahead, the main avenue is a wall of chaos. Armored Siamese troops clash violently with royal guards. Fire licks the wooden eaves of nearby shops, and sparks drift across the dirt road.
+
+If [Main Character] is leading (from Choice 1):
+[Main Character]: (Peeking over the cart, scanning the street) "The main road is completely cut off. We'll never make it through slowly—we have to decide now."
+[CHOICE 2A — You give the order]
+
+1. "Take the back-alley shortcut." (+Int) -> Triggers Route A (Stealth)
+
+2. "Sprint straight through the fighting! It's faster!" (+Bravery, -Affection) -> Triggers Route B (Action)
+
+If [Friend] is leading (from Choice 1):
+[Friend]: (Pointing toward a narrow shadow between two houses, then back at the smoke-filled avenue) "Look—there's an alley behind the market stalls, or we can make a break straight across the street while the guards hold them back. Which way?"
+[CHOICE 2B — You choose from [Friend]'s options]
+
+1. "Let's take the alley shortcut." (+Int, +Affection) -> Triggers Route A (Stealth)
+
+2. "We don't have time—run through the battle!" (++Affection) -> Triggers Route B (Action)
+
+Route A: The Alleyway Shortcut (Stealth Gameplay)
+
+[Audio] The roar of battle muffles behind wooden walls. The music shifts to a low, tense heartbeat rhythm.
+
+[Visual] Narrow dirt paths wind between darkened stilt houses and abandoned market stalls. Shadows stretch sharply across the ground from distant fires.
+
+[Friend] (Whispering): "Keep low. If a patrol spots us in here, there's nowhere to run."
+
+[Gameplay Tutorial Prompt] Hold [CTRL / C] to Crouch. Stay out of enemy sightlines. Getting caught means instant death.
+
+[Beat 1 — The Patrol] Two Siamese soldiers walk past the mouth of an alley, torches raised. The player must slip behind large clay water jars (peang) and wait as heavy footsteps scrape right past their hiding spot.
+
+[Overheard Dialogue — Stealth Reward]
+Siamese Soldier 1: "The inner market is cleared. Push toward the river quarter—leave no armed men standing."
+Siamese Soldier 2: "Move! The captain wants the western gate secured before midnight."
+
+[Beat 2 — The Tight Squeeze] The player creeps through a collapsed courtyard, stepping silently around broken pottery while a lone scout scans the lane with a lantern. Reaching the far bamboo fence, [Main Character] and [Friend] climb over and drop onto the inner-city street.
+
+[Friend] (Exhaling softly): "We made it... and did you hear them? They're pushing toward the river quarter. We need to hurry."
+
+Route B: Through the Fire (Action / QTE Gameplay)
+
+[Audio] War drums slam in. Steel rings loudly against steel, and embers hiss through the air.
+
+[Visual] [Main Character] and [Friend] vault over the oxcart and sprint headlong into the smoke-choked battlefield.
+
+[Gameplay — High-Speed Sprint & QTE Sequence]
+
+Obstacle 1 (Falling Fire): A burning roof beam snaps and crashes directly across their path.
+[QTE: PRESS SPACE] — [Main Character] leaps cleanly over the flames, feeling the heat sear their boots.
+
+Obstacle 2 (Stray Blade): A Siamese soldier breaks free from a duel and swings wildly toward [Main Character]'s chest.
+[QTE: PRESS A / LEFT] — [Main Character] drops low and weaves past the flashing iron by inches.
+
+Obstacle 3 (The Ambush): A spear thrusts out of the thick smoke straight toward [Friend].
+
+If [Main Character] forced this route (-Affection): [Main Character] shoves [Friend] aside just in time. The spear grazes [Friend]'s shoulder, tearing their sleeve.
+[Friend] (Gasping, clutching their arm as they keep running): "Are you insane?! That nearly killed us!"
+
+If [Friend] suggested this route (++Affection): [Friend] ducks instinctively and pulls [Main Character] under the shaft, both rolling forward into a clear side street.
+[Friend] (Grinning nervously through the soot): "Still alive! Don't stop now!"
+
+[Outcome Note] Because Route B is faster, you reach your family's street slightly sooner—your father will have fewer wounds when you arrive.
+
+Scene 7: Parting Ways Inside the City
+
+[Visual] Both routes converge at a smoky crossroads inside the residential quarter. Flames glow behind the rooftops in two opposite directions. Both characters stop, chests heaving.
+
+[Friend]: (Looking south toward their own neighborhood, then back at you) "We're inside the walls. My street is down that way... yours is north. We have to split up now."
+
+[CHOICE 3 — Final Words Before Splitting Up]
+
+Option 1: "Meet me at the old river pier by dawn. Stay alive." (Sets a reunion objective for Chapter 2)
+[Friend]: (Nods firmly) "The river pier. Don't you dare break that promise."
+
+Option 2: Hand [Friend] a strip of cloth (or a fallen dagger from the road). (+Affection — Triggers a lifesaving callback in a later chapter)
+[Main Character]: "Take this. Don't fight unless you have to—just get your family out."
+[Friend]: (Grips it tightly) "I owe you one. Go—hurry!"
+
+Option 3: "Don't look back. Just run!" (+Bravery)
+[Main Character]: "There's no time for goodbyes. Go!"
+[Friend]: "Go save them!"
+
+[Gameplay] [Friend] disappears into the smoke. The player regains control for a desperate final sprint north. Familiar houses flash past, doors smashed open, belongings scattered in the dirt.
+
+Scene 8: Chapter 1 Climax — The Courtyard at Home
+
+[Audio] As [Main Character] turns onto their home street, the distant roar of the city fades into a terrifyingly sharp sound right ahead: CLANG! CRACK! Wood striking steel.
+
+[Visual] The wooden gate of [Main Character]'s home hangs broken off its hinges. Flames climb the corner of the house. In the dusty courtyard, two Siamese soldiers already lie motionless—and [Father], bruised and bleeding, is fighting the last armored soldier with a splintered wooden spear.
+
+[Father]: (Shouting hoarsely as he blocks a heavy swing) "Stay away from my house!"
+
+[Visual] The soldier slams his hilt into [Father]'s ribs. [Father] drops hard onto one knee, raising his broken shaft desperately to hold back the soldier's blade inches from his neck. His arms tremble—he's out of strength.
+
+[Main Character] (Screaming): "Father!!"
+
+[Transition to Interactive Slow-Motion] Time slows down. The enemy soldier doesn't notice you yet, putting all his weight into finishing the strike. Right beside [Main Character]'s foot, a fallen iron knife glints in the orange firelight.
+
+[ON-SCREEN PROMPT] Press [E] to Grab the Knife
+
+[Visual] [Main Character] snatches the cold iron handle from the dirt and lunges forward from behind.
+
+[ON-SCREEN PROMPT — Final QTE] Press [LEFT CLICK / F] to Strike
+
+[Audio] A sharp metallic rush, a muffled gasp, and the heavy thud of armor collapsing into the dust. Silence rushes back in, broken only by the crackling fire.
+
+Scene 9: Blood on Scholar's Hands (Chapter 1 Ending Cutscene)
+
+[Visual] [Main Character] stands frozen over the fallen soldier. Slowly, the camera drops to their hands—stained red, shaking violently, just like the Professor's hands back in the quiet Royal Library hours ago. The knife slips from their fingers and hits the dirt.
+
+[Father]: (Struggling upright, coughing, stumbling forward to pull [Main Character] into a fierce embrace) "You... what have you done? You shouldn't have come back here!"
+
+[Main Character] (Voice cracking, eyes wide): "I couldn't leave you... Where is Mother? Where is everyone?"
+
+[Father]: (Pulling back to grip both of your shoulders, eyes urgent and glistening in the firelight) "They made it out through the back canal—they're safe. Listen to me closely. More troops are coming down this road."
+
+[Audio] In the distance, low war horns groan across the burning capital. Heavy marching footsteps begin echoing closer down the street.
+
+[Visual] [Father] reaches inside his torn tunic, pulls out a cloth-wrapped object, and presses it firmly into [Main Character]'s trembling hands.
+
+[Father]: "Take this and run. Don't look back—survive!"
+
+[Screen Cuts to Black]
+
+END OF CHAPTER 1

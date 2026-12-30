@@ -97,6 +97,22 @@ namespace WhereAreU.Gameplay.Player
         [Tooltip("Optional sound effect played when starting a dash.")]
         [SerializeField] private SoundDefinition _dodgeSfx;
 
+        [Header("Hurt")]
+        [Tooltip("Speed the player is pushed away at when hit. X is away from the attacker.")]
+        [SerializeField] private Vector2 _hurtPush = new(5f, 4f);
+
+        [Tooltip("Seconds without control after a hit.")]
+        [SerializeField, Min(0.05f)] private float _hurtStunSeconds = 0.3f;
+
+        [Tooltip("Seconds during which the player cannot be hit again. Also used after coming back.")]
+        [SerializeField, Min(0f)] private float _hurtSafeSeconds = 1f;
+
+        [Tooltip("Seconds between losing the last heart and coming back at the checkpoint.")]
+        [SerializeField, Min(0.1f)] private float _respawnSeconds = 1f;
+
+        [Tooltip("Optional sound effect played when the player is hit.")]
+        [SerializeField] private SoundDefinition _hurtSfx;
+
         public AttackSpec Attack1 => _attack1;
         public AttackSpec Attack2 => _attack2;
         public AttackSpec Attack3 => _attack3;
@@ -110,6 +126,8 @@ namespace WhereAreU.Gameplay.Player
         public float DodgeCooldownSeconds => _dodgeCooldownSeconds;
         public int DodgeAirUsesPerJump => _dodgeAirUsesPerJump;
         public SoundDefinition DodgeSfx => _dodgeSfx;
+        public Vector2 HurtPush => _hurtPush;
+        public SoundDefinition HurtSfx => _hurtSfx;
 
         /// <summary>
         /// Returns the <see cref="AttackSpec"/> for ground combo step 1, 2, or 3.
@@ -143,6 +161,14 @@ namespace WhereAreU.Gameplay.Player
             };
         }
 
+        /// <summary>
+        /// Builds the timers used when the player is hit.
+        /// </summary>
+        public PlayerHurtLogic.Config ToHurtConfig()
+        {
+            return new PlayerHurtLogic.Config(_hurtStunSeconds, _hurtSafeSeconds, _respawnSeconds);
+        }
+
         private void OnValidate()
         {
             _attack1.ClampValid();
@@ -157,6 +183,10 @@ namespace WhereAreU.Gameplay.Player
             _dodgeSpeed = Mathf.Max(0.1f, _dodgeSpeed);
             _dodgeCooldownSeconds = Mathf.Max(0f, _dodgeCooldownSeconds);
             _dodgeAirUsesPerJump = Mathf.Max(0, _dodgeAirUsesPerJump);
+            _hurtPush = Vector2.Max(Vector2.zero, _hurtPush);
+            _hurtStunSeconds = Mathf.Max(0.05f, _hurtStunSeconds);
+            _hurtSafeSeconds = Mathf.Max(0f, _hurtSafeSeconds);
+            _respawnSeconds = Mathf.Max(0.1f, _respawnSeconds);
         }
     }
 }

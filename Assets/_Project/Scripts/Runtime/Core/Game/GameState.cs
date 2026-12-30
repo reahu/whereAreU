@@ -9,5 +9,6 @@ namespace WhereAreU.Core.Game
         MainMenu,
         Playing,
         Paused,
+        Cutscene,
     }
 }

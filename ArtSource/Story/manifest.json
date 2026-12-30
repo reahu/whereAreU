@@ -1,0 +1,24 @@
+{
+    "entries": [
+        {
+            "source": "src_courtyard_sky.png",
+            "target": "Assets/_Project/Art/Cutscenes/Opening/SPR_Opening_Courtyard_Sky.png",
+            "width": 2560,
+            "height": 720,
+            "keyColor": "",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": true
+        },
+        {
+            "source": "src_courtyard_wall.png",
+            "target": "Assets/_Project/Art/Cutscenes/Opening/SPR_Opening_Courtyard_Wall.png",
+            "width": 2560,
+            "height": 720,
+            "keyColor": "#FF00FF",
+            "alphaThreshold": 0.5,
+            "seamless": false,
+            "dither": false
+        }
+    ]
+}

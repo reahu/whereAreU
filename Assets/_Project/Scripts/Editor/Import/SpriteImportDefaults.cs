@@ -7,7 +7,8 @@ namespace WhereAreU.Editor.Import
     /// <summary>
     /// Applies pixel-art (64 PPU, Point filter, uncompressed, no mipmaps) sprite import defaults
     /// on first import for textures placed under <c>Assets/_Project/Art/</c>, and Full Rect mesh,
-    /// 4096 max texture size, plus bottom-centre pivot for textures under <c>Assets/_Project/Art/Backgrounds/</c>.
+    /// 4096 max texture size, plus bottom-centre pivot for textures under <c>Assets/_Project/Art/Backgrounds/</c>
+    /// and <c>Assets/_Project/Art/Cutscenes/</c>.
     /// </summary>
     public sealed class SpriteImportDefaults : AssetPostprocessor
     {
@@ -15,6 +16,9 @@ namespace WhereAreU.Editor.Import
         private const string BackgroundsRootPrefix = "Assets/_Project/Art/Backgrounds/";
         private const string PlayerSpritesRootPrefix = "Assets/_Project/Art/Sprites/Player/";
         private const string PropsSpritesRootPrefix = "Assets/_Project/Art/Sprites/Props/";
+        private const string StorySpritesRootPrefix = "Assets/_Project/Art/Sprites/Story/";
+        private const string EnemySpritesRootPrefix = "Assets/_Project/Art/Sprites/Enemies/";
+        private const string CutscenesRootPrefix = "Assets/_Project/Art/Cutscenes/";
         private const string PlayerVfxRootPrefix = "Assets/_Project/Art/VFX/Player/";
         private const float DefaultPixelsPerUnit = 64f;
         private const int BackgroundsMaxTextureSize = 4096;
@@ -40,13 +44,16 @@ namespace WhereAreU.Editor.Import
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
 
-            if (normalizedPath.StartsWith(BackgroundsRootPrefix, StringComparison.OrdinalIgnoreCase))
+            if (normalizedPath.StartsWith(BackgroundsRootPrefix, StringComparison.OrdinalIgnoreCase) ||
+                normalizedPath.StartsWith(CutscenesRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 importer.maxTextureSize = BackgroundsMaxTextureSize;
                 ApplyFullRectPivot(importer, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
             }
             else if (normalizedPath.StartsWith(PlayerSpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
-                     normalizedPath.StartsWith(PropsSpritesRootPrefix, StringComparison.OrdinalIgnoreCase))
+                     normalizedPath.StartsWith(PropsSpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
+                     normalizedPath.StartsWith(StorySpritesRootPrefix, StringComparison.OrdinalIgnoreCase) ||
+                     normalizedPath.StartsWith(EnemySpritesRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 ApplyFullRectPivot(importer, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
             }
